@@ -1,0 +1,14 @@
+{
+  "Sort By": ":nth-match([data-testid=\"sort-by__dropdown\"]:visible, 1)",
+  "sort options": "[data-testid=\"sort-by__dropdown__item\"]:visible",
+  "sort panel": ":nth-match([data-testid=\"sort-by\"]:visible, 1)",
+  "Price - Low to High": "[data-testid=\"sort-by__dropdown__item\"]:visible:has-text(\"Low to High\")",
+  "product card prices": "[data-testid=\"product-card\"] [data-testid=\"price__price\"]",
+  "Filters": ":nth-match([data-testid=\"filters-button\"]:visible, 1)",
+  "BMW make filter": ":nth-match([data-testid=\"refinement-list__container\"] button:visible:has-text(\"BMW (\"), 1)",
+  "Close panel": ":nth-match(button:visible:has-text(\"Close panel\"), 1)",
+  "filter panel": ":nth-match([data-testid=\"category__refinement-filter\"]:visible, 1)",
+  "page 2 button": "xpath=//button[@data-testid=\"pagination__previous\"]/../button[normalize-space()=\"2\"]",
+  "Price - High to Low": "[data-testid=\"sort-by__dropdown__item\"]:visible:has-text(\"High to Low\")",
+  "Clear all": ":nth-match(button:visible:has-text(\"Clear all\"), 1)"
+}

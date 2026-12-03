@@ -1,0 +1,5 @@
+{
+  "staging": "https://staging.intapart.pub",
+  "release_branch": "https://feature-next-15.intapart.pub",
+  "production": "https://intapart.com"
+}

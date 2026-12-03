@@ -1,0 +1,7 @@
+{
+  "orders list": "[data-testid=\"orders-list\"]",
+  "first order link": ":nth-match([data-testid=\"orders-list\"] a, 1)",
+  "order number filter": "[data-testid=\"order-number-input\"]",
+  "order rows": "[data-testid=\"orders-list\"] tr[data-testid^=\"order-\"]",
+  "order number cell": "td"
+}

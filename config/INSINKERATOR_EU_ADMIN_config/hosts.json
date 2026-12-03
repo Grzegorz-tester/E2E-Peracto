@@ -1,3 +1,5 @@
 {
-  "staging": "https://staging-peracto.insinkerator-eu.work"
+  "staging": "https://staging-peracto.insinkerator-eu.work",
+  "production": "https://peracto.insinkerator.eu",
+  "release_branch": "https://1-2-0-peracto.insinkerator-eu.work"
 }

@@ -310,7 +310,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     And I click precisely on the "Add Service" element
     And I fill in the "Name" input field with a unique test title
     And I fill in the "Code" input field with a unique code
-    And I select the "United Kingdom" option from the "Available Countries" peracto-select
+    And I select the tenant's shipping country (default "United Kingdom") from the "Available Countries" peracto-select
     And I fill in the "Cost" input field with "5.99"
     And I click precisely on the "Save" element
     And I wait for the save to complete

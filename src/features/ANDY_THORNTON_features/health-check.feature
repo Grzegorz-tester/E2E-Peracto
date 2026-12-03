@@ -28,12 +28,12 @@ Feature: Health check
 
     Examples: Header and menu
       | path                        | heading                                           |
-      | /by-venue                   | Choose By Venue                                   |
+      | /by-venue                   | Contract Furniture by Venue                       |
       | /about                      | EXPERIENCE \| CHOICE \| SUPPORT                   |
 
     Examples: By venue
       | path                  | heading                      |
-      | /hotel-furniture      | Hotel Furniture              |
+      | /hotel-furniture      | Hotel Contract Furniture     |
 
     Examples: Footer
       | path                       | heading                                |
@@ -73,6 +73,9 @@ Feature: Health check
       | /best-hospitality-furniture-2024 | Customised Georgian Refectory Table |
 
 
+  # /discover is excluded in the "header internal links" mapping (2026-11-30,
+  # at the user's request): prod's DISCOVER nav item points at a page that
+  # 404s. Remove the exclusion once the page exists or the item is removed.
   Scenario: Every internal header link resolves without an error
     Given I am on the "home" page
     And I click on the "Allow all cookies" button if present

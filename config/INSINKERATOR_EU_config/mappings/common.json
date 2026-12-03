@@ -8,17 +8,20 @@
   "added to basket confirmation": "[data-testid=\"product-added-to-basket__added-to-basket-heading\"]",
   "Continue shopping": "[data-testid=\"product-added-to-basket__continue-button\"]",
   "basket count": "[data-testid=\"brand-bar__basket-link\"] span",
+  "basket link": "[data-testid=\"brand-bar__basket-link\"]",
   "sign-in confirmation continue": "[data-testid=\"checkout-sign-in-content__continue\"]",
   "Accept cookies": "#onetrust-accept-btn-handler",
 
   "brand bar": "[data-testid=\"brand-bar\"]",
   "Select Poland": "role=button[name=\"Select Poland\" s]",
   "Select Germany": "role=button[name=\"Select Germany\" s]",
+  "Select France": "role=button[name=\"Select France\" s]",
   "utility bar country picker": ":nth-match([data-testid=\"utility-bar\"] button, 1)",
 
   "product name": ":nth-match([data-testid=\"product-info__name\"]:visible, 1)",
   "product sku": ":nth-match([data-testid=\"product-info__sku\"]:visible, 1)",
   "where to buy button": ":nth-match([data-testid=\"product-stockists__open\"]:visible, 1)",
+  "where to buy modal": ":nth-match([role=\"dialog\"]:has-text(\"Where to buy\"):visible, 1)",
   "PDP price": ":nth-match([data-testid=\"product-price__now-price\"]:visible, 1)",
 
   "sitemap link": "[data-testid=\"stripped-footer__sitemap-link\"]",

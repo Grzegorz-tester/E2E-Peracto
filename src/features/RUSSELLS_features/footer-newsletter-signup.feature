@@ -25,5 +25,7 @@ Feature: Footer newsletter sign-up
 
   Scenario: Submitting a well-formed email shows a success confirmation
     When I fill in the "Newsletter email" input field with a unique guest email
-    And I click on the "Newsletter submit" button
+    # On production this stops at the submit (asserted visible and enabled,
+    # scenario reported skipped): a real signup would reach the client's list.
+    And I click on the "Newsletter submit" button as the final real submission
     Then the "Newsletter alert" should contain the text "Thank you for subscribing"

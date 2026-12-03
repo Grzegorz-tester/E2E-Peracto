@@ -33,8 +33,8 @@ Feature: Category landing pages, venue pages and PLPs
 
     # 2026-11-22: cut to one row - all six Contract Furniture sub-categories use the same PLP template.
     Examples:
-      | path                                        | heading         |
-      | /category/contract-furniture/dining-chairs  | Dining Chairs   |
+      | path                                        | heading                  |
+      | /category/contract-furniture/dining-chairs  | Commercial Dining Chairs |
 
 
   # Only Pub Furniture has a product grid (confirmed live 2026-09-30, even

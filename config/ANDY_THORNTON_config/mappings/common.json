@@ -30,7 +30,7 @@
   "page not found": "//h1[contains(., \"find the page you\")]",
   "page body": "body",
   "footer internal links": "footer a[href^=\"/\"]",
-  "header internal links": "header a[href^=\"/\"]:not([href=\"/#\"])",
+  "header internal links": "header a[href^=\"/\"]:not([href=\"/#\"]):not([href=\"/discover\"])",
   "address first name": "[data-testid=\"checkout-address-form__first-name\"]",
   "address last name": "[data-testid=\"checkout-address-form__last-name\"]",
   "address line 1": "[data-testid=\"checkout-address-form__address-line-1\"]",

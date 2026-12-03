@@ -1,0 +1,8 @@
+{
+  "Full Name": "[data-testid=\"form-component\"] input[name=\"/form-fields/48\"]",
+  "Email Address": "[data-testid=\"form-component\"] input[name=\"/form-fields/47\"]",
+  "Type of Enquiry": "[data-testid=\"form-component\"] [data-testid=\"react-select-component\"]",
+  "Message": "[data-testid=\"form-component\"] textarea",
+  "Telephone": "[data-testid=\"form-component\"] input[name=\"/form-fields/24\"]",
+  "Submit": "[data-testid=\"form-component\"] button[type=\"submit\"]"
+}

@@ -1,4 +1,5 @@
 {
   "staging": "https://staging-peracto.keyliteroofwindows.pub/",
-  "release_branch": "https://2-1-0-peracto.keyliteroofwindows.pub/"
+  "release_branch": "https://2-1-0-peracto.keyliteroofwindows.pub/",
+  "production": "https://peracto.keyliteroofwindows.com/"
 }

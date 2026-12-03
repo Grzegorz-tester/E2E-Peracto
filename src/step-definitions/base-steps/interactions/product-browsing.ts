@@ -11,9 +11,14 @@ import { clickElement } from "../../support-functions/html-behaviour";
 When(/^I choose the "([^"]*)" category from the menu$/, async function (this: ScenarioWorld, category: string) {
     const { screen: { page } } = this;
 
-    const categoryLink = `[data-testid^="navigation-drawer-sheet__current-tier-link-"]:has-text("${category}")`;
-    await page.waitForSelector(categoryLink, { state: "visible", timeout: 15000 });
-    await clickElement(page, categoryLink);
+    // Prefer the open navigation drawer's link. Desktop headers on some sites
+    // also show the top tier inline (navigation-drawer-sheet__link-N, confirmed
+    // live on Russells staging 2026-11-30, with no drawer opened), so fall
+    // back to that when no drawer link is visible.
+    const drawerLink = `[data-testid^="navigation-drawer-sheet__current-tier-link-"]:visible:has-text("${category}")`;
+    const topBarLink = `[data-testid^="navigation-drawer-sheet__link-"]:visible:text-is("${category}")`;
+    await page.locator(drawerLink).or(page.locator(topBarLink)).first().waitFor({ state: "visible", timeout: 15000 });
+    await clickElement(page, (await page.locator(drawerLink).count()) > 0 ? drawerLink : topBarLink);
 });
 
 // For a category "hub" page's sub-category tiles, which carry no testid of

@@ -1,0 +1,21 @@
+{
+  "product heading": "h1",
+  "product sku": "[data-testid=\"sku\"]",
+  "product price": ":nth-match([data-testid=\"product-price\"] [data-testid=\"price__price\"], 1)",
+  "vehicle reg input": "[data-testid=\"order-number-input\"]",
+  "Check": "[data-testid=\"vehicle-checker_check\"]",
+  "vehicle checker": "[data-testid=\"vehicle-checker\"]",
+  "Add to basket": ":nth-match([data-testid=\"add-to-basket\"]:visible, 1)",
+  "added to basket popup": "[data-testid=\"modal__content\"]",
+  "popup Checkout": "[data-testid=\"success-popup-checkout\"]",
+  "vehicle check icon": "[data-testid=\"vehicle-checker\"] [data-testid=\"alert__icon\"]",
+  "Delivery and Returns": ":nth-match(button:visible:has-text(\"Delivery and Returns\"), 1)",
+  "Make an Enquiry": ":nth-match(button:visible:has-text(\"Make an Enquiry\"), 1)",
+  "enquiry name": "input[name=\"full-name\"]:visible",
+  "enquiry email": "input[name=\"email-address\"]:visible",
+  "enquiry message": "textarea[name=\"message\"]:visible",
+  "enquiry type": "[data-testid=\"react-select-component\"]:visible",
+  "Submit Enquiry": "button:visible:has-text(\"Submit Enquiry\")",
+  "toast message": ".Toastify__toast",
+  "recently viewed": "[data-testid=\"recently-viewed\"]"
+}

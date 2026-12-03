@@ -43,6 +43,11 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
   # clickable area), not a selector or config issue - worth reporting to
   # Carbon's dev team rather than working around here.
   #
+  # CONFIRMED (live, Keylite prod admin, 2026-12-01): some list APIs are slow
+  # (/promotions took ~8.5s, rows at 11-14s), so the "if present" click's 8s
+  # window gave up on a real list. Each outline now waits up to 30s for the
+  # first row OR the empty-state message before the click.
+  #
   # Remember: every click on this admin frontend must be "click precisely"
   # (non-forced) - force-clicking silently does nothing here.
 
@@ -51,6 +56,7 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
 
   Scenario Outline: The first item in the "<nav item>" top-level tab opens its own detail page, or the list is genuinely empty
     When I click precisely on the "<nav item>" element
+    And the "first item link" should be displayed or the "no results message" should be displayed within "30" seconds
     And I click precisely on the "first item link" element if present
     Then the current URL should contain "<url fragment>" or the "no results message" should be displayed
     And the "page heading" should be displayed or the "no results message" should be displayed
@@ -63,6 +69,7 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
   Scenario Outline: The first item in the "<parent>" > "<nav item>" tab opens its own detail page, or the list is genuinely empty
     When I click precisely on the "<parent>" element
     And I click precisely on the "<nav item>" element
+    And the "first item link" should be displayed or the "no results message" should be displayed within "30" seconds
     And I click precisely on the "first item link" element if present
     Then the current URL should contain "<url fragment>" or the "no results message" should be displayed
     And the "<heading key>" should be displayed or the "no results message" should be displayed
@@ -113,6 +120,7 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
     When I click precisely on the "<grandparent>" element
     And I click precisely on the "<parent>" element
     And I click precisely on the "<nav item>" element
+    And the "first item link" should be displayed or the "no results message" should be displayed within "30" seconds
     And I click precisely on the "first item link" element if present
     Then the current URL should contain "<url fragment>" or the "no results message" should be displayed
     And the "page heading" should be displayed or the "no results message" should be displayed

@@ -2,5 +2,9 @@
   "postcode search input": "#react-google-places-autocomplete-input",
   "retailer search button": "[data-testid='branch-finder'] .google-places-autocomplete button",
   "retailer results": "a[href^='/find-a-retailer/']",
-  "first retailer result": ":nth-match(a[href^='/find-a-retailer/'], 1)"
+  "retailer results list": "[data-testid='branch-finder'] div:has(> a[href^='/find-a-retailer/'])",
+  "first retailer result": ":nth-match(a[href^='/find-a-retailer/'], 1)",
+  "retailer type select": "[data-testid='branch-finder__category-filter'] [data-testid='react-select-component']",
+  "retailer type selected value": "[data-testid='branch-finder__category-filter'] [class*='singleValue']",
+  "retailer type option": "[id^='react-select-'][id*='-option-']"
 }

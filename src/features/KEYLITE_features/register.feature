@@ -7,6 +7,8 @@ Feature: Register page
   # user straight in (no email verification step). Fine per this repo's
   # staging rules, but keep this to one scenario, same discipline as the
   # purchase-journey scenarios that place a real order each run.
+  # On production the submit is the final real submission: the scenario
+  # checks the button is ready, then stops as skipped (no account created).
   #
   Scenario: Registering a new account logs the user straight in
     Given I am on the "register" page
@@ -17,6 +19,6 @@ Feature: Register page
     And I fill in the "Register phone" input field with "07911123456"
     And I fill in the "Register password" input field with "Testing123!"
     And I fill in the "Register confirm password" input field with "Testing123!"
-    And I click on the "Register submit" button
+    And I click on the "Register submit" button as the final real submission
     And I wait for the page to settle
     Then I should be redirected to the "account" page

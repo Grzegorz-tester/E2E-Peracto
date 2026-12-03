@@ -1,0 +1,102 @@
+{
+  "home": {
+    "route": "/",
+    "regex": "^/$"
+  },
+  "login": {
+    "route": "/login",
+    "regex": "^/login$"
+  },
+  "account": {
+    "route": "/account",
+    "regex": "^/account$"
+  },
+  "account-orders": {
+    "route": "/account/orders",
+    "regex": "^/account/orders$"
+  },
+  "basket": {
+    "route": "/basket",
+    "regex": "^/basket$"
+  },
+  "checkout": {
+    "route": "/checkout",
+    "regex": "^/checkout$"
+  },
+  "checkout-thank-you": {
+    "route": "/checkout/thank-you",
+    "regex": "^/checkout/thank-you$"
+  },
+  "search-results": {
+    "route": "/search",
+    "regex": "^/search$"
+  },
+  "category-plp": {
+    "route": "/category/engine",
+    "regex": "^/category/[^/]+$"
+  },
+  "pdp": {
+    "route": "/products/r-door-mirror-103535",
+    "regex": "^/products/[^/]+$"
+  },
+  "parts-finder": {
+    "route": "/parts-finder",
+    "regex": "^/parts-finder$"
+  },
+  "parts-by-category": {
+    "route": "/parts-by-category",
+    "regex": "^/parts-by-category$"
+  },
+  "parts-by-brand": {
+    "route": "/parts-by-brand",
+    "regex": "^/parts-by-brand$"
+  },
+  "export-sales": {
+    "route": "/export-sales",
+    "regex": "^/export-sales$"
+  },
+  "about": {
+    "route": "/about",
+    "regex": "^/about$"
+  },
+  "contact": {
+    "route": "/contact",
+    "regex": "^/contact$"
+  },
+  "register": {
+    "route": "/register",
+    "regex": "^/register$"
+  },
+  "reset-password": {
+    "route": "/reset-password",
+    "regex": "^/reset-password$"
+  },
+  "account-profile": {
+    "route": "/account/profile",
+    "regex": "^/account/profile$"
+  },
+  "account-address-book": {
+    "route": "/account/address-book",
+    "regex": "^/account/address-book$"
+  },
+  "account-order-detail": {
+    "route": "/account/orders",
+    "regex": "^/account/orders/[^/]+$"
+  },
+  "sell-your-vehicle": {
+    "route": "/sell-your-vehicle",
+    "regex": "^/sell-your-vehicle$"
+  },
+  "delivery-details": {
+    "route": "/delivery-details",
+    "regex": "^/delivery-details$"
+  },
+  "compatible-pdp": {
+    "route": "/products/l-door-mirror-126797",
+    "regex": "^/products/l-door-mirror-126797$"
+  },
+  "opayo": {
+    "route": "/gateway/service/cardselection",
+    "regex": "^/gateway/service/"
+  }
+}

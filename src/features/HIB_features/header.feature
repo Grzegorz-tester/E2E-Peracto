@@ -100,6 +100,11 @@ Feature: Header functionality
     When I fill in the "Search products" input field with "<search term>"
     And I wait for the search results to update
     Then the "search results" should be displayed
+    # 2026-11-30, www.hib.co.uk: the MailerLite popup can open more than 8s
+    # after page load, i.e. after the dismissal above has given up, and then
+    # sits over the results so the click never reaches them (2 of 2 Solas
+    # runs). Check for it again just before the click.
+    And I dismiss the newsletter popup if present
     When I click on the "first search result" element
     # 2026-09-29: "eventually" (30s) rather than the default ~15s - confirmed
     # live on feature-hib-170: the PDP's server-side data fetch alone takes

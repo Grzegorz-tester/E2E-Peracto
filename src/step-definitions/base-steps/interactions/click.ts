@@ -328,8 +328,16 @@ When(
       // would otherwise silently leave it blocking every subsequent
       // interaction in the scenario. Retries the click itself, not just
       // the wait, for exactly that reappearing case.
+      //
+      // Only re-clicks while the element is still visible. CONFIRMED (InSinkErator
+      // EU staging, 2026-11-29, 3 RETRIED scenarios): "Select Portugal" reloads
+      // the page, which sometimes took longer than the 4s hidden-check, so the
+      // next iteration clicked a button that had already gone and waited 30s
+      // for it, failing a step whose click had in fact worked.
       await waitFor(async () => {
-        await clickElement(page, elementIdentifier, { force: true });
+        const stillVisible = await page.locator(elementIdentifier).first().isVisible().catch(() => false);
+        if (!stillVisible) return true;
+        await clickElement(page, elementIdentifier, { force: true, timeout: 5000 });
         return page.waitForSelector(elementIdentifier, { state: "hidden", timeout: 4000 }).then(() => true).catch(() => false);
       }, { timeout: 20000, wait: 500 });
     }

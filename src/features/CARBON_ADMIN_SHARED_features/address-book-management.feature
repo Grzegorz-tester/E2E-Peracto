@@ -131,6 +131,11 @@ Feature: Adding, Editing And Deleting A Billing Or Delivery Address
     And I fill in the "User Email" input field with a unique email, remembering it as "disposable user email"
     And I fill in the "User Account Number" input field with a unique value if present
     And I fill in the "User Company Name" input field with a unique value if present
+    # Intapart only (confirmed 2026-12-01): a required "Customer Type"
+    # (Trade/Personal) react-select blocks Save client-side with "This is a
+    # required field" and no API call. Mapped only in INTAPART_ADMIN's
+    # user-detail.json, so it's a no-op on every other tenant.
+    And I select the "Personal" option from the "User Customer Type" react-select if present
     And I click precisely on the "Save" element
     And I wait for the save to complete
     Then the "success toast" should be displayed

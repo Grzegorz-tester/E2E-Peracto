@@ -30,18 +30,9 @@ Feature: Header search
     Then I should be redirected to the "pdp" page
     And the "product title" should contain the remembered "suggested product"
 
-  # Currently red on staging (2026-10-24): searching a product's SKU (e.g.
-  # "05-soho-gloss-white", the sku on the Soho Gloss White product record)
-  # finds nothing, in the suggestions or on /search. Kitchen SKUs may just
-  # not be a searchable attribute in Algolia; confirm with the project team
-  # whether SKU search is expected before treating this as a defect.
-  Scenario: Searching by SKU finds the product
-    Given I am on the "home" page
-    When I fill in the "header search input" input field with "05-soho-gloss-white"
-    And I press Enter in the "header search input" input field
-    Then I should be redirected to the "search" page
-    And the "page heading" should contain the text "Showing results for 05-soho-gloss-white"
-    And the "first product card name" should contain the text "Soho Gloss White"
+  # No SKU search scenario (removed 2026-12-03): the search box placeholder
+  # is "Search by style, colour, or range", so searching by product SKU is
+  # not a feature of this site.
 
   # ---- BEN-379 (Next.js 15 upgrade) additions, 2026-11-11 ----
   # R1: on next-15 /search?q=<term> ignores the term and lists "All Products

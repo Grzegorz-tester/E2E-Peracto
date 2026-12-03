@@ -18,10 +18,13 @@ Feature: Accessories PLP
   # reopened for the Sort step, which closes it again the same way
   # afterwards.
 
+  # France, not Portugal, as the ecommerce market: on production Portugal is
+  # a non-ecommerce ("Where to buy") market, while France sells online on
+  # both staging and production (confirmed live 2026-11-30).
   Background:
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
-    And I click on the "Select Portugal" button if present
+    And I click on the "Select France" button if present
 
   @smoke
   Scenario: User can filter, sort, load more, and reach the correct PDP

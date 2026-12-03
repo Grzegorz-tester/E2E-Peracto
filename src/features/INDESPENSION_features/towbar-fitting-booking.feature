@@ -69,9 +69,11 @@ Feature: Towbar fitting booking
   # combination's first recommended towbar happens to be
   # "towbar-fixed-flange-pdp" itself, confirmed live).
   #
-  # WARNING: the last scenario below completes a REAL booking on staging
-  # every time it runs (fine per CLAUDE.md - Indespension is not HIB - but
-  # don't re-run this needlessly).
+  # 2026-12-02: the real booking submission is commented out on request, so
+  # no environment books a real fitting appointment any more. The last
+  # scenario fills the whole form and stops at "Confirm Your Booking",
+  # asserting it is displayed and enabled. To book for real again, restore
+  # the commented-out steps at the end of that scenario.
 
   Background:
     Given I am on the "towbars" page
@@ -93,7 +95,7 @@ Feature: Towbar fitting booking
     Then the current URL should contain "/products/"
     And the "Fitting week dropdown" should be displayed
 
-  Scenario: Completing the fitting-booking form books a real appointment and reaches the confirmation page
+  Scenario: Completing the fitting-booking form enables Confirm Your Booking
     # CORRECTION (2026-08-27): earlier revisions of this scenario (and the
     # postcode-retry step it now uses) were built on a "genuine inventory
     # exhaustion" theory - confirmed live, more than once, that every week
@@ -136,9 +138,10 @@ Feature: Towbar fitting booking
     And I fill in the "Booking phone" input field with "07377777777"
     And I fill in the "Booking note" input field with "Velstar Test - automated QA, please ignore."
     And I check the "Booking terms checkbox"
-    # Final real submission: clicked on staging/release, but on production
-    # the journey stops here (button asserted visible + enabled, rest skipped).
-    And I click on the "Confirm Your Booking" button as the final real submission
-    Then the "Confirm Your Booking" should not be displayed
-    When I click on the "Finish" button
-    Then I should be redirected to the "towbar-booking-complete" page
+    # Stop before the real booking is sent (commented out 2026-12-02).
+    Then the "Confirm Your Booking" should be displayed
+    And the "Confirm Your Booking" should be enabled
+    # And I click on the "Confirm Your Booking" button as the final real submission
+    # Then the "Confirm Your Booking" should not be displayed
+    # When I click on the "Finish" button
+    # Then I should be redirected to the "towbar-booking-complete" page

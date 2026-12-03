@@ -543,13 +543,22 @@ When(/^I fill in the Adyen test card details$/, { timeout: 60000 }, async functi
 // - a plain CSS selector string can't reach across an iframe boundary, so
 // this reads the RAW selector value and re-wraps it in frameLocator here,
 // the one case in this file needing an iframe boundary).
-When(/^I click on the "([^"]*)" button and verify it opens a popup redirecting to "([^"]*)"$/, async function (this: ScenarioWorld, elementKey: ElementKey, expectedHost: string) {
+// Step budget covers the 60s toPass below: without it cucumber killed the
+// step at SCRIPT_TIMEOUT (20s) and the abandoned waitForEvent then failed the
+// NEXT scenario with a misattributed error (Russells, 2026-11-30).
+When(/^I click on the "([^"]*)" button and verify it opens a popup redirecting to "([^"]*)"$/, { timeout: 90000 }, async function (this: ScenarioWorld, elementKey: ElementKey, expectedHost: string) {
     const { screen: { page }, globalConfig } = this;
     const frameSelector = getElementLocator(page, `${elementKey} iframe`, globalConfig);
     const buttonSelector = getElementLocator(page, elementKey, globalConfig);
 
     await expect(async () => {
         const popupPromise = page.context().waitForEvent("page", { timeout: 15000 });
+        // If the click below throws, this attempt never awaits popupPromise;
+        // its later rejection would then surface in whichever scenario is
+        // running by then (seen 2026-11-30: one PayPal failure failed 8
+        // unrelated Russells scenarios). Mark it handled; the await below
+        // still rethrows on the normal path.
+        popupPromise.catch(() => {});
         await page.frameLocator(frameSelector).locator(buttonSelector).click();
         const popup = await popupPromise;
         await popup.waitForLoadState("domcontentloaded");
@@ -578,7 +587,7 @@ When(/^I click on the "([^"]*)" button and verify it opens a popup redirecting t
 // checkout-thank-you redirect or that specific payment-error text (a
 // scenario using this step needs to handle both outcomes explicitly
 // rather than assuming success).
-When(/^I pay with the "([^"]*)" GlobalPayments test card$/, { timeout: 30000 }, async function (this: ScenarioWorld, cardName: string) {
+When(/^I pay with the "([^"]*)" GlobalPayments test card$/, { timeout: 50000 }, async function (this: ScenarioWorld, cardName: string) {
     refuseIfProduction(`I pay with the "${cardName}" GlobalPayments test card`);
     const { screen: { page } } = this;
 
@@ -587,7 +596,9 @@ When(/^I pay with the "([^"]*)" GlobalPayments test card$/, { timeout: 30000 }, 
         throw new Error(`Unknown GlobalPayments test card "${cardName}". Add it to payment-test-cards.ts.`);
     }
 
-    await page.waitForSelector('iframe[name="card-number"]', { state: "visible", timeout: 15000 });
+    // The hosted card fields can take over 15s to appear when staging is
+    // slow (Russells, 2026-12-01: two runs timed out at 15s), so allow 30s.
+    await page.waitForSelector('iframe[name="card-number"]', { state: "visible", timeout: 30000 });
 
     const numberInput = page.frameLocator('iframe[name="card-number"]').locator('#secure-payment-field');
     await withActionDiagnostics(

@@ -14,20 +14,20 @@ Feature: Login and password reset
   @smoke
   Scenario: Submitting an empty login form is rejected by client-side validation
     Given I am on the "login" page
-    When I click on the "Sign In" button
+    When I click precisely on the "Sign In" button, dismissing the "Accept cookies" if it interferes
     Then the "login alert" should not be displayed
 
   Scenario: User cannot log in with a wrong password
     Given I am on the "login" page
     When I fill in the "Email address" input field with the "logged in" user's email
     And I fill in the "Password" input field with "WrongPassword123!"
-    And I click on the "Sign In" button
+    And I click precisely on the "Sign In" button, dismissing the "Accept cookies" if it interferes
     Then the "login alert" should contain the text "Invalid credentials."
     And I should be redirected to the "login" page
 
   Scenario: User can request a password reset via the Forgotten password link
     Given I am on the "login" page
-    When I click on the "Forgotten your password" link
+    When I click precisely on the "Forgotten your password" link, dismissing the "Accept cookies" if it interferes
     Then I should be redirected to the "reset-password" page
     When I fill in the "Email address" input field with the "logged in" user's email
     And I click on the "Submit" button

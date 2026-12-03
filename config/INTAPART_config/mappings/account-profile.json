@@ -1,0 +1,7 @@
+{
+  "First name": "input[name=\"firstName\"]",
+  "Last name": "input[name=\"lastName\"]",
+  "Contact number": "input[name=\"telephone\"]",
+  "Save Changes": "[data-testid=\"save-changes-button\"]",
+  "toast message": ".Toastify__toast"
+}

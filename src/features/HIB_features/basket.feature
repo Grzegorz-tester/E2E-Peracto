@@ -19,7 +19,10 @@ Feature: Place Order (Basket) page
     Then the "search results" should be displayed
     And the "first search result" should be displayed
     When I click on the "X" button
-    Then the "search results" should not be displayed
+    # 2026-11-30, www.hib.co.uk: closing now hides the results panel but
+    # leaves it in the page (emptied, "No results found."), so check it is
+    # hidden rather than gone.
+    Then the "search results" should not be visible
     Examples:
       | product  |
       | Vanquish |
@@ -32,7 +35,10 @@ Feature: Place Order (Basket) page
     And the "first search result" should not be displayed
     And the "No results found message" should be displayed
     When I click on the "X" button
-    Then the "search results" should not be displayed
+    # 2026-11-30, www.hib.co.uk: closing now hides the results panel but
+    # leaves it in the page (emptied, "No results found."), so check it is
+    # hidden rather than gone.
+    Then the "search results" should not be visible
     Examples:
       | product              |
       | non existing product |

@@ -85,5 +85,7 @@
   "footer Sitemap link": "[data-testid=\"footer__company\"] a[href=\"/sitemap\"]",
   "Stay Inspired Subscribe": "#subscribe-block a:has-text(\"Subscribe\")",
   "newsletter signup iframe": "iframe[src*=\"mailerlite.com\"]",
-  "newsletter signup email": "input[name=\"fields.email\"]"
+  "newsletter signup email": "input[name=\"fields.email\"]",
+  "product find a retailer button": "button:text-is('Find a Retailer')",
+  "footer find a retailer link": "[data-testid='footer__desktop'] a[href='/find-a-retailer']"
 }

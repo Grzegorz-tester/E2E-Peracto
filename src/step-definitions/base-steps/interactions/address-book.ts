@@ -31,7 +31,7 @@ const fillAddressForm = async (
     await clickElement(page, getElementLocator(page, "Save address", globalConfig));
 };
 
-When(/^I add a new (delivery|billing) address with the following details:$/, async function (this: ScenarioWorld, type: string, table: DataTable) {
+When(/^I add a new (delivery|billing) address with the following details:$/, { timeout: 60000 }, async function (this: ScenarioWorld, type: string, table: DataTable) {
     const { screen: { page }, globalConfig } = this;
     const row = table.rowsHash();
 
@@ -39,12 +39,24 @@ When(/^I add a new (delivery|billing) address with the following details:$/, asy
 
     const addButton = page.locator(addButtonSelector(type));
     if (await addButton.count() > 0) {
-        await withActionDiagnostics(
-            `to click the "${type}" add-address button (${addButtonSelector(type)})`,
-            () => describeLocator(addButton, `the "${type}" add-address button`),
-            () => addButton.click()
-        );
-        await page.waitForSelector(getElementLocator(page, "address first name", globalConfig), { state: "visible", timeout: 35000 });
+        // A click before React hydrates the address book is silently dropped
+        // (confirmed live on Russells staging 2026-11-30: the form never
+        // opened in the run, but opened at once when clicked a few seconds
+        // after load), so re-click until the form appears.
+        const firstName = page.locator(getElementLocator(page, "address first name", globalConfig));
+        await waitFor(async () => {
+            if (await firstName.isVisible()) return true;
+            await withActionDiagnostics(
+                `to click the "${type}" add-address button (${addButtonSelector(type)})`,
+                () => describeLocator(addButton, `the "${type}" add-address button`),
+                () => addButton.click()
+            );
+            return firstName.waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
+        }, {
+            timeout: 35000,
+            wait: 500,
+            expected: `the address form ("address first name") to open after clicking the "${type}" add-address button`,
+        });
     }
 
     await fillAddressForm(page, globalConfig, row);
@@ -67,7 +79,7 @@ When(/^I add a new (delivery|billing) address with the following details:$/, asy
     this.globalVariables[`last added ${type} address number`] = String(newAddressNumber);
 });
 
-When(/^I edit the last added (delivery|billing) address with the following details:$/, async function (this: ScenarioWorld, type: string, table: DataTable) {
+When(/^I edit the last added (delivery|billing) address with the following details:$/, { timeout: 60000 }, async function (this: ScenarioWorld, type: string, table: DataTable) {
     const { screen: { page }, globalConfig } = this;
     const row = table.rowsHash();
     const addressNumber = Number(this.globalVariables[`last added ${type} address number`]);
@@ -83,7 +95,7 @@ When(/^I edit the last added (delivery|billing) address with the following detai
     );
 });
 
-When(/^I remove the last added (delivery|billing) address$/, async function (this: ScenarioWorld, type: string) {
+When(/^I remove the last added (delivery|billing) address$/, { timeout: 60000 }, async function (this: ScenarioWorld, type: string) {
     const { screen: { page } } = this;
     const addressNumber = Number(this.globalVariables[`last added ${type} address number`]);
 

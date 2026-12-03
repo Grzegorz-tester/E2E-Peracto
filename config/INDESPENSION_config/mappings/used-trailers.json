@@ -4,5 +4,10 @@
   "Price high to low": "[role='option']:has-text('Price - high to low')",
   "product card": "[data-testid='product-card']",
   "product card price": "[data-testid='product-card__now-price']",
-  "first product name": "[data-testid='product-card__name']:nth-of-type(1)"
+  "first product name": "[data-testid='product-card__name']:nth-of-type(1)",
+  "sort by option": "[role='option']",
+  "Default sort": "[role='option']:has-text('Default')",
+  "load more button": "[data-testid='algolia-infinite-pagination__load-more']",
+  "current items count": "[data-testid='algolia-infinite-pagination__current-items']",
+  "total items count": "[data-testid='algolia-infinite-pagination__total-items']"
 }

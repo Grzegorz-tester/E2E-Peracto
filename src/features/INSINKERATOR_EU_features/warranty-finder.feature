@@ -28,6 +28,7 @@ Feature: Warranty finder
   # Avoids depending on any fixed/pre-seeded record, since the finder only
   # ever matches an exact last name + serial number pair - registers a fresh
   # product moments earlier instead.
+  @completes-registration
   Scenario: Looking up a warranty for a freshly registered product returns a success message with the registration date, product and serial number
     Given I navigate directly to the path "/en-gb/product-registration"
     And I click on the "Accept cookies" button if present

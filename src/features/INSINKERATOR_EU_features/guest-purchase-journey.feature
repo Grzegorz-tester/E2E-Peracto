@@ -10,6 +10,7 @@ Feature: Guest purchase journey
   # repeated across retries/configs - do the same here.
 
   @smoke
+  @places-real-order
   Scenario: User can complete a guest purchase through to the thank-you page
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present

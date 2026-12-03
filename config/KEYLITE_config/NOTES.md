@@ -5,7 +5,11 @@ Keylite Roof Windows storefront (Peracto/Carbon-based Next.js, like MIPA): roof 
 ## Environments
 - `env/KEYLITE_STAGING.env` -> `https://staging.keyliteroofwindows.pub/` (staging, free rein: real Braintree sandbox orders, registrations, agreed form submissions).
 - `env/KEYLITE_RELEASE.env` -> `https://2-1-0.keyliteroofwindows.pub/` (release, treated as staging). The numbered host bumps per sprint: update `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` and `hosts.json` `release_branch` together.
-- No production env exists for Keylite (as of 2026-10-24).
+- `env/KEYLITE_PROD.env` -> `https://www.keyliteroofwindows.com/` (production, added 2026-12-01). Never place an order, register or submit a real form. Purchase journeys, contact/newsletter submits and order-history are excluded by tag; register.feature stops at "as the final real submission". Checkout validation goes as far as Review & Pay, never Pay. Editing the test account's own profile is allowed. Credentials: `KEYLITE_PROD_LOGGED_IN_EMAIL`/`_PASSWORD` (`PROJECT=keylite_prod`); without them login falls back silently to the generic staging account. Mailchimp is blocked as on staging. First full run 2026-12-01: 34 passed, 12 failed, 1 passed on retry, register gated. Fixed the same day; the 6 affected features re-ran 21/21 with no retries:
+  - A CookieYes consent banner appears on production only, loaded via tag manager so it isn't in the static HTML. It covered the PDP option lozenges, so clicks no-op'd and Add to Basket stayed disabled (7 scenarios) and the opening operation stayed "Fixed". `cookieyes.com` is now in `BLOCK_REQUEST_HOSTS`. The blinds scenarios also failed during this run (one screenshot was an S3 AccessDenied XML page), but they passed once CookieYes was blocked.
+  - The replacement enquiry form on production is a Quottrr iframe embed (`app.quottrr.com/intake/...`), not a first-party `<form>`. "enquiry form" now matches either.
+  - Second full run (17:15): 45 passed, 1 failed, 1 passed on retry, register gated. The PDP opening-operation scenario clicked "operating kit none option" before the kit list had rendered (failed on both attempts). It now waits up to 15s first, and passed 2/2 with retries off. The profile contact-number scenario passed on retry: on the first attempt the saved number showed the old value after the reload for the full 15s, even though "User successfully updated" had appeared. Seen once; if it repeats, suspect production caching of the profile read.
+  - Production differs from staging: `/products/blackout-blinds` works on production (it crashed on staging 2026-11-30, fixed by 2026-12-02), and the ray.lux PDP has the same Kerb Type > Opening Operation (Electric/Fixed/Manual) layout as staging.
 - `LOGIN_SUCCESS_URL` is `/account`, not `/`.
 
 ## Test accounts and data
@@ -22,6 +26,7 @@ Keylite Roof Windows storefront (Peracto/Carbon-based Next.js, like MIPA): roof 
 ## Known site defects (expected red)
 - Account address book "Add new address": server action returns 200 with body `{"data":{"error":"An error has occurred. Please try again."}}` for a valid payload (confirmed 2026-09-06, RE-CONFIRMED 2026-09-23). Scenario scaled back to read-only. Do not re-attempt add/edit/delete there until Keylite fixes it.
 - Same form mangles postcodes before sending ("SW1A 2AA" sent as "SW 1 A 2 AA").
+- 2026-11-30: `/products/blackout-blinds` on staging crashes client-side to the "500 Application Error" page (HTTP 200; `TypeError: v.find is not a function` inside a `.map` in chunk 9889). Reproduced twice; the window PDP is fine, so it looks like blind product data that is no longer an array. Takes out all 3 blinds-configurator scenarios plus the engineer promo scenario in basket-interactions. Couldn't compare with 2-1-0 (host gone, TLS error). Not test-fixable. RESOLVED by 2026-12-02 (see below).
 - Checkout accepts "NOTAPOSTCODE" as a UK delivery postcode (open question for Keylite, deliberately not asserted either way).
 
 ## Quirks and gotchas
@@ -55,3 +60,17 @@ Keylite Roof Windows storefront (Peracto/Carbon-based Next.js, like MIPA): roof 
 
 _Last reviewed: 2026-10-24. Sources: memory notes + feature file comments._
 - 2026-11-23 smoke run on staging after the redundancy cut: 4/4 including the moved @smoke "Removing the only item empties the basket"; login passed on retry.
+
+## KEYL-384 Next.js upgrade coverage (2026-12-02)
+- KEYL-384 (Next 15 / React 19 / Node 24) is Done and live: staging and production both report Next 15.5.28 (`window.next.version`). `2-1-0.keyliteroofwindows.pub` fails TLS (host torn down), so KEYLITE_RELEASE can't run until repointed. No pre-upgrade host is left, so these checks guard against regressions from here on rather than prove what the upgrade changed.
+- Added, ported from Benchmarx BEN-379 / InSinkErator EU: `navigation.feature` (footer, logo, Basket, Account links navigate client-side), `global-layout.feature` (no failed data calls or console errors on 13 templates), a direct `/search?q=blind` + reload scenario in `search.feature`, and the old pagination scenario in `products.feature` replaced by a stronger one (16 per page, 3 sort options, Next shows a different first card; the old one passed even if Next did nothing).
+- 2026-12-02: console-error checks REMOVED from global-layout.feature at the user's request (unrelated errors cluttered the reports); it now checks failed data calls only. The defects below are no longer asserted anywhere.
+- Results 2026-12-02: staging 12/16, production 12/16. All reds are known defects, present on both hosts:
+  - React error #418 (hydration mismatch) on every PDP, window and blind.
+  - `/branches`: "[react-google-places-autocomplete]: Google script not loaded", 5 of 5 loads per host. Postcode search still works. Page and map load fine; the cause (checked 2026-12-02, staging) is that Maps is requested with `libraries=core` only, so `google.maps.places` never exists and typing a town ("Manch") gives no suggestions. Same root cause as JTDove.
+  - Production only: replacement enquiry form logs "Invalid Sentry Dsn", so that page's errors are not reaching Sentry.
+- Behaviour identical on both hosts, so not asserted: PLP paging is client-side with no `?page=` in the URL, and a direct `?page=2` shows page 1.
+- The desktop header has no top-level page links (sections sit behind the Menu button). `home.feature`'s "Products nav link" (`a[href='/category/all']`) actually matches the footer's "All Keylite Products" link.
+- Staging data seen 2026-12-02: the PLP leads with "Velstar Test Product 1790545497881", £23.99. It is an Algolia ghost: the product no longer exists in Peracto (not in the API's 44 products), and its card links to `/products/velstar-test-product-1790545497881-vel-test-45498918`, which renders "We couldn't find the page you're looking for" (HTTP 200). Probably left by a failed product-variant-management run (2026-09-27) whose product was later deleted without the delete syncing to Algolia, the same delete-sync gap seen on Andy Thornton. It can't be removed through Peracto; it needs a developer with Algolia access. Until then it shifts which product is "first" on the staging PLP. The menu drawer's first item is a "QA Smoke Test Page".
+- `/products/blackout-blinds` no longer crashes on staging (the 2026-11-30 "500 Application Error" is gone), and the blinds scenarios are green again (confirmed in the 2026-12-02 13:12 full staging regression: 65/68, no retried passes, the only reds the three known console-error defects above).
+- The direct-path step now handles `?` correctly (fixed for JTDove), so `I navigate directly to the path "/search?q=..."` works here; the old warning in search.feature is corrected.

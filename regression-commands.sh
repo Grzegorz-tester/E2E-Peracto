@@ -67,13 +67,34 @@
 # COMMON_CONFIG_FILE=env/INDESPENSION_PROD.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/INDESPENSION_ADMIN_PROD.env ./run_tests.sh regression
 
-# ---- Insinkerator ----
+# ---- Insinkerator (UK) ----
 # COMMON_CONFIG_FILE=env/INSINKERATOR_STAGING.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/INSINKERATOR_ADMIN_STAGING.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/INSINKERATOR_PROD.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/INSINKERATOR_ADMIN_PROD.env ./run_tests.sh regression
+
+# ---- Insinkerator EU ----
 # COMMON_CONFIG_FILE=env/INSINKERATOR_EU_STAGING.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/INSINKERATOR_EU_ADMIN_STAGING.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/INSINKERATOR_EU_RELEASE.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/INSINKERATOR_EU_ADMIN_RELEASE.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/INSINKERATOR_EU_PROD.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/INSINKERATOR_EU_ADMIN_PROD.env ./run_tests.sh regression
+# IE-463 PHP upgrade checks only (API, failed-call journeys, XML sitemaps; run on release and staging and compare):
+# COMMON_CONFIG_FILE=env/INSINKERATOR_EU_RELEASE.env FEATURE_PATH="src/features/INSINKERATOR_EU_features/{api-contracts,platform-upgrade-health,sitemaps-xml}.feature" ./run_tests.sh regression
+
+# ---- Intapart ----
+# COMMON_CONFIG_FILE=env/INTAPART_STAGING.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/INTAPART_RELEASE.env ./run_tests.sh regression
+# Smoke only:
+# COMMON_CONFIG_FILE=env/INTAPART_STAGING.env ./run_tests.sh smoke
+# COMMON_CONFIG_FILE=env/INTAPART_RELEASE.env ./run_tests.sh smoke
+# IN-45 Next.js upgrade checks only (BEN-379 equivalents; run on both and compare):
+# COMMON_CONFIG_FILE=env/INTAPART_RELEASE.env FEATURE_PATH="src/features/INTAPART_features/{global-layout,navigation,search,category-plp,footer-newsletter-signup}.feature" ./run_tests.sh regression
+# Checkout and payments only (real staging-API orders, Opayo sandbox):
+# COMMON_CONFIG_FILE=env/INTAPART_STAGING.env FEATURE_PATH="src/features/INTAPART_features/{guest-purchase-journey,logged-in-purchase-journey,payments,checkout-validation}.feature" ./run_tests.sh regression
+# Forms only (real Velstar Test submissions: contact, enquiries, register, password reset):
+# COMMON_CONFIG_FILE=env/INTAPART_STAGING.env FEATURE_PATH="src/features/INTAPART_features/{forms,register,pdp-content-and-navigation,logging-in}.feature" ./run_tests.sh regression
 
 # ---- JTDove ----
 # COMMON_CONFIG_FILE=env/JTDOVE_STAGING.env ./run_tests.sh regression
@@ -93,6 +114,8 @@
 # COMMON_CONFIG_FILE=env/KEYLITE_ADMIN_STAGING.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/KEYLITE_RELEASE.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/KEYLITE_ADMIN_RELEASE.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/KEYLITE_PROD.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/KEYLITE_ADMIN_PROD.env ./run_tests.sh regression
 
 # ---- KOOL ----
 # COMMON_CONFIG_FILE=env/KOOLTECH_STAGING.env ./run_tests.sh regression
@@ -117,6 +140,7 @@
 
 # ---- Russells ----
 # COMMON_CONFIG_FILE=env/RUSSELLS_STAGING.env ./run_tests.sh regression
+# COMMON_CONFIG_FILE=env/RUSSELLS_PROD.env ./run_tests.sh regression
 # COMMON_CONFIG_FILE=env/RUSSELLS_ADMIN_STAGING.env ./run_tests.sh regression
 
 # ---- Watco (UK + regional variants) ----
@@ -389,6 +413,19 @@
 # has none). First runs: storefront 130/131 (one flake, passed on re-run),
 # admin 80/84 - the 4 Orders failures are a REAL production defect: the Orders
 # API (prod-api.hib.pub/orders) returns 500 after ~29s, so the list never loads.
+
+# ---- Intapart ----
+# Storefront only (no admin project). Set up 2026-11-26 for IN-45 (Next.js
+# 14.2.35 -> 15/16, React 19). STAGING = staging.intapart.pub (Next 14
+# baseline), RELEASE = feature-next-15.intapart.pub (Next 15.5.29), which
+# shares the staging API - both are treated as staging, real orders OK.
+# Compare the two runs: a scenario red only on RELEASE is an upgrade
+# candidate. Expected red on BOTH: Parts by Category/Brand crash, empty
+# meta descriptions. Expected red on RELEASE only: the react-select
+# findDOMNode crash (real IN-45 regression: Contact, PDP enquiry, Register)
+# and the 3 checkouts, because Opayo returns to staging's thank-you page
+# (environment, not code). 2026-11-27: STAGING 60/64, RELEASE 52/64. Each
+# full run places ~4 staging orders. Details: config/INTAPART_config/NOTES.md.
 
 # ---- JTDove ----
 # Feature files are tagged @regression (smoke cases also @smoke). The users

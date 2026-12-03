@@ -1,0 +1,6 @@
+{
+  "account menu": "[data-testid=\"account-menu\"]",
+  "recent orders": "[data-testid=\"recent-orders\"]",
+  "Orders link": "[data-testid=\"account-menu\"] a[href=\"/account/orders\"]",
+  "Sign Out": "[data-testid=\"account-menu__logout\"]"
+}

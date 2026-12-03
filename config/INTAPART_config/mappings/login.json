@@ -1,0 +1,7 @@
+{
+  "Email address": "[data-testid=\"login-form\"] input[name=\"email\"]",
+  "Password": "[data-testid=\"login-form\"] input[name=\"password\"]",
+  "Sign In": "[data-testid=\"login-form__sign-in-button\"]",
+  "login error": "[data-testid=\"login-form__title\"] + p",
+  "Forgotten password link": "[data-testid=\"login-form__forgotten-password-link\"]"
+}

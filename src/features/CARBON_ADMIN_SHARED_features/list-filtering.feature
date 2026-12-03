@@ -72,14 +72,24 @@ Feature: Filtering Every Other Peracto Admin List
       | parent        | nav item          | field | row values           | filter field |
       | Products      | Categories        | Name  | category name         | Name filter  |
       | Content       | Pages             | Name  | page name             | Name filter  |
+      | Users         | All Users         | Email | user email            | Email filter |
+
+    # Split into its own Examples block so tenants with no articles can opt
+    # out. InSinkErator EU production excludes it: Articles and Article
+    # Categories are both empty there (confirmed live, 2026-11-30), and
+    # production admin is read-only, so nothing can be seeded.
+    @requires-articles
+    Examples:
+      | parent        | nav item          | field | row values           | filter field |
       | Content       | Articles          | Heading | article heading     | Heading filter |
       | Content       | Article Categories | Name | article category name | Name filter  |
-      | Users         | All Users         | Email | user email            | Email filter |
 
     # Split into its own Examples block so tenants without a Product
     # Variants tab can opt out via @product-variants, like the tab sweeps.
     # Benchmarx has no such tab (confirmed live, 2026-10-24).
-    @product-variants
+    # @requires-product-variants is for a tenant that has the tab but no
+    # variants: InSinkErator EU production (empty, confirmed live 2026-11-30).
+    @product-variants @requires-product-variants
     Examples:
       | parent        | nav item          | field | row values           | filter field |
       | Products      | Product Variants  | SKU   | variant SKU           | SKU filter   |

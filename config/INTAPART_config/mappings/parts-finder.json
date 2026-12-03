@@ -1,0 +1,9 @@
+{
+  "reg input": "input[placeholder=\"Your Reg\"]",
+  "Find Parts": "button:has-text(\"Find Parts\")",
+  "current vehicle": ":text(\"Your Current Vehicle\")",
+  "part categories heading": "h2:text-is(\"Car Parts\"), h1:text-is(\"Car Parts\")",
+  "Mirrors category": ":nth-match(a:visible:text-is(\"Mirrors\"), 1)",
+  "Change Vehicle": ":nth-match(a:visible:has-text(\"Change Vehicle\"), 1)",
+  "product card names": "[data-testid=\"product-card__name\"]"
+}

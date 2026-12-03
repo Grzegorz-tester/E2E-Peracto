@@ -19,3 +19,5 @@ dist/
 reports/*ADHOC*/
 reports/adhoc/
 reports/*/*.log
+reports/*.pdf
+reports/scratch_*/

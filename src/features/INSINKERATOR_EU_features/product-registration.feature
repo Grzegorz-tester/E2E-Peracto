@@ -32,6 +32,7 @@ Feature: Product registration
 
   # 2026-11-22: en-gb successful submit removed, covered by warranty-finder.feature's freshly registered product scenario.
 
+  @completes-registration
   Scenario: A fully completed de registration submits successfully
     Given I navigate directly to the path "/de/product-registration"
     And I click on the "Accept cookies" button if present

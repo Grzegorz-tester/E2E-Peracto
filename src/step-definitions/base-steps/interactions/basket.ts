@@ -3,22 +3,21 @@ import { ScenarioWorld } from "../../setup/world";
 import { waitFor } from "../../support-functions/wait-for-behaviour";
 import { describeLocator, getElementLocator } from "../../support-functions/web-element-helper";
 import { clickElement, withActionDiagnostics } from "../../support-functions/html-behaviour";
+import { parsePrice as parseSharedPrice } from "../../support-functions/price-helper";
 
 // Currency-symbol-agnostic and decimal/thousands-separator-agnostic: this
 // framework's projects render prices as "58,00 €" (comma decimal, symbol
 // last) on some storefronts and "£58.00" (period decimal, symbol first) on
 // others - whichever of "." or "," appears LAST in the numeric run is the
 // real decimal separator, the other (if present) is a thousands separator.
+// Delegates to the shared parser (which also handles "1 014,45 €"), but
+// keeps this file's original "0 when there's no number at all" behaviour.
 const parsePrice = (text: string | null): number => {
-    const match = text?.match(/[\d.,]*\d/);
-    if (!match) return 0;
-    const raw = match[0];
-    const lastComma = raw.lastIndexOf(",");
-    const lastDot = raw.lastIndexOf(".");
-    const normalized = lastComma > lastDot
-        ? raw.replace(/\./g, "").replace(",", ".")
-        : raw.replace(/,/g, "");
-    return parseFloat(normalized);
+    try {
+        return parseSharedPrice(text);
+    } catch {
+        return 0;
+    }
 };
 
 // Derives the expected total from the CURRENT unit price rather than a

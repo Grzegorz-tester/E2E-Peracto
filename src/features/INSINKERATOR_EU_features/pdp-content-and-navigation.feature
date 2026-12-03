@@ -2,7 +2,11 @@
 Feature: PDP content and navigation
 
   # Ported from P3Playwright's insinkerator_eu/tests/pdp/
-  # pdp-content-and-navigation.test.ts, on /products/standard-460 - a
+  # pdp-content-and-navigation.test.ts, originally on /products/standard-460,
+  # now /products/evolution-plus-750-ec: standard-460 is a 404 on production
+  # (although still in its products sitemap), while evolution-plus-750-ec has
+  # every block below on both staging and production (checked 2026-11-30;
+  # France selected, see the market note in basket-interactions.feature). A
   # configurable-bundle PDP also covered for its configurator/basket
   # behaviour by product-configurator.feature. This covers the rest of that
   # same PDP's content and navigation surface: the Overview/Features/
@@ -13,8 +17,8 @@ Feature: PDP content and navigation
   Background:
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
-    And I click on the "Select Portugal" button if present
-    And I navigate directly to the path "/products/standard-460"
+    And I click on the "Select France" button if present
+    And I navigate directly to the path "/products/evolution-plus-750-ec"
 
   Scenario: Overview/Features/Specifications/Downloads accordion allows only one section open at a time
     Then the "accordion trigger" accordion should allow only one section open at a time

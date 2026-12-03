@@ -36,7 +36,7 @@ Feature: Book a design consultation
     Then I should see "3" "branch options" displayed
     When I click on the "first branch option" element
     And I click on the "NEXT" button
-    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds branch?"
+    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds Elland Road branch?"
     And the "Online consultation option" should be displayed
     And the "In-branch consultation option" should be displayed
     When I click on the "In-branch consultation option" element
@@ -77,18 +77,18 @@ Feature: Book a design consultation
     And I click on the "SHOW BRANCHES" button
     And I click on the "first branch option" element
     And I click on the "NEXT" button
-    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds branch?"
+    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds Elland Road branch?"
     When I click on the "In-branch consultation option" element
     And I click on the "NEXT" button
     Then the "step heading" should contain the text "Choose a date and time"
     When I click on the "PREVIOUS" button
-    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds branch?"
+    Then the "step heading" should contain the text "What type of consultation would you like to book at the Leeds Elland Road branch?"
     And the "NEXT" should be enabled
     When I click on the "PREVIOUS" button
     Then the "step heading" should contain the text "Find your nearest branch"
     And the "NEXT" should be enabled
     When I click on the "NEXT" button
-    Then the "step heading" should contain the text "Leeds branch"
+    Then the "step heading" should contain the text "Leeds Elland Road branch"
 
   # BK-04 and BK-05: only available dates and slots are offered, and
   # CONFIRM BOOKING stays disabled while the contact details are empty or

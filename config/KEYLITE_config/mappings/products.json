@@ -3,5 +3,11 @@
   "PLP product cards": "[data-testid='algolia-hits']",
   "PLP product card": "[data-testid='product-card']",
   "PLP view product": "[data-testid='product-card__view-product']",
-  "PLP pagination next": "[data-testid='algolia-pagination__next-button']"
+  "PLP pagination next": "[data-testid='algolia-pagination__next-button']",
+  "PLP product name": "[data-testid='product-card__name']",
+  "PLP sort by": "[data-testid='algolia-sort-by'] button[role='combobox']",
+  "sort by option": "[role='option']",
+  "Default sort": "[role='option']:has-text('Default')",
+  "Price low to high": "[role='option']:has-text('Price - low to high')",
+  "Price high to low": "[role='option']:has-text('Price - high to low')"
 }

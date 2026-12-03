@@ -25,6 +25,19 @@ export const navigateToPage = async (
     // waits for HTML parsing, which is all navigation needs here since
     // every step already waits for its own specific element afterward.
     await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 60000 });
+
+    // Opt-in per project (SETTLE_AFTER_NAVIGATION=true in its env file):
+    // the same bounded wait as the "I wait for the page to settle" step,
+    // applied after every page navigation. CONFIRMED live (Insinkerator EU
+    // staging, 2026-11-29): the first click after a goto (Menu, Add to
+    // Basket, Sign In, quantity "+") was intermittently lost because the
+    // page wasn't interactive yet, while a settle before that one click
+    // fixed it and the next unwaited click failed instead. Best-effort: a
+    // tracker that never goes idle only costs the 8s cap.
+    if (process.env.SETTLE_AFTER_NAVIGATION === "true") {
+        await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
 };
 
 const pathMatchesPageId = (

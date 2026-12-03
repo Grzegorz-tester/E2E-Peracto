@@ -14,6 +14,7 @@ Feature: Footer newsletter sign-up
     And I click on the "Select Portugal" button if present
 
   @smoke
+  @submits-real-form
   Scenario: User can submit the newsletter form, which validates email input and surfaces a response
     Then the "newsletter form" should be displayed
     And the "newsletter email input" should be displayed

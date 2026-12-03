@@ -1,0 +1,9 @@
+{
+  "order detail heading": ":text-matches(\"Order No\\\\. \\\\d{6}\")",
+  "order detail content": "body",
+  "order line title": "[data-testid=\"basket__product-card__title\"]",
+  "order line sku": "[data-testid=\"basket__product-card__sku\"]",
+  "order subtotal": "[data-testid=\"order_subtotal\"]",
+  "order shipping total": "[data-testid=\"order_shipping-total\"]",
+  "order total": "[data-testid=\"order_total\"]"
+}

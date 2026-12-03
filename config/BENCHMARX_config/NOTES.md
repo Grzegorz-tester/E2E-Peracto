@@ -6,7 +6,7 @@ Benchmarx Kitchens & Joinery storefront (Travis Perkins brand, Peracto on Next.j
 - `env/BENCHMARX_STAGING.env` -> https://staging.benchmarx.pub. Free rein, BUT see "Consultation booking" below: the booking form talks to real branch calendars.
 - `env/BENCHMARX_RELEASE.env` -> https://3-6-0.benchmarx.pub since 2026-11-23 (was https://next-15.benchmarx.pub, added 2026-11-11 for BEN-379, the Next.js 15.5.28 / React 19 / Node 24 upgrade; the next-15 sections below refer to that host). Treated as staging. Expected behaviour is always "same as staging": run both and compare.
 - No production env yet. Production is www.benchmarxkitchens.co.uk; if one is added, all CLAUDE.md production rules apply.
-- `PARALLEL=1`, `RETRY=1`, `SCRIPT_TIMEOUT=25000`. No cookie banner seen on staging, so no `BLOCK_REQUEST_HOSTS`.
+- `PARALLEL=1`, `RETRY=1`, `SCRIPT_TIMEOUT=25000`. `BLOCK_REQUEST_HOSTS=getsitecontrol.com getsitectrl.com cookieyes.com` on staging and release (2026-12-03, see the 2026-12-02 run below).
 
 ## Test accounts and data
 - Every scenario runs as a guest. `users.json` only defines `guest`; trade sign-in exists (`/trade-customers/Sign-in-or-register`) but isn't covered.
@@ -19,7 +19,7 @@ Benchmarx Kitchens & Joinery storefront (Travis Perkins brand, Peracto on Next.j
 - BEN-120 (branches that show the "Book a free design appointment" form instead of Acuity) isn't automated: which branches do this isn't exposed in any response we could find. Needs a branch name from QA.
 
 ## Known site defects (expected red)
-- Search by SKU finds nothing (e.g. `05-soho-gloss-white`, the product's real sku). `search.feature` "Searching by SKU finds the product". The search page has shown both "Sorry, we can't find any results for ..." and, in framework runs, an unfiltered "All Products (156)" with the search box emptied. Unconfirmed whether kitchen SKUs are meant to be searchable; ask QA (2026-10-24).
+- SKU search: NOT A DEFECT, scenario removed 2026-12-03 (user decision). The search box placeholder reads "Search by style, colour, or range", so SKU search is not in scope for this site. Older run notes below that count a "SKU search miss" predate this.
 - Header search shows default suggestions before Algolia answers for the typed term: wait for a matching suggestion before reading it.
 - Ashford (the QA case's own example) has no bookable dates: Acuity returns `invalid_calendar` ("calendar 4707161 does not belong to appointment type 23814535"). Not asserted; the scenario uses Leeds instead (2026-10-24).
 - Branch finder: searching before the Google Maps script loads (within about 1s of landing) crashes the page into a "500 Application Error" (`window.google.maps.Geocoder is not a constructor`). The scenario settles first, so it isn't red; worth raising (2026-10-24).
@@ -119,3 +119,22 @@ _Last reviewed: 2026-11-11._
   - Newsletter never shows "Thanks for subscribing" (1, one run). Same symptom as R9 on next-15. Not yet verified by hand.
   - Branch page `branch__enlarge-map` link missing entirely (1). It was present on next-15 despite B1, so not just the Maps key. Not yet verified by hand.
 - The PLP filter chip / R12 suspicion from the smoke run did not reproduce: all shop-plp filter scenarios passed.
+
+## Staging regression, 2026-12-02 (135/161, no retried passes)
+- Known (22): CookieYes registered-URL console warning C1, now on staging too (20: 15 templates + 5 search edge cases), SKU search miss (1), stale Algolia kitchen links from All kitchens (1).
+- Fixed test-side, verified live on staging (4):
+  - The Leeds branch is now named "Leeds Elland Road": booking step headings updated (2). The branch URL is still `/branches/leeds`.
+  - A GetSiteControl widget (`<getsitecontrol-widget>`) now loads on staging and covers the mobile menu button, so the hamburger click never reached it (1). `getsitecontrol.com getsitectrl.com` added to `BLOCK_REQUEST_HOSTS` on the staging and release envs, same as Andy Thornton.
+  - The branch page was redesigned on staging: "Get directions" lost its `branch__get-directions` testid (3-6-0 still has it). The mapping now matches the link by its Google Maps directions href and text.
+- Was open (1): `branch__enlarge-map` ("Enlarge map") gone from the branch page. RESOLVED 2026-12-03: intended, part of the BEN-358 branch page rebuild (see below).
+- CookieYes (C1) RESOLVED test-side 2026-12-03, agreed with the user: the banner is ignored completely by blocking `cookieyes.com` on staging and release. Root cause, verified live: the CookieYes site is registered to www.benchmarxkitchens.co.uk only, so on staging.benchmarx.pub and 3-6-0.benchmarx.pub its script throws an uncaught page error ("Looks like your website URL has changed") on every page load; live is clean. The real fix belongs with dev (a separate CookieYes site for non-production, or load CookieYes on live only). The cookie banner itself (GL-03) is therefore not tested on staging or release.
+
+## Staging regression, 2026-12-03 (158/161, no retried passes)
+- First full run after the 2026-12-02 fixes and the CookieYes/GetSiteControl blocks. Only known reds remain: "Enlarge map" missing from the branch page (awaiting QA), SKU search miss, stale Algolia kitchen links (2 PDPs 404).
+
+## BEN-358 branch page rebuild (2026-12-03)
+- Every branch page was rebuilt to the SEO wireframe (BEN-358, Option A) and reached staging with release 3.5.0 (BEN-397). Client sign-off of the final version: 2026-11-27. "Enlarge map" no longer exists; the branch "Leeds" is now "Leeds Elland Road" (URL still `/branches/leeds`).
+- `branch-pages.feature` rewritten against the live staging page: hero (subtitle "Your local Benchmarx branch", H1 "Kitchens & Joinery in Leeds", contact card), CTAs ("Book a free consultation" first, "Trade customer" second to /trade-customers, same wording on every booking link, Get directions and Send a message), the sections (At this branch, "<Branch> - What customers say about Benchmarx", Finding us with map and general information, What to Expect, Trade customers, nearby branches, Explore next, opening hours and disclaimer, co-location callout), a nearby branch link, booking hand-off (lands on step 2 with `branchName=Leeds+Elland+Road`), and the 404. Staging 6/6.
+- what3words: removed from the hero card and the map block on the client's request; it stays in the "Contact this branch" sidebar, so the tests only assert it's absent from those two places.
+- Not asserted: section order (no generic step; the ticket puts What to Expect between Finding us and Trade customers), the hero image (placeholder until the client uploads per branch), the Trustpilot widget content.
+- 3-6-0 (release) has an EARLIER BEN-358 build without the 2026-11-25 client changes: no "Your local Benchmarx branch" subtitle, no Trade customer hero button, reviews heading "What our customers say", booking link `branchName=Leeds`. 4 of 6 branch scenarios red there (2026-12-03). Raise with dev: if 3.6.0 ships after 3.5.0 without the merge, the client's changes would regress.

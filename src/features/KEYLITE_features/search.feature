@@ -25,8 +25,9 @@ Feature: Search results page
     When I click on the "1st" "search result link" element via JavaScript
     Then I should be redirected to the "pdp" page
 
-  # Reached via the header search, not "I navigate directly to the path" -
-  # that step URL-encodes the "?" (/search%3Fq=...), confirmed live.
+  # Reached via the header search. (An older note here said "I navigate
+  # directly to the path" URL-encodes the "?"; that was fixed in
+  # direct-navigation.ts, see the scenario below.)
   Scenario: A search with no matches shows the no-results guidance
     Given I am on the "home" page
     And I dismiss the newsletter popup if present
@@ -36,3 +37,21 @@ Feature: Search results page
     Then I should be redirected to the "search" page
     Then the "no results message" should contain the text "Sorry, we can't find any results for"
     And the "search result card" should not be displayed
+
+  # KEYL-384 (Next 15 / React 19). Ported from Benchmarx BEN-389 (after the
+  # same upgrade, /search?q=<term> ignored the term and listed every product).
+  # The scenarios above reach results through the header box; this loads the
+  # URL directly and reloads it, and checks every result matches.
+  # CONFIRMED 2026-12-02 on staging and production: 'Showing results for
+  # "blind"' before and after a reload.
+  Scenario: Opening and reloading a search URL keeps the search term
+    Given I navigate directly to the path "/search?q=blind"
+    And I dismiss the newsletter popup if present
+    And I wait for the page to settle
+    Then the "search results heading" should contain the text "Showing results for "blind""
+    And the "search result names" should all contain the text "blind"
+    When I reload the page
+    And I wait for the page to settle
+    Then the "search results heading" should contain the text "Showing results for "blind""
+    And the "search result names" should all contain the text "blind"
+

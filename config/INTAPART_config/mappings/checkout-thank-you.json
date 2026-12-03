@@ -1,0 +1,9 @@
+{
+  "thank you heading": ":text(\"Thank you for your order\")",
+  "receipt message": ":text(\"A copy of your receipt has been sent to\")",
+  "order details": "[data-testid=\"order-details\"]",
+  "order total": "[data-testid=\"order_total\"]",
+  "order confirmation": "[data-testid=\"checkout-page\"]",
+  "order number": ":text-matches(\"Order No\\\\.\")",
+  "order shipping total": "[data-testid=\"order_shipping-total\"]"
+}

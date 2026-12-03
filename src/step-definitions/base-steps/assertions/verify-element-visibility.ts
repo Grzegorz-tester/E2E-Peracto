@@ -12,9 +12,15 @@ import { ElementKey } from "../../../env/global";
 // heading is present can't tell these apart; this requires ACTUAL content
 // (either real rows or the confirmed-genuine empty-state message), so a
 // broken/empty-by-accident page still fails.
+//
+// Optional `within "N" seconds` for slow list APIs. CONFIRMED live (Keylite
+// prod admin, 2026-12-01): /promotions?page=1 took ~8.5s to answer and rows
+// rendered 11-14s after navigation, past both the default 15s budget's margin
+// and the "if present" click's 8s window.
 Then(
-  /^the "([^"]*)" should be displayed or the "([^"]*)" should be displayed$/,
-  async function (this: ScenarioWorld, firstElementKey: string, secondElementKey: string) {
+  /^the "([^"]*)" should be displayed or the "([^"]*)" should be displayed(?: within "(\d+)" seconds)?$/,
+  { timeout: 90000 },
+  async function (this: ScenarioWorld, firstElementKey: string, secondElementKey: string, seconds?: string) {
     const {
       screen: { page },
       globalConfig,
@@ -27,6 +33,7 @@ Then(
       const secondVisible = (await page.$(secondIdentifier)) != null;
       return firstVisible || secondVisible;
     }, {
+      timeout: seconds ? Number(seconds) * 1000 : 15000,
       expected: `"${firstElementKey}" or "${secondElementKey}" to be displayed`,
       describeActual: async () =>
         `"${firstElementKey}": ${await describeElement(page, firstIdentifier)}; "${secondElementKey}": ${await describeElement(page, secondIdentifier)}`,
@@ -93,6 +100,29 @@ Then(
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
 
     await expect(page.locator(elementIdentifier).first()).toBeInViewport({ timeout: 10000 });
+  },
+);
+
+// For off-canvas drawers that close by sliding out with a CSS transform
+// rather than being hidden: Playwright still reports them "visible", so
+// "should not be displayed" can't tell open from closed. Confirmed on
+// Intapart's Filters drawer (2026-11-26): closed = translateX(-390px), still
+// visible. Checks whether any part of the element is on screen.
+Then(
+  /^the "([^"]*)" should( not)? be on screen$/,
+  async function (this: ScenarioWorld, elementKey: string, negate: string | null) {
+    const {
+      screen: { page },
+      globalConfig,
+    } = this;
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    const target = expect(page.locator(elementIdentifier).first());
+
+    if (negate) {
+      await target.not.toBeInViewport({ timeout: 10000 });
+    } else {
+      await target.toBeInViewport({ timeout: 10000 });
+    }
   },
 );
 

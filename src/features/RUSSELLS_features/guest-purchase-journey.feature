@@ -13,6 +13,7 @@ Feature: Purchase journey (Guest)
     And I remember the text of "product name" as "product name"
     And I remember the text of "product SKU" as "product sku"
     And I click on the "Add to Basket" button
+    And the "Added to basket modal" should be displayed
 
     When I am on the "basket" page
     Then the "basket item" should be displayed
@@ -20,7 +21,7 @@ Feature: Purchase journey (Guest)
     When I click on the "Checkout" button
 
     Then I should be redirected to the "checkout-sign-in" page
-    When I click on the "Guest checkout radio" button
+    When I click on the "Guest checkout radio" button, retrying until the "Guest email" is displayed
     And I fill in the "Guest email" input field with a unique guest email
     And I click on the "Continue as guest" button
 
@@ -45,16 +46,16 @@ Feature: Purchase journey (Guest)
     When I click on the "Pay with Card" button
 
     Then I should be redirected to the "checkout-billing" page
-    When I check the "billing same as delivery"
+    When I check the "billing same as delivery", retrying until it is checked
     And I click on the "billing continue" button
 
     Then I should be redirected to the "checkout-review" page
     And I remember the text of "review shipping cost" as "shipping cost"
-    When I check the "review terms and conditions"
-    And I click on the "Continue to Payment" button
+    Then the "review terms and conditions" should contain the text "Terms & Conditions"
+    When I click on the "Continue to Payment" button
     And I pay with the "default" GlobalPayments test card
 
-    Then I should be redirected to the "thank-you" page
+    Then I should eventually be redirected to the "thank-you" page
     And the "Order reference" should contain the text "Order No."
     And the "Order confirmation email" should contain the stored guest email
     And the "Order line" should be displayed

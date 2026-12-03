@@ -28,7 +28,7 @@
   "Back to list": "[data-testid='navigate-back']",
   "Page Name": "[data-testid='content-name']",
   "Article Heading": "[data-testid='content-heading']",
-  "Save content": "[data-testid='content-save']",
+  "Save content": "button:has(svg[data-icon='floppy-disk'])",
   "File Manager": "[data-testid='nav-file-manager']",
   "Dashboard": "[data-testid='nav-dashboard']",
   "Orders": "[data-testid='nav-orders']",
@@ -62,5 +62,8 @@
   "Redirects": "[data-testid='nav-configuration-redirects']",
   "Shipping Services": "[data-testid='nav-configuration-shipping-services']",
   "Tasks": "[data-testid='nav-configuration-tasks']",
-  "Countries": "[data-testid='nav-configuration-countries']"
+  "Countries": "[data-testid='nav-configuration-countries']",
+  "Delete Row": "[data-testid='delete-button']",
+  "Confirm Delete Row": "[data-testid='button-action_delete-row']",
+  "row checkbox": "input[type='checkbox']"
 }

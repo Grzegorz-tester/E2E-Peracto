@@ -9,15 +9,19 @@ Feature: My account
   # real form-submission and success path without ever leaving the shared
   # account on a different password than everyone else expects.
 
+  # France, not Portugal: on production the Portugal market has the customer
+  # account area switched off (signed in, every /account route redirects to
+  # the home page, and login itself lands on /), while France works on both
+  # staging and production (confirmed live 2026-11-30).
   Background:
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
-    And I click on the "Select Portugal" button if present
+    And I click on the "Select France" button if present
     And I am on the "login" page
     When I fill in the "Email address" input field with the "logged in" user's email
     And I fill in the "Password" input field with the "logged in" user's password
-    And I click on the "Sign In" button
-    Then I should be redirected to the "account" page
+    And I click precisely on the "Sign In" button, dismissing the "Accept cookies" if it interferes
+    Then I should be redirected to the login success page
 
   Scenario: User can submit the change-password form with the existing password, and it still works afterwards
     When I am on the "account-profile" page
@@ -34,8 +38,8 @@ Feature: My account
     When I am on the "login" page
     And I fill in the "Email address" input field with the "logged in" user's email
     And I fill in the "Password" input field with the "logged in" user's password
-    And I click on the "Sign In" button
-    Then I should be redirected to the "account" page
+    And I click precisely on the "Sign In" button, dismissing the "Accept cookies" if it interferes
+    Then I should be redirected to the login success page
 
   Scenario: User can add, edit and remove a delivery address
     When I am on the "account-address-book" page
@@ -69,6 +73,8 @@ Feature: My account
       | Postcode        | 4700-001      |
     And I remove the last added billing address
 
+  # Needs past orders on the account; excluded on production.
+  @requires-order-history
   Scenario: User can view a real order in the Orders page
     When I am on the "account-orders" page
     Then the "orders header row" should contain the text "Order Number"

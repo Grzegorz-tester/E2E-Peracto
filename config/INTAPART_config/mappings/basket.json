@@ -1,0 +1,10 @@
+{
+  "basket line": "[data-testid=\"basket__item\"]",
+  "basket line title": ":nth-match([data-testid=\"basket__item__title\"], 1)",
+  "remove line": ":nth-match([data-testid=\"basket__quantity-input__delete\"], 1)",
+  "Checkout Securely": "[data-testid=\"basket__summary__checkout-button\"]",
+  "Add a promo code": "[data-testid=\"promotion-code__add\"]",
+  "promo code input": "[data-testid=\"basket__promotion-code\"] input:visible",
+  "Apply promo code": "[data-testid=\"basket__promotion-code\"] button:visible",
+  "basket promo area": "[data-testid=\"basket__summary\"]"
+}

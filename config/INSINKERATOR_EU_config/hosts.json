@@ -1,5 +1,6 @@
 {
-  "release_branch": "",
+  "release_branch": "https://1-2-0.insinkerator-eu.work/",
   "staging": "https://staging.insinkerator-eu.work/",
-  "dev": "http://localhost:3001"
+  "dev": "http://localhost:3001",
+  "production": "https://www.insinkerator.eu/"
 }

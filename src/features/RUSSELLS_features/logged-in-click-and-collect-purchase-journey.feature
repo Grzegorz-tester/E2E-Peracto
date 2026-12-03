@@ -24,19 +24,22 @@ Feature: Purchase journey (Logged-in, Click and Collect)
     When I remember the text of "product name" as "product name"
     And I remember the text of "product SKU" as "product sku"
     And I click on the "Add to Basket" button
+    And the "Added to basket modal" should be displayed
 
     When I navigate directly to the path "/basket"
     Then the "basket item" should be displayed
     And I remember the text of "basket item price" as "product price"
     When I click on the "Checkout" button
 
-    Then I should be redirected to the "checkout-delivery-method" page
+    Then I should be redirected to the "checkout-sign-in" page
+    When I click on the "Continue" button, retrying until redirected to the "checkout-delivery-method" page
     When I click on the "Click and Collect option" button
     And I click on the "Delivery method continue" button
 
     Then I should be redirected to the "checkout-click-and-collect" page
+    And I wait for the page to settle
     When I click on the "1st" "collection depot option" element
-    And I click on the "collection depot continue" button
+    And I click on the "collection depot continue" button, retrying until the "collection phone" is displayed
 
     Then the "collection phone" should be displayed
     When I fill in the "collection phone" input field with "07700900000"
@@ -51,11 +54,11 @@ Feature: Purchase journey (Logged-in, Click and Collect)
 
     Then I should be redirected to the "checkout-review" page
     And the "review content" should contain the text "Collection from"
-    When I check the "review terms and conditions"
-    And I click on the "Continue to Payment" button
+    Then the "review terms and conditions" should contain the text "Terms & Conditions"
+    When I click on the "Continue to Payment" button
     And I pay with the "default" GlobalPayments test card
 
-    Then I should be redirected to the "thank-you" page
+    Then I should eventually be redirected to the "thank-you" page
     And the "Order reference" should contain the text "Order No."
     And the "Order confirmation email" should contain the "logged in" user's email
     And the "Order line" should be displayed

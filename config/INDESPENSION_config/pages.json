@@ -91,6 +91,10 @@
     "route": "/contact-success",
     "regex": "^/contact-success$"
   },
+  "about": {
+    "route": "/about",
+    "regex": "^/about$"
+  },
   "privacy-policy": {
     "route": "/privacy-policy",
     "regex": "^/privacy-policy$"

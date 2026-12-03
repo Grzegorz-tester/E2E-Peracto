@@ -1,0 +1,14 @@
+{
+  "delivery addresses": "[data-testid=\"address-book__delivery\"]",
+  "Add delivery address": "[data-testid=\"address-book__delivery\"] [data-testid=\"address-book__add-address\"]",
+  "first name": "[data-testid=\"address-form__first-name\"]:visible",
+  "last name": "[data-testid=\"address-form__last-name\"]:visible",
+  "address line 1": "[data-testid=\"address-form__address-line-1\"]:visible",
+  "city": "[data-testid=\"address-form__city\"]:visible",
+  "postcode": "[data-testid=\"address-form__postcode\"]:visible",
+  "Add Address": "[data-testid=\"address-form__submit\"]:visible",
+  "address delete link": "[data-testid=\"address-book__delivery\"] [data-testid^=\"address-book__address-\"]",
+  "toast message": ".Toastify__toast",
+  "Delete": "a:text-is(\"Delete\")",
+  "Confirm delete": ":nth-match([data-testid=\"modal__content\"] button:visible:has-text(\"Delete\"), 1)"
+}

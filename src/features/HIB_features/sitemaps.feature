@@ -15,6 +15,9 @@ Feature: Sitemaps
   # - production's sitemap_products task is active but has NO schedule, so
   #   products.xml has not been regenerated since 17 March 2026, while
   #   product_images.xml (scheduled 02:35 daily) was written 2026-11-17.
+  # - 2026-11-30: the "regenerated recently" (Last-Modified within 3 days)
+  #   checks for products and product_images were removed at the user's
+  #   request; on prod both were stale (258 and 13 days).
   #
   # HIB serves missing pages as a 200 ("soft 404", see health-check.feature),
   # so the sampled-URL checks catch 5xx/timeouts, not stale entries.
@@ -49,19 +52,3 @@ Feature: Sitemaps
       | content    |
       | categories |
       | products   |
-
-
-  # Production only: that's the one environment where the tasks are meant to
-  # run nightly. product_images is the canary that scheduled Lambdas still
-  # fire after the runtime change. products is KNOWN RED (no schedule since
-  # at least 17 March 2026, pre-existing, not caused by HIB-179); kept so a
-  # fix is noticed.
-  @production-only
-  Scenario Outline: The <sitemap> sitemap was regenerated recently
-    When I GET the site path "/sitemaps/<sitemap>.xml"
-    Then the response status should be 200
-    And the response should have been last modified within the last 3 days
-    Examples:
-      | sitemap        |
-      | product_images |
-      | products       |

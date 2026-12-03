@@ -1,0 +1,11 @@
+{
+  "First Name": "[data-testid=\"register-form\"] input[name=\"firstName\"]",
+  "Last Name": "[data-testid=\"register-form\"] input[name=\"lastName\"]",
+  "Email": "[data-testid=\"register-form\"] input[name=\"email\"]",
+  "Telephone": "[data-testid=\"register-form\"] input[name=\"telephone\"]",
+  "Customer Type": "[data-testid=\"register-form\"] [data-testid=\"react-select-component\"]",
+  "Password": "[data-testid=\"register-form\"] input[name=\"password\"]",
+  "Confirm Password": "[data-testid=\"register-form\"] input[name=\"confirmPassword\"]",
+  "Submit": "[data-testid=\"register-form\"] button:has-text(\"Submit\")",
+  "register form": "[data-testid=\"register-form\"]"
+}

@@ -1,13 +1,17 @@
 @regression
 Feature: Basket interactions
 
+  # France, not Portugal, as the ecommerce market: on production Portugal is
+  # a non-ecommerce ("Where to buy") market, while France sells online on
+  # both staging and production (confirmed live 2026-11-30).
+
   # Ported from P3Playwright's insinkerator_eu/tests/basket-checkout/
   # basket-interactions.test.ts. No login and no real order involved.
 
   Background:
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
-    And I click on the "Select Portugal" button if present
+    And I click on the "Select France" button if present
     And I am on the "sink-flange-pdp" page
     And I click precisely on the "Add to basket" button, dismissing the "Accept cookies" if it interferes
     And the "added to basket confirmation" should be displayed
@@ -29,6 +33,8 @@ Feature: Basket interactions
   # known-valid code set up for automation ("PROMO10" -> "Automation QA Test
   # Promo", success message "Promotion PROMO10 is now applied"). Revert to
   # (or add back) an invalid-code scenario once real validation exists.
+  # PROMO10 is a staging-only automation promotion; it doesn't exist on production.
+  @not-on-production
   Scenario: User can successfully apply a valid promo code
     When I click precisely on the "promo code toggle" button, dismissing the "Accept cookies" if it interferes
     And I fill in the "promo code input" input field with "PROMO10"

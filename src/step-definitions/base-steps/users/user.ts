@@ -1,4 +1,5 @@
-import { Given } from "@cucumber/cucumber";
+import { Given, Then } from "@cucumber/cucumber";
+import { Page } from "playwright";
 import { ScenarioWorld } from "../../setup/world";
 import { env } from "../../../env/parseEnv";
 import { dismissNewsletterPopup } from "../interactions/newsletter-popup";
@@ -87,6 +88,22 @@ Given(/^I am navigating the page as a "([^"]*)" user$/, { timeout: 120000 }, asy
     // to the homepage instead) - LOGIN_SUCCESS_URL is defined in every
     // client's env block for exactly this, but was previously unused here,
     // silently assuming /account for every project.
+    await waitForLoginSuccessUrl(page, hostUrl);
+});
+
+const waitForLoginSuccessUrl = async (page: Page, hostUrl: string): Promise<void> => {
     const loginSuccessUrl = env("LOGIN_SUCCESS_URL", `${hostUrl.replace(/\/$/, "")}/account`).replace(/\/$/, "");
     await page.waitForURL(new RegExp(`^${loginSuccessUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/?$`), { waitUntil: "domcontentloaded", timeout: 60000 });
+};
+
+// For a scenario that signs in by hand through the login form rather than via
+// the compound step above: asserts the same per-environment post-login
+// landing page (LOGIN_SUCCESS_URL). Use it instead of "I should be redirected
+// to the "account" page" when environments disagree on where login lands.
+// CONFIRMED live (Insinkerator EU, 2026-11-30): staging lands on /account,
+// production on the home page.
+Then(/^I should be redirected to the login success page$/, { timeout: 70000 }, async function (this: ScenarioWorld) {
+    const { screen: { page }, globalConfig } = this;
+    const hostUrl = globalConfig.hostsConfig[env("UI_AUTOMATION_HOST", "staging")];
+    await waitForLoginSuccessUrl(page, hostUrl);
 });

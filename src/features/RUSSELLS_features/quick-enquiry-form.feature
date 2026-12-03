@@ -20,7 +20,8 @@ Feature: Quick enquiry form
     And I click on the "Send" button
     Then the "Email address" input should be rejected as invalid
 
-  @smoke
+  # Production: a real enquiry would reach Russells staff - staging only.
+  @smoke @submits-real-form
   Scenario: A valid submission reaches the backend
     When I fill in the "Name" input field with "Playwright QA Test"
     And I fill in the "Email address" input field with a unique guest email

@@ -2,7 +2,10 @@
 Feature: PDP product configurator
 
   # Ported from P3Playwright's insinkerator_eu/tests/pdp/
-  # product-configurator.test.ts, on /products/standard-460 - a
+  # product-configurator.test.ts, originally on /products/standard-460 (a 404
+  # on production), now /products/evolution-plus-750-ec (checked 2026-11-30:
+  # 26 priced options on staging and production). France, not Portugal: on
+  # production Portugal is a non-ecommerce market. A
   # configurable-bundle PDP, a different template from the simpler
   # sink-flange-pdp used by basket-interactions.feature. Selects the first
   # available priced (non-"Included") configurator option generically, so
@@ -16,8 +19,8 @@ Feature: PDP product configurator
   Scenario: Selecting a priced option updates the Total, and the basket reflects the configured bundle
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
-    And I click on the "Select Portugal" button if present
-    And I navigate directly to the path "/products/standard-460"
+    And I click on the "Select France" button if present
+    And I navigate directly to the path "/products/evolution-plus-750-ec"
 
     When I remember the text of "product name" as "configurator product name"
     And I remember the text of "product sku" with the prefix "SKU" stripped, as "configurator product sku"

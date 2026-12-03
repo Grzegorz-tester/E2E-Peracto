@@ -1,0 +1,9 @@
+{
+  "search heading": "[data-testid=\"search-page\"] h2",
+  "no results enquiry": "[data-testid=\"search-page\"] :text(\"We need more information about what you're looking for\")",
+  "enquiry name": "[data-testid=\"search-page\"] input[name=\"full-name\"]",
+  "enquiry email": "[data-testid=\"search-page\"] input[name=\"email-address\"]",
+  "enquiry message": "[data-testid=\"search-page\"] textarea[name=\"message\"]",
+  "Submit Enquiry": "[data-testid=\"search-page\"] button:has-text(\"Submit Enquiry\")",
+  "toast message": ".Toastify__toast"
+}

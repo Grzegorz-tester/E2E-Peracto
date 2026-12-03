@@ -3,26 +3,11 @@ import { expect } from "@playwright/test";
 import { ScenarioWorld } from "../../setup/world";
 import { getElementLocator } from "../../support-functions/web-element-helper";
 import { waitFor } from "../../support-functions/wait-for-behaviour";
+import { parsePrice } from "../../support-functions/price-helper";
 
 // This storefront isn't consistent about currency formatting between the
-// PDP ("58,00 €" - comma decimal, symbol last) and the basket ("+ €57.56" -
-// period decimal, symbol first) for what is otherwise the same kind of
-// price display. Whichever of "." or "," appears LAST in the numeric run is
-// the real decimal separator; the other, if present, is a thousands
-// separator to strip.
-const parsePrice = (text: string | null): number => {
-    const match = text?.match(/[\d.,]*\d/);
-    if (!match) {
-        throw new Error(`Could not parse a price out of "${text}"`);
-    }
-    const raw = match[0];
-    const lastComma = raw.lastIndexOf(",");
-    const lastDot = raw.lastIndexOf(".");
-    const normalized = lastComma > lastDot
-        ? raw.replace(/\./g, "").replace(",", ".")
-        : raw.replace(/,/g, "");
-    return parseFloat(normalized);
-};
+// PDP ("58,00 €") and the basket ("+ €57.56"); parsePrice (price-helper)
+// handles both, plus space thousands separators ("1 014,45 €").
 
 // Picks the first available configurator option whose OWN advertised price
 // delta is non-zero (skipping the free/"Included" default) and confirms the

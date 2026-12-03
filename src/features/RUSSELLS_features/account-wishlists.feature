@@ -8,9 +8,11 @@ Feature: Account wishlists
   # .env.example) - not the separate RUSSELLS_ADMIN_ADMIN pair, which logs
   # into the Peracto Admin *site*, a different project entirely.
   #
-  # Every wishlist this suite creates is named "Playwright QA ..." so the
-  # cleanup step can never touch anything else in the account - it refuses
-  # to delete any row whose name doesn't contain that prefix.
+  # Every wishlist this suite creates is named "qa-<timestamp>" (the
+  # "unique value" step), so the cleanup step only touches those - it
+  # refuses to delete any row whose name doesn't contain "qa-". Until
+  # 2026-12-01 the cleanup looked for "Playwright QA", which no wishlist
+  # was ever called, so a failed run's lists were never cleaned up.
   #
   # This account's wishlist list is real, shared, persistent backend state -
   # both scenarios below mutate it, so they must never run concurrently
@@ -24,12 +26,13 @@ Feature: Account wishlists
     When I navigate directly to the path "/account/wishlists"
     Then a heading with the text "We couldn't find the page you're looking for" should be displayed
 
-  @smoke
+  # Production: no wishlist-admin test account yet.
+  @smoke @not-on-production
   Scenario: Admin can create, search, sort and delete a wishlist from the list
     Given I am navigating the page as a "wishlist admin" user
     And I click on the "Accept cookies" button if present
     And I am on the "account-wishlists" page
-    And I clean up any leftover "Playwright QA" wishlists
+    And I clean up any leftover "qa-" wishlists
 
     When I click on the "Create Wishlist" button
     Then the "Create Wishlist submit" should not be enabled
@@ -56,11 +59,13 @@ Feature: Account wishlists
     And I fill in the "Wishlist search input" input field with the remembered "wishlist name b"
     And I delete the row containing the remembered "wishlist name b" from the "Wishlist rows" table
 
+  # Production: no wishlist-admin test account yet.
+  @not-on-production
   Scenario: Admin can add, update quantity, remove an item and rename a wishlist
     Given I am navigating the page as a "wishlist admin" user
     And I click on the "Accept cookies" button if present
     And I am on the "account-wishlists" page
-    And I clean up any leftover "Playwright QA" wishlists
+    And I clean up any leftover "qa-" wishlists
 
     When I click on the "Create Wishlist" button
     And I fill in the "Wishlist name input" input field with a unique value, remembering it as "wishlist name"

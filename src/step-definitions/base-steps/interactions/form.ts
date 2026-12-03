@@ -494,6 +494,30 @@ When(/^I select the "([^"]*)" option from the "([^"]*)" react-select$/, async fu
     await clickMenuOption(menu, ".list__option", option);
 });
 
+// A react-select rendered with no classNamePrefix and no ARIA option roles
+// worth relying on, so neither step above finds its menu: options are only
+// identifiable by react-select's own generated ids
+// ("react-select-<n>-option-<m>"). CONFIRMED live on Intapart's storefront
+// (2026-11-26): Contact "Type of Enquiry", PDP "Make an Enquiry" type and
+// Register "Customer Type" all render this way. The mapping points at the
+// react-select's outer container, as for the steps above.
+When(/^I select the "([^"]*)" option from the "([^"]*)" plain react-select$/, async function (this: ScenarioWorld, option: string, elementKey: ElementKey) {
+    const {
+        screen: {page},
+        globalConfig
+    } = this;
+
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    const control = page.locator(elementIdentifier).first();
+    await control.waitFor({ state: "visible", timeout: 15000 });
+    await control.click();
+
+    const optionSelector = '[id^="react-select-"][id*="-option-"]:visible';
+    const menu = page.locator("body");
+    await menu.locator(optionSelector).first().waitFor({ state: "visible", timeout: 10000 });
+    await clickMenuOption(menu, optionSelector, option);
+});
+
 // A second react-select shape, distinct from the classNamePrefix "list"
 // one above: CONFIRMED (live, Carbon Admin staging, 2026-09-18) Shipping
 // Service's "Available Countries" field (add-a-country-cost-row) renders
@@ -509,6 +533,31 @@ When(/^I select the "([^"]*)" option from the "([^"]*)" peracto-select$/, async 
         globalConfig
     } = this;
 
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    const control = page.locator(elementIdentifier);
+    await control.waitFor({ state: "visible", timeout: 15000 });
+    await control.click();
+
+    const menu = page.locator(".peracto-select__menu:visible").last();
+    await menu.locator(".peracto-select__option").first().waitFor({ state: "visible", timeout: 10000 });
+    await clickMenuOption(menu, ".peracto-select__option", option);
+});
+
+// Same peracto-select, but the option is a per-tenant value: the optional
+// "Shipping Country Name" mapping key if the tenant defines one, else the
+// default given in the step. CONFIRMED live (Insinkerator EU admin staging,
+// 2026-11-29): the United Kingdom isn't a delivery country on that tenant,
+// so a shipping-service cost row for it is rejected with a 422 ("country
+// not valid for delivery") - EU maps "Portugal" instead, every other tenant
+// keeps the default. Same per-tenant-mapping idea as "the tenant's default
+// attribute set" above.
+When(/^I select the tenant's shipping country \(default "([^"]*)"\) from the "([^"]*)" peracto-select$/, async function (this: ScenarioWorld, defaultOption: string, elementKey: ElementKey) {
+    const {
+        screen: {page},
+        globalConfig
+    } = this;
+
+    const option = getElementLocator(page, "Shipping Country Name", globalConfig) || defaultOption;
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
     const control = page.locator(elementIdentifier);
     await control.waitFor({ state: "visible", timeout: 15000 });

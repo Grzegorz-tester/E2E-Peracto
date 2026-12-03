@@ -75,6 +75,10 @@
     "route": "/contact",
     "regex": "^/contact$"
   },
+  "about-us": {
+    "route": "/about-us",
+    "regex": "^/about-us$"
+  },
   "thank-you": {
     "route": "/thank-you",
     "regex": "^/thank-you$"

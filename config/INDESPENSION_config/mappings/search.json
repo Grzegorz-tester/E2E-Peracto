@@ -1,4 +1,5 @@
 {
   "products amount": "[data-testid='algolia-hits-heading']",
-  "products cards": "[data-testid='algolia-hits']"
+  "products cards": "[data-testid='algolia-hits']",
+  "search result names": "[data-testid='algolia-hits'] [data-testid='product-card__name']"
 }

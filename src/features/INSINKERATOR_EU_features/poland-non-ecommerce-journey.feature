@@ -18,11 +18,11 @@ Feature: Non-ecommerce country journey
   # logged-in-purchase-journey.feature for the identical rationale), which
   # mid-session-country-switch.feature already confirms works correctly.
   #
-  # CONFIRMED SITE BUG (still current as of the source suite's last live
-  # check): the "Where to buy" button that replaces ecommerce elements on a
-  # non-ecommerce PDP is DISABLED on every attempt, on a fresh page load,
-  # confirmed on more than one product - the modal is unreachable by any
-  # method today. Asserted here as today's actual (disabled) behaviour.
+  # The "Where to buy" button should open a distributors modal. On
+  # production it does (confirmed live 2026-11-30: "Distributors in
+  # Poland"). KNOWN STAGING DEFECT: on staging the button is DISABLED on
+  # every attempt, so this scenario is expected red on staging until that's
+  # fixed - it asserts the correct behaviour, not the bug.
 
   Scenario: User sees Where to buy instead of ecommerce elements on the PDP
     Given I am on the "home" page
@@ -35,6 +35,31 @@ Feature: Non-ecommerce country journey
 
     When I am on the "sink-flange-pdp" page
     Then the "where to buy button" should be displayed
-    And the "where to buy button" should not be enabled
     And the "Add to basket" should not be displayed
     And the "PDP price" should not be displayed
+    And the "where to buy button" should be enabled
+
+    When I click precisely on the "where to buy button" button, dismissing the "Accept cookies" if it interferes
+    Then the "where to buy modal" should be visible
+
+  # Non-ecommerce markets have no customer account area or basket: login
+  # lands on the home page, /account and /basket redirect home, and the
+  # header basket icon is hidden (confirmed live 2026-11-30 for Poland on
+  # staging and production, and for Portugal on production).
+  Scenario: A signed-in user in a non-ecommerce country has no account area or basket
+    Given I am on the "home" page
+    And I click on the "Accept cookies" button if present
+    And I click on the "Select Poland" button if present
+    And I am on the "login" page
+    When I fill in the "Email address" input field with the "logged in" user's email
+    And I fill in the "Password" input field with the "logged in" user's password
+    And I click precisely on the "Sign In" button, dismissing the "Accept cookies" if it interferes
+    Then I should be redirected to the "home" page
+    And the "welcome message" should be displayed
+    And the "basket link" should not be displayed
+
+    When I navigate directly to the path "/account"
+    Then I should be redirected to the "home" page
+
+    When I navigate directly to the path "/basket"
+    Then I should be redirected to the "home" page

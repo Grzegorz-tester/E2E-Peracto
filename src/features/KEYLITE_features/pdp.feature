@@ -47,6 +47,9 @@ Feature: PDP details
     # Add to basket otherwise silently adds nothing and shows "Please choose
     # an operating kit, or select 'No, I already have one'". "No" keeps the
     # basket a single window line priced at the PDP total.
+    # The kit list renders async after the opening change; on production
+    # (2026-12-01) it wasn't there yet when the click ran, on both attempts.
+    And the "operating kit none option" should be displayed within "15" seconds
     When I click on the "1st" "operating kit none option" element via JavaScript
     And I wait for the page to settle
     And I remember the text of "PDP total" as "manual total"

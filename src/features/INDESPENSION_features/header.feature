@@ -59,6 +59,23 @@ Feature: Header functionality
       | ISPJ001       | ISPJ001       |
 
 
+  # IND-831 (Next 15.5.28 / React 19). Ported from Benchmarx BEN-389 (after
+  # the same upgrade, /search?q=<term> ignored the term and listed every
+  # product). The outline above only reaches results through the search box;
+  # this loads the URL directly and reloads it, and checks every result
+  # really matches. CONFIRMED 2026-12-02 on staging and production:
+  # 'Results for "jockey" (32)', all 15 first-batch names contain "jockey".
+  Scenario: Opening and reloading a search URL keeps the search term
+    Given I navigate directly to the path "/search?q=jockey"
+    And I wait for the page to settle
+    Then the "title" should contain the text "Results for "jockey""
+    And the "search result names" should all contain the text "jockey"
+    When I reload the page
+    And I wait for the page to settle
+    Then the "title" should contain the text "Results for "jockey""
+    And the "search result names" should all contain the text "jockey"
+
+
   Scenario Outline: Verify search box functionality for non-existing products
     Given I am on the "home" page
     When I fill in the "Search bar" input field with "<product name>"

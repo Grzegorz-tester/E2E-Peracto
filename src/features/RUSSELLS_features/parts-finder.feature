@@ -60,6 +60,7 @@ Feature: Quick Parts Finder
     And I open the "Model" command dialog
     And I search for "TS100" in the currently open command dialog
     And I select the "New Holland - TS100" option from the currently open command dialog
+    And the "Search parts" should be enabled
     And I click on the "Search parts" button
     Then I should be redirected to the "parts-finder" page
 

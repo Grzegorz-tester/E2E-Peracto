@@ -1,4 +1,5 @@
 {
   "staging": "https://staging.keyliteroofwindows.pub/",
-  "release_branch": "https://2-1-0.keyliteroofwindows.pub/"
+  "release_branch": "https://2-1-0.keyliteroofwindows.pub/",
+  "production": "https://www.keyliteroofwindows.com/"
 }
