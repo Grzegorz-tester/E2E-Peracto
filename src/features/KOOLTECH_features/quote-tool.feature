@@ -34,20 +34,40 @@ Feature: Quote Tool - Quotes List View
     And the "quote table headers" should contain the text "Sales Manager"
     And the "quote table headers" should contain the text "Delete"
 
-  Scenario: Filtering by company name narrows the list to matching quotes
-    When I fill in the "quote filter company name input" input field with "AEROCOOL"
+  # "AARON" rather than "AEROCOOL" on staging: the unfiltered first page is
+  # all AEROCOOL quotes (our own test copies), so that term passed before the
+  # filter had responded. AEROCOOL is also very slow to filter (over 15s,
+  # 2026-12-16). Production has no AARON quotes, and its unfiltered first page
+  # mixes companies, so it filters on a common name fragment instead
+  # (2026-12-17). Read-only either way.
+  Scenario Outline: Filtering by company name narrows the list to matching quotes (<site>)
+    When I fill in the "quote filter company name input" input field with "<term>"
     And I click on the "quote filter button" button
-    Then the "quote table company name cells" should all contain the text "AEROCOOL"
+    Then the "quote table company name cells" should all contain the text "<term>"
+
+    @not-on-production
+    Examples: Staging and release
+      | site    | term  |
+      | staging | AARON |
+
+    @production-only
+    Examples: Production
+      | site       | term             |
+      | production | AIR CONDITIONING |
 
   Scenario: Sorting by a column changes the row order
     When I remember the text of "quote table first row reference" as "quote ref before sort"
     And I click on the "quote created column sort icon" icon
     Then the "quote table first row reference" text should not equal the remembered "quote ref before sort"
 
+  # There is no "Page N" counter on this list (checked on staging and
+  # production 2026-12-17): the old check matched unrelated text, such as the
+  # cookie banner's "...count page views". Next swaps the rows in place.
   @smoke
   Scenario: Pagination moves to the next page
-    When I click on the "quote pagination next button" button
-    Then the "quote pagination indicator" should equal text "Page 2"
+    When I remember the text of "quote table first row reference" as "page 1 first quote"
+    And I click on the "quote pagination next button" button
+    Then the "quote table first row reference" text should not equal the remembered "page 1 first quote"
 
   @smoke
   Scenario: Viewing a quote's details shows the correct reference

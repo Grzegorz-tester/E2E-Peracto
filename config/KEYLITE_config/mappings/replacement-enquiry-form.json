@@ -1,4 +1,17 @@
 {
   "page heading": "(//h1)[1]",
-  "enquiry form": "main form, iframe[src*='quottrr.com']"
+  "enquiry form": "main form, iframe[src*='quottrr.com']",
+  "enquiry first name": "[name='/form-fields/141']",
+  "enquiry last name": "[name='/form-fields/5']",
+  "enquiry email": "[name='/form-fields/6']",
+  "enquiry phone": "[name='/form-fields/7']",
+  "enquiry postcode": "[name='/form-fields/12']",
+  "enquiry number of windows": "[name='/form-fields/115']",
+  "enquiry current window brand": "[name='/form-fields/117']",
+  "enquiry window size or serial": "[name='/form-fields/118']",
+  "Submit Form": "main form button[type='submit']",
+  "enquiry window type Manual": "main form button:has(+ input[name='/form-fields/135']) >> nth=0",
+  "enquiry blinds included No": "main form button:has(+ input[name='/form-fields/126']) >> nth=1",
+  "enquiry blind type none": "main form button:has(+ input[name='/form-fields/134']) >> nth=4",
+  "enquiry proceed more information": "main form button:has(+ input[name='/form-fields/131']) >> nth=2"
 }

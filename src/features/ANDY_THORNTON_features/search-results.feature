@@ -38,11 +38,42 @@ Feature: Search results page
 
   # Smoke case 24 (AN-2026-11-19.json): searching by SKU finds that product
   # first (confirmed live 2026-11-19: ATFUOF1104 is the top hit of 162).
+  # AT-202 (release 2.9.0, staging 2026-12-14) made "Newest" the default sort
+  # on search results too, which orders by date, not relevance (Remind 3730
+  # came first). Relevance is "Favourites", so the scenario picks it before
+  # checking the top hit. Prod still defaults to Favourites until 2.9.0 ships
+  # there; picking it explicitly works on both. Unlike the category PLPs, the
+  # search page never puts the sort in the URL (prod too, checked 2026-12-15).
   Scenario: Searching by SKU lists that product first, and it opens its PDP
     When I fill in the "Search products" input field with "ATFUOF1104"
     And I click on the "magnifier glass" element
     Then I should eventually be redirected to the "search" page
-    And the "first product name" should contain the text "Vienna Stackable Side Chair"
+    When I select the "Sort By: Favourites" option from the "Sort By" listbox
+    Then the "first product name" should contain the text "Vienna Stackable Side Chair"
     When I click on the "first product card" element
     Then I should eventually be redirected to the "product" page
     And the "product name" should contain the text "Vienna Stackable Side Chair"
+
+
+  # AT-201 (Next.js 16.4.3): the scenarios above always search by typing.
+  # After the same kind of upgrade Benchmarx's /search ignored ?q= on a direct
+  # load, so this opens the URL directly, reloads it, and checks every result
+  # still matches. CONFIRMED 2026-12-03 on staging: 'Showing results for
+  # "chair"', all 20 first-page names contain "chair".
+  # AT-202 (2026-12-14): the default sort is now "Newest", which lists every
+  # match by date (a "Dublin Dual pendant" came first), so relevance
+  # ("Favourites") is picked from the dropdown after each load. The search
+  # page ignores ?sortBy= and doesn't keep the sort across a reload (prod too,
+  # checked 2026-12-15), so it is picked again after the reload.
+  @AT-201
+  Scenario: Opening and reloading a search URL keeps the search term
+    Given I navigate directly to the path "/search?q=chair"
+    And I wait for the page to settle
+    Then the "page title" should contain the text "Showing results for "chair""
+    When I select the "Sort By: Favourites" option from the "Sort By" listbox
+    Then the "product card names" should all contain the text "chair"
+    When I reload the page
+    And I wait for the page to settle
+    Then the "page title" should contain the text "Showing results for "chair""
+    When I select the "Sort By: Favourites" option from the "Sort By" listbox
+    Then the "product card names" should all contain the text "chair"

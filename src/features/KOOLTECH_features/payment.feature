@@ -45,8 +45,13 @@ Feature: Barclays Verifone Payment Integration
   # so this doesn't carry the same fraud-detection risk as a real payment
   # attempt - confirmed expected to fail fast, before Cardinal Commerce is
   # ever reached.
+  # Staging only (2026-12-17): it clicks PAY ON CARD, which on Peracto can
+  # leave a pending order, so it must never run on production. Before this
+  # tag it ran in every KOOLTECH_PROD regression.
+  @places-real-order
   Scenario: A declined card is not charged, and the user is returned to try again
-    Given I am navigating the page as a "logged in" user
+    Given I require staging for this scenario
+    And I am navigating the page as a "logged in" user
     And I am on the "cable-pdp" page
     And I click on the "Accept cookies" button if present
     When I slowly click on the "Add to basket" button
@@ -57,7 +62,11 @@ Feature: Barclays Verifone Payment Integration
 
     When I click on the "Delivery" element
     And I fill in the "Telephone" input field with "07911123456"
-    And I click on the "PROCEED" button
+    And I fill in the "Delivery Note" input field with "Velstar Test - automation, please ignore"
+    # PROCEED stays disabled until the saved address loads, and the click step
+    # forces past a disabled button, so clicking early silently does nothing.
+    Then the "PROCEED" should be enabled
+    When I click on the "PROCEED" button
     And I click on the "first delivery option" element
     And I click on the "PROCEED" button
     And I click on the "billing address" element

@@ -1,4 +1,4 @@
-@regression @mutates-admin-data
+@regression @mutates-admin-data @requires-commerce
 Feature: Adding, Editing And Deleting A Billing Or Delivery Address
 
   # Shared Peracto Admin boilerplate, but WRITES real data (adds, edits,
@@ -119,6 +119,16 @@ Feature: Adding, Editing And Deleting A Billing Or Delivery Address
   # step/mapping gap - but flag it if HIB's test admin account ever gets
   # a User Group reassigned, since it'll silently reintroduce this exact
   # failure on both address types.
+
+  # @requires-commerce (feature tag, 2026-12-08): addresses only serve
+  # checkout. CONFIRMED (live, Jigsaw24 Media admin staging, network log):
+  # a freshly created user has no customer group, and Media's only group
+  # ("Default", address_limits billing 1 / delivery 10) doesn't apply to
+  # it, so POST /addresses on a user with ZERO addresses returns 422
+  # "Sorry, the maximum allowed number of addresses has been reached."
+  # Jigsaw24 Services (no customer groups at all) accepts it. Both Jigsaw
+  # sites are content-only with no checkout, so both exclude the tag
+  # rather than us changing the client's customer-group config.
 
   Background:
     Given I require a staging admin for this scenario

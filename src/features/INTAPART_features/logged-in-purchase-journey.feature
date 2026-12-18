@@ -7,11 +7,16 @@ Feature: Logged-in purchase journey
   # checkout; billing uses "Same as delivery address". Expected red on
   # INTAPART_RELEASE for the Opayo return-URL reason in
   # guest-purchase-journey.feature.
+  #
+  # Uses the "checkout-product" fixture (L Taillight, Vauxhall Astra, SKU
+  # 55329, £24), not the mirror: every scenario that goes through Opayo buys
+  # this part, so the basket/PDP scenarios on the mirror don't share its
+  # single unit of stock (the mirror went out of stock mid-run 2026-12-07).
 
   @places-real-order @requires-test-account
   Scenario: A logged-in customer can buy a part and then find the order in their account
     Given I am navigating the page as a "logged in" user
-    And I am on the "pdp" page
+    And I am on the "checkout-product" page
     And I wait for the page to settle
     When I fill in the "vehicle reg input" input field with "AB12CDE"
     And I click on the "Check" button
@@ -53,7 +58,7 @@ Feature: Logged-in purchase journey
     And the "order detail content" should contain the text "Fred Smith"
     And the "order detail content" should contain the text "Velstar Test - automation, please ignore"
     And the "order detail content" should contain the text "Test Delivery Service"
-    And the "order line title" should contain the text "R Door Mirror"
-    And the "order line sku" should contain the text "103535"
+    And the "order line title" should contain the text "L Taillight"
+    And the "order line sku" should contain the text "55329"
     And the "order shipping total" should contain the text "9.99"
     And the "order total" should be displayed

@@ -1,9 +1,10 @@
 @regression
 Feature: Product Detail Page (PDP)
 
-  # New coverage (2026-10-05) against a fixed product so prices stay
-  # deterministic: Marine Plywood Sheet (2440 x 1220 x 18mm), product code
-  # 310239, £56.98 ex. VAT / £68.38 inc. VAT on staging.
+  # New coverage (2026-10-05) against a fixed product: Marine Plywood Sheet
+  # (2440 x 1220 x 18mm), product code 310239. Its price is read live, never
+  # hard-coded: it differs per environment (2026-12-16: £56.98 ex. VAT on
+  # staging, £63.88 on 4-4-0).
 
   @smoke
   Scenario: PDP shows the product's details
@@ -11,7 +12,9 @@ Feature: Product Detail Page (PDP)
     And I wait for the page to settle
     Then the "product title" should contain the text "Marine Plywood Sheet (2440 x 1220 x 18mm)"
     And the "product SKU" should contain the text "310239"
-    And the "product price" should contain the text "£56.98"
+    And the "product price" should contain the text "£"
+    And I remember the price in "product price" as "unit price"
+    And the price in "PDP total price" should equal the remembered "unit price"
     And the "product image" should be displayed
     And the "Quantity input" should equal the value "1"
     And the "DELIVERY" should be displayed
@@ -31,12 +34,13 @@ Feature: Product Detail Page (PDP)
   Scenario: Changing the quantity updates the PDP total
     Given I am on the "test-product" page
     And I wait for the page to settle
+    And I remember the price in "product price" as "unit price"
     When I click precisely on the "Quantity increment" element
     Then the "Quantity input" should equal the value "2"
-    And the "PDP total price" should contain the text "£113.96"
+    And the price in "PDP total price" should equal the remembered "unit price" times 2
     When I click precisely on the "Quantity decrement" element
     Then the "Quantity input" should equal the value "1"
-    And the "PDP total price" should contain the text "£56.98"
+    And the price in "PDP total price" should equal the remembered "unit price"
 
 
   Scenario: Adding to basket for delivery opens the added-to-basket panel
@@ -110,6 +114,9 @@ Feature: Product Detail Page (PDP)
   Scenario: Related products link to their own PDPs
     Given I am on the "test-product" page
     And I wait for the page to settle
+    # The related cards only load once the block is scrolled into view (2026-12-17).
+    And I scroll the "related products" into view
+    Then the "first related product name" should be displayed
     And I remember the text of "first related product name" as "related product"
     # Already on a PDP, so "retrying until redirected to the pdp page" would
     # pass instantly - wait for the URL to leave this product instead.

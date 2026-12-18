@@ -49,6 +49,10 @@ Feature: Account Area Gaps
     And I reload the page
     Then the number of "delivery address card" elements should equal the remembered "delivery count before"
 
+  # Needs an order in the Orders list's rolling date range. Production's test
+  # account has none (2026-12-17: "no results" for 17/11/26 - 17/01/27, and
+  # pending orders aren't listed), so it's excluded there.
+  @requires-order-history
   Scenario: Searching Orders by order number filters to that order, and a nonexistent one shows no results
     Given I am navigating the page as a "logged in" user
     And I am on the "account-orders" page

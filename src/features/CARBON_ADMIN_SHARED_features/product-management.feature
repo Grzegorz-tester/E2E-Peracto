@@ -1,4 +1,7 @@
-@regression @mutates-admin-data
+# @creates-products (2026-12-10): opt-out for tenants whose product and variant
+# data is synced from another system and only viewed in Peracto Admin
+# (PizzaExpress Live: Spektrix).
+@regression @mutates-admin-data @requires-commerce @creates-products
 Feature: Product Creation and Publishing
 
   # Promoted from MIPA_ADMIN_features to the shared CARBON_ADMIN_SHARED_features boilerplate

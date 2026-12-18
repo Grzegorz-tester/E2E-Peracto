@@ -68,8 +68,9 @@ Then(/^the price in "([^"]*)" should equal the remembered "([^"]*)" plus the rem
 // unit price times the new quantity. Keeps the unit price itself out of the
 // feature file: confirmed live on HIB staging (2026-10-13) that the Vanquish
 // Bathroom Cabinet moved from £749.00 to £779.00, which broke every
-// hard-coded expectation without anything actually being wrong.
-Then(/^the price in "([^"]*)" should equal the remembered "([^"]*)" times (\d+)$/, async function (this: ScenarioWorld, elementKey: ElementKey, variableName: string, multiplier: string) {
+// hard-coded expectation without anything actually being wrong. A decimal
+// works too, e.g. "times 1.2" for an ex. VAT price shown inc. VAT.
+Then(/^the price in "([^"]*)" should equal the remembered "([^"]*)" times (\d+(?:\.\d+)?)$/, async function (this: ScenarioWorld, elementKey: ElementKey, variableName: string, multiplier: string) {
     const { screen: { page }, globalConfig } = this;
     const remembered = this.globalVariables[variableName];
     if (remembered === undefined) {
@@ -85,6 +86,30 @@ Then(/^the price in "([^"]*)" should equal the remembered "([^"]*)" times (\d+)$
         return Math.abs(parsePrice(lastText) - expected) < 0.005;
     }, {
         expected: `"${elementKey}" (${elementIdentifier}) to show ${Number(remembered).toFixed(2)} x ${multiplier} = ${expected.toFixed(2)}`,
+        describeActual: async () => `text was "${lastText?.trim() ?? "(could not read text)"}"`,
+    });
+});
+
+// For the order two promotions are applied in: a fixed amount first, then a
+// percentage of what's left. The discount element's sign is ignored, since
+// storefronts render it as "£14.70" or "-£14.70". The tolerance allows for a
+// half-penny being rounded either way.
+Then(/^the discount in "([^"]*)" should equal £(\d+(?:\.\d+)?) off the remembered "([^"]*)" and then (\d+(?:\.\d+)?)% off the rest$/, async function (this: ScenarioWorld, elementKey: ElementKey, fixed: string, variableName: string, percent: string) {
+    const { screen: { page }, globalConfig } = this;
+    const remembered = this.globalVariables[variableName];
+    if (remembered === undefined) {
+        throw new Error(`No remembered price found for "${variableName}" - "I remember the price in ... as ..." must run first.`);
+    }
+    const expected = Number(fixed) + (Number(remembered) - Number(fixed)) * Number(percent) / 100;
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    let lastText: string | null = null;
+
+    await waitFor(async () => {
+        lastText = await page.textContent(elementIdentifier, { timeout: 1000 }).catch(() => null);
+        if (!lastText) return false;
+        return Math.abs(Math.abs(parsePrice(lastText)) - expected) < 0.0055;
+    }, {
+        expected: `"${elementKey}" (${elementIdentifier}) to show £${fixed} off ${Number(remembered).toFixed(2)}, then ${percent}% off the rest = ${expected.toFixed(2)}`,
         describeActual: async () => `text was "${lastText?.trim() ?? "(could not read text)"}"`,
     });
 });

@@ -23,6 +23,9 @@ Feature: Editing Existing Categories and Promotions
   # @mutates-admin-data comment for why both the tag exclusion and this
   # runtime guard exist independently.
 
+  # @requires-categories (2026-12-10): tenants with no Categories on the environment opt
+  # out via EXCLUDE_TAGS. PizzaExpress Live admin staging has none (API totalItems 0).
+  @requires-commerce @requires-categories
   Scenario: Editing a Category's heading persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -47,7 +50,7 @@ Feature: Editing Existing Categories and Promotions
 
   # Needs at least one existing promotion to edit (Benchmarx staging has
   # none: no checkout, confirmed 2026-10-24).
-  @requires-active-promotions
+  @requires-active-promotions @requires-commerce
   Scenario: Editing a Promotion's success message persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user

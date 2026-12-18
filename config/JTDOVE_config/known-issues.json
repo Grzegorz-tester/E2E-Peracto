@@ -1,0 +1,4 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to staging and release alike.",
+  "A content page created and edited in admin is served by the storefront": "Since the Next.js 15 upgrade (4-4-0), after an admin edit the storefront serves the old and new content alternately for about 5 minutes (per-server page cache, confirmed 2026-12-17; staging shows the edit within seconds). Known and accepted, so an intermittent failure here is expected and not a regression."
+}

@@ -90,5 +90,17 @@
   "chemicals-plp": {
     "route": "/category/chemicals",
     "regex": "^/category/chemicals$"
+  },
+  "account-order-detail": {
+    "route": "/account/orders",
+    "regex": "^/account/orders/[0-9]+$"
+  },
+  "account-invoices": {
+    "route": "/account/invoices",
+    "regex": "^/account/invoices$"
+  },
+  "kooltech-guide": {
+    "route": "/account/kooltech-guide",
+    "regex": "^/account/kooltech-guide$"
   }
 }

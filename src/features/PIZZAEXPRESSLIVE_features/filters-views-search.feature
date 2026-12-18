@@ -66,11 +66,16 @@ Feature: What's On filters, views and search
   # exact click intermittently - a one-shot "removing ... if it
   # interferes" wasn't reliable either (the banner keeps reappearing), so
   # this strips it permanently up front instead.
+  #
+  # 2026-12-09: searches for "live" rather than "jazz". On staging only "live"
+  # (10 results) and "music" (5) return anything; jazz, quartet, trio, band,
+  # soul, blues and swing all return none there, while production returns
+  # results for every one of them. "live" works on both.
   Scenario: Search returns results page
     Given I am on the "home" page
     And I permanently remove the "outdated browser banner" overlay for this scenario
     When I click on the "header search icon" icon
-    And I fill in the "search bar input" input field with "jazz"
+    And I fill in the "search bar input" input field with "live"
     And I press Enter in the "search bar input" input field
     Then the current URL should contain "/search?query="
     And the "search results wrapper" should be displayed

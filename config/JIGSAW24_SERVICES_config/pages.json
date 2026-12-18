@@ -1,0 +1,74 @@
+{
+  "home": {
+    "route": "/",
+    "regex": "^/$"
+  },
+  "contact-us": {
+    "route": "/about/contact-us",
+    "regex": "^/about/contact-us$"
+  },
+  "about": {
+    "route": "/about/values",
+    "regex": "^/about/.+$"
+  },
+  "insights": {
+    "route": "/insights",
+    "regex": "^/insights$"
+  },
+  "solutions": {
+    "route": "/solutions",
+    "regex": "^/solutions$"
+  },
+  "solution": {
+    "route": "/solutions/cyber-security",
+    "regex": "^/solutions/[^/]+$"
+  },
+  "services": {
+    "route": "/services",
+    "regex": "^/services$"
+  },
+  "service": {
+    "route": "/services/consultancy",
+    "regex": "^/services/[^/]+$"
+  },
+  "partnerships": {
+    "route": "/partnerships",
+    "regex": "^/partnerships$"
+  },
+  "partnership": {
+    "route": "/partnerships/apple",
+    "regex": "^/partnerships/[^/]+$"
+  },
+  "customers": {
+    "route": "/customers",
+    "regex": "^/customers$"
+  },
+  "customer-sector": {
+    "route": "/customers/business",
+    "regex": "^/customers/[^/]+$"
+  },
+  "article-list": {
+    "route": "/resources/articles",
+    "regex": "^/resources/[^/]+$"
+  },
+  "resource": {
+    "route": "/resource/providing-ipads-to-care-homes-with-nhsx",
+    "regex": "^/resource/.+$"
+  },
+  "search": {
+    "route": "/search",
+    "regex": "^/search$"
+  },
+  "sitemap": {
+    "route": "/sitemap",
+    "regex": "^/sitemap$"
+  },
+  "not-found": {
+    "route": "/this-page-does-not-exist-velstar",
+    "regex": "^/this-page-does-not-exist-velstar$"
+  },
+  "thank-you": {
+    "route": "/thank-you",
+    "regex": "^/thank-you$"
+  }
+}

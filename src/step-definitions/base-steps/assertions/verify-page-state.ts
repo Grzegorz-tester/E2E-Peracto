@@ -67,9 +67,12 @@ Then(
             const element = page.locator(elementIdentifier).first();
             if (await element.count() === 0) return false;
             actual = attribute === "text" ? await element.textContent() : await element.getAttribute(attribute);
-            return !!actual && actual.trim().length > 0;
+            // A literal "null"/"undefined" is an unset CMS field stringified by
+            // the front end (seen on Jigsaw24 Media's listing pages,
+            // 2026-12-08), not real content, so it counts as empty.
+            return !!actual && actual.trim().length > 0 && !/^(null|undefined)$/i.test(actual.trim());
         }, {
-            expected: `"${elementKey}" (${elementIdentifier}) to exist with a non-empty ${attribute}`,
+            expected: `"${elementKey}" (${elementIdentifier}) to exist with a non-empty ${attribute} (not "null"/"undefined")`,
             describeActual: async () => `${attribute} was ${JSON.stringify(actual)}`,
         });
     }

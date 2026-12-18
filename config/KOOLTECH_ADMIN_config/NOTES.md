@@ -1,6 +1,6 @@
 # KOOLTECH_ADMIN automation notes
 
-KOOL (Kooltech) Peracto Admin site. Runs the shared suite `src/features/CARBON_ADMIN_SHARED_features/` (about 120 scenarios on staging/release, 86 on prod after unsafe tags are filtered). `src/features/KOOLTECH_ADMIN_features/` is on the staging/release `FEATURE_PATH` but currently empty. Renamed from KOOL_ADMIN on 2026-10-19.
+KOOL (Kooltech) Peracto Admin site. Runs the shared suite `src/features/CARBON_ADMIN_SHARED_features/` (about 120 scenarios on staging/release, 86 on prod after unsafe tags are filtered). `src/features/KOOLTECH_ADMIN_features/` is on the staging/release `FEATURE_PATH` (one read-only feature since 2026-12-16). Renamed from KOOL_ADMIN on 2026-10-19.
 
 Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 
@@ -31,7 +31,8 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 - `KOOLTECH_ADMIN_config` and `INDESPENSION_ADMIN_config` were the clean reference copies when other tenants' mappings were cleaned up (forms-management round).
 
 ## Coverage and gaps
-- Everything in the shared suite. No bespoke KOOL admin features yet.
+- Everything in the shared suite, plus `src/features/KOOLTECH_ADMIN_features/kooltech-user-certification.feature` (2026-12-16, read-only, staging only): the F Gas Certificate Approved checkbox on user 6892 (`quotes user 2`, checked) and 6925 (`plain trade`, unchecked). Admin settings that change storefront behaviour (Credit Terms, F-Gas groups, orders) are tested from the storefront suite's admin-to-storefront.feature via the admin API.
+- KOOLTECH user group is tied to two user fields: Credit Terms (`hasCreditTerms`) decides cash vs credit, and the storefront's Invoices/Make a Payment/Kooltech Guide follow Credit Terms, not the group alone.
 - Prod: read-only subset only (login, tabs have content, first-item redirects, filtering, exports).
 
 ## Tips for extending
@@ -40,3 +41,9 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 - If another tenant's release hits the Delete User timeout, check its DOM: this may be a Peracto Admin UI change rolling out per version.
 
 _Last reviewed: 2026-10-24. Sources: memory notes + feature file comments._
+
+## 2026-12-17 prod run (61/64) and filter fixes
+- Run was read-only: no save/delete/create clicks.
+- Pages (Name) and Articles (Heading) filters start HIDDEN on KOOLTECH staging and prod: the list shows only a "Filters" column picker (`filter-button`, a checkbox per field, `filter-option-<field>`). Staging had been red on these since 2026-12-16; release 2-19-0 and every other tenant show them by default. The choice is kept only in localStorage (`<userId>_filters/<list>`, no request sent; a fresh browser starts hidden), so ticking it is safe on read-only prod. Shared list-filtering.feature now runs a new generic step first: `I make sure the "<filter field>" is shown, ticking the "<field> filter option" in the "Filters toggle" if needed` (no-op when already shown). "Filters toggle" and "<field> filter option" keys added to every admin tenant's common.json.
+- Prod has no product variants (empty after Reset); `EXCLUDE_TAGS=@requires-product-variants` added to KOOLTECH_ADMIN_PROD.env, as on the Insinkerator/Intapart prod admins.
+- Verified: list-filtering.feature prod 14/14, staging 15/15, MIPA staging 15/15 (unaffected).

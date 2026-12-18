@@ -6,6 +6,9 @@ Feature: Header functionality
   # Clearance, "Bathrooms & Kitchens") and a "Sign In" icon. Search moved to
   # search-drawer.feature.
 
+  # The menu is CMS content and differs between environments (2026-12-17):
+  # production puts Landscaping & Gardening before Bathrooms and adds Tools.
+  @not-on-production
   Scenario: Main navigation lists the real top-level categories
     Given I am on the "home" page
     And I wait for the page to settle
@@ -20,6 +23,23 @@ Feature: Header functionality
     And the "9th" "navigation items" should contain the text "Plumbing & Heating"
     And the "10th" "navigation items" should contain the text "Kitchens"
     And the "11th" "navigation items" should contain the text "Special Offers"
+
+  @production-only
+  Scenario: Main navigation lists the production top-level categories
+    Given I am on the "home" page
+    And I wait for the page to settle
+    Then the "1st" "navigation items" should contain the text "Building Materials"
+    And the "2nd" "navigation items" should contain the text "Timber & Sheet"
+    And the "3rd" "navigation items" should contain the text "Landscaping & Gardening"
+    And the "4th" "navigation items" should contain the text "Bathrooms"
+    And the "5th" "navigation items" should contain the text "Roofing"
+    And the "6th" "navigation items" should contain the text "Tools"
+    And the "7th" "navigation items" should contain the text "Workwear"
+    And the "8th" "navigation items" should contain the text "Painting & Decorating"
+    And the "9th" "navigation items" should contain the text "Doors, Flooring & Joinery"
+    And the "10th" "navigation items" should contain the text "Plumbing & Heating"
+    And the "11th" "navigation items" should contain the text "Kitchens"
+    And the "12th" "navigation items" should contain the text "Special Offers"
 
 
   Scenario Outline: "<item>" menu item opens its landing page
@@ -59,19 +79,19 @@ Feature: Header functionality
 
 
   # The VAT switch flips every price between ex. and inc. VAT. Confirmed live
-  # 2026-10-05 on the test product: £56.98 EX. VAT <-> £68.38 INC. VAT
-  # (56.98 x 1.2 = 68.376, rounded). It's a site-wide preference, so the
+  # 2026-10-05 on the test product: inc. VAT = ex. VAT x 1.2, rounded to the
+  # penny. The price is read live. It's a site-wide preference, so the
   # scenario switches it back at the end.
   Scenario: VAT toggle switches PDP prices between ex. and inc. VAT
     Given I am on the "test-product" page
     And I wait for the page to settle
-    Then the "product price" should contain the text "£56.98"
-    And the "PDP tax message" should contain the text "Ex"
+    And I remember the price in "product price" as "unit price"
+    Then the "PDP tax message" should contain the text "Ex"
     When I click on the "VAT toggle" element
-    Then the "product price" should contain the text "£68.38"
+    Then the price in "product price" should equal the remembered "unit price" times 1.2
     And the "PDP tax message" should contain the text "Inc"
     When I click on the "VAT toggle" element
-    Then the "product price" should contain the text "£56.98"
+    Then the price in "product price" should equal the remembered "unit price"
 
 
   # Manual regression cases 20, 26, 27, 38 and 39 (added 2026-10-22).

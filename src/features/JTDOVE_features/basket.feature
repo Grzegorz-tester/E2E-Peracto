@@ -24,15 +24,16 @@ Feature: Basket page
   Scenario: A product added from the PDP is listed with its price and totals
     Given I am on the "test-product" page
     And I wait for the page to settle
+    And I remember the price in "product price" as "unit price"
     When I click on the "DELIVERY" button
     And the "added to basket drawer" should be displayed within "15" seconds
     And I am on the "basket" page
     And I wait for the page to settle
     Then the "basket line name" should contain the text "Marine Plywood Sheet (2440 x 1220 x 18mm)"
     And the "basket line sku" should contain the text "310239"
-    And the "basket line price" should contain the text "£56.98"
-    And the "basket sub total" should contain the text "£56.98"
-    And the "basket total" should contain the text "£56.98"
+    And the price in "basket line price" should equal the remembered "unit price"
+    And the price in "basket sub total" should equal the remembered "unit price"
+    And the price in "basket total" should equal the remembered "unit price"
     And the basket sub total should equal the sum of all basket line totals
     And the "Go to checkout" should be displayed
 
@@ -56,6 +57,7 @@ Feature: Basket page
   Scenario: Changing the quantity updates the line and basket totals
     Given I am on the "test-product" page
     And I wait for the page to settle
+    And I remember the price in "product price" as "unit price"
     When I click on the "DELIVERY" button
     And the "added to basket drawer" should be displayed within "15" seconds
     And I am on the "basket" page
@@ -64,11 +66,11 @@ Feature: Basket page
     When I click precisely on the "basket quantity increment" element
     And I wait for the basket update to complete
     Then the "basket quantity input" should equal the value "2"
-    And the "basket total" should contain the text "£113.96"
+    And the price in "basket total" should equal the remembered "unit price" times 2
     When I click precisely on the "basket quantity decrement" element
     And I wait for the basket update to complete
     Then the "basket quantity input" should equal the value "1"
-    And the "basket total" should contain the text "£56.98"
+    And the price in "basket total" should equal the remembered "unit price"
 
 
   Scenario: Removing the only product empties the basket
@@ -100,6 +102,7 @@ Feature: Basket page
   Scenario: An invalid promotional code is rejected
     Given I am on the "test-product" page
     And I wait for the page to settle
+    And I remember the price in "product price" as "unit price"
     When I click on the "DELIVERY" button
     And the "added to basket drawer" should be displayed within "15" seconds
     And I am on the "basket" page
@@ -109,7 +112,7 @@ Feature: Basket page
     And I fill in the "Promo code input" input field with "VELSTARTESTINVALID"
     And I click on the "Apply promo code" button
     Then the "promo code error" should be displayed
-    And the "basket total" should contain the text "£56.98"
+    And the price in "basket total" should equal the remembered "unit price"
 
 
   Scenario: Continue shopping returns to the home page

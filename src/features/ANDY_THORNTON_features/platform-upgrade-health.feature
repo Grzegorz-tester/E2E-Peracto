@@ -1,4 +1,4 @@
-@regression @not-on-production
+@regression @not-on-production @AT-201
 Feature: Platform upgrade health (Next.js, Peracto, API)
 
   # Added 2026-11-19 for AT-201 (Next.js 16.4.3 / Node 24) and AT-185 (Peracto
@@ -101,3 +101,48 @@ Feature: Platform upgrade health (Next.js, Peracto, API)
     And I wait for the page to settle
     Then I should be redirected to the "account-address-book" page
     And there should be no failed network responses
+
+
+  # AT-201 (Next.js 16.4.3), added 2026-12-03: the core-pages scenario above
+  # covers home, PLP, PDP, search, article and basket. After the same kind of
+  # upgrade Benchmarx raised a server-action error on every template, so this
+  # covers each remaining page template once. Network failures only, like
+  # Keylite/Indespension (console checks there were dropped as noise).
+  Scenario Outline: The <template> template loads without failed data calls
+    Given I start monitoring failed network responses from hosts matching "andythornton\.pub$"
+    When I navigate directly to the path "<path>"
+    And I wait for the page to settle
+    Then there should be no failed network responses
+    Examples:
+      | template         | path                       |
+      | content page     | /contract-furniture        |
+      | venue listing    | /by-venue                  |
+      | branch           | /branches/warehouse        |
+      | contact form     | /contact-us                |
+      | login            | /login                     |
+      | register         | /register                  |
+      | sitemap          | /sitemap                   |
+      | checkout sign-in | /checkout/sign-in          |
+
+
+  Scenario: The signed-in account, quote list and Quote Builder templates load without failed data calls
+    Given I am navigating the page as a "logged in" user
+    And I start monitoring failed network responses from hosts matching "andythornton\.pub$"
+    When I am on the "account" page
+    And I wait for the page to settle
+    And I am on the "account-orders" page
+    And I wait for the page to settle
+    And I am on the "account-quotes" page
+    And I wait for the page to settle
+    And I click on the "quote name cell" element
+    Then I should eventually be redirected to the "account-quote-detail" page
+    When I wait for the page to settle
+    Then there should be no failed network responses
+
+
+  Scenario: The Moodboards template loads without failed data calls
+    Given I am navigating the page as a "non admin" user
+    And I start monitoring failed network responses from hosts matching "andythornton\.pub$"
+    When I am on the "account-moodboards" page
+    And I wait for the page to settle
+    Then there should be no failed network responses

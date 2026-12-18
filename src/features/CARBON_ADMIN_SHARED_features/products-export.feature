@@ -1,4 +1,4 @@
-@regression @requires-product-export
+@regression @requires-product-export @requires-commerce
 Feature: Exporting Product Data
 
   # Promoted from MIPA_ADMIN_features to the shared CARBON_ADMIN_SHARED_features boilerplate

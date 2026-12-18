@@ -22,17 +22,19 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
   - The edit scenarios rename and then restore these, so a mid-scenario failure can leave a fixture renamed.
 
 ## Known site defects (expected red)
-- Attribute Group / Attribute Set save: PUT returns 400 "The type of the "id" attribute must be "int", "string" given." even when saved unchanged (live-verified 2026-11-29). Same backend defect as UK admin and Keylite; expected red until a dev fix.
+- Attribute Group / Attribute Set save: PUT returned 400 "The type of the "id" attribute must be "int", "string" given." even when saved unchanged (live-verified 2026-11-29). Same backend defect as UK admin and Keylite. FIXED on staging by 2026-12-07: both edits save and restore (rerun 5/5 on editing-attributes-and-config). Release and prod unchecked.
 - Admin Forgotten Password returns "Recaptcha token not in header: g-recaptcha-response" on staging (2026-11-29) AND prod (2026-11-30). Probed live 2026-11-30: on both hosts the admin app loads no reCAPTCHA script at all (`window.grecaptcha` undefined, no google.com/gstatic requests, even after waiting), and `POST /users/reset-password` goes out without the header. Not a timing race, so a wait won't fix it. A manual retest reportedly worked; not yet established which flow was used (the Edit User page's Reset Password is a different, non-reCAPTCHA flow, as on HIB).
 
 - Release 1-2-0 (2026-12-03): `GET /tasks/{code}/run` returns 500 "Internal Server Error" for all 11 tasks (staging: 200, "The X task will begin shortly."). Every task there is also inactive with no schedule. Strongest IE-463 upgrade-regression candidate; needs the API logs. tasks.feature is red until fixed.
 
 ## Release 1-2-0 fixtures and data gaps (2026-12-03)
 - Seeded, do not delete: Element "Velstar Test Element" (`/contents/31`), redirect `/velstar-test-redirect` -> `/` (`/redirects/2`). Element edit + Redirects filter then passed.
-- NOT seeded yet: the variant product (release has no product options at all), so the Product Variants SKU filter is red. Shipping Service 1 still has the United Kingdom cost row (`shippingService=1;country=1`) removed on staging 2026-11-30, so the shipping-service edit gets 422; removing it was held for the user's go-ahead.
-- Full regression 2026-12-03: 88/96 -> 90/96 after seeding. Reds: attribute group/set 400 + reset-password reCAPTCHA (both known, as staging), tasks 500 (above), variants + shipping (data gaps above).
+- Seeded 2026-12-03 (user's go-ahead), do not delete: Product "Velstar Test Variant Product" (`/products/69`, SKU `VELSTAR-TEST-VARIANT-PARENT`, draft, empty slug), its option Size (`/product-options/3`) and variant Size=Large (`/product-variants/3`, SKU `VELSTAR-TEST-VARIANT`). Created via the API, same shape as staging's id 67.
+- Removed 2026-12-03 (user's go-ahead): Shipping Service 1's United Kingdom cost row (`shippingService=1;country=1`), as on staging 2026-11-30. 47 countries remain.
+- Full regression 2026-12-03: 88/96 -> 90/96 after seeding the Element and redirect; the variant filter and shipping-service edit then passed on a targeted rerun, so the expected state is 92/96. Remaining reds: attribute group/set 400 + reset-password reCAPTCHA (both known, as staging) and tasks 500 (above).
 
 ## Quirks and gotchas (tenant-specific)
+- 2026-12-07 staging regression 94/96. Reds: reset-password reCAPTCHA (known) and the attribute group edit, which ran its "Name" lookup while still on the list page. Fixed in the shared `I click precisely on the "X" element if present` step (waits 15s for the row, then up to 5s for the URL to change); attribute/config edits 5/5 and first-item/editing-content/existing-entities 28/28 after the fix. Expected staging state is now 95/96.
 - The United Kingdom is NOT a delivery country on this tenant: any shipping-service cost row for it is rejected with 422 "country not valid for delivery". The only service ("Wizzair air transport", id 1) had a UK row and couldn't be saved even unchanged; on 2026-11-30 we removed just that row (47 countries remain, all valid). The shared Shipping Service create scenario picks the country via `Shipping Country Name` in `shipping-service-detail.json` (`Portugal` here; other tenants default to United Kingdom).
 - Config gaps found by audit, filled from other tenants' values and only dry-run verified:
   - 2026-11-29: ported from UK admin and live-verified (12 failures fixed): `content-page-new`/`content-article-new`/`content-element-new` routes in pages.json; `Save content` (floppy-disk button, not `content-save`), `Delete Row`, `Confirm Delete Row`, `row checkbox` in common.json; `Create New Element`; orphaned-pages label XPaths using contains().
@@ -50,3 +52,4 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 - Don't add EU-only scenarios to the shared folder; use a tenant folder and `scripts/check-duplicate-admin-features.sh`.
 
 _Last reviewed: 2026-12-03. Sources: memory notes + feature file comments._
+- 2026-12-08 prod run: 59/60, no retried passes. Only red is the known admin reset-password reCAPTCHA error ("Recaptcha token not in header: g-recaptcha-response"). 60 not 64 because the 4 empty-list filter rows are now excluded via EXCLUDE_TAGS, so this is the expected prod state.

@@ -41,6 +41,7 @@ BeforeAll({ on: HookTarget.COORDINATOR }, async function () {
 
 BeforeStep(async function (this: ScenarioWorld, scenario: ITestStepHookParameter) {
     console.log(`🥒 Running cucumber step: "${scenario.pickleStep.text}"`);
+    this.currentStep = scenario.pickleStep.text;
 });
 
 // Fail fast, with a clear message, when the site's WAF serves its block
@@ -49,10 +50,32 @@ BeforeStep(async function (this: ScenarioWorld, scenario: ITestStepHookParameter
 // navigation step that got blocked - not 15-20s later on whichever selector
 // timed out first. A step that already failed keeps its own error; the
 // block is attached as a note alongside it instead.
+// WAF_COOLDOWN_SECONDS (env/*.env, default 0 = off): after a scenario hits
+// the block page, the next scenario (or the RETRY of the blocked one) waits
+// this long before opening anything. Some WAFs apply a short rate-limit
+// window rather than a ban (InSinkErator EU prod 2026-12-08: blocked ~35s,
+// then fine), and an immediate retry just lands inside the same window.
+// This slows the runner down to the site's limit; it does not hide the
+// block - the blocked attempt stays red and a later pass is flagged RETRIED.
+// Allowlisting the runner is still the real fix.
+const wafCooldownMs = Number(env('WAF_COOLDOWN_SECONDS', '0')) * 1000;
+let lastBlockedAt: number | undefined;
+
+Before({ timeout: wafCooldownMs + 10000 }, async function () {
+    if (!wafCooldownMs || lastBlockedAt === undefined) return;
+    const remaining = wafCooldownMs - (Date.now() - lastBlockedAt);
+    lastBlockedAt = undefined;
+    if (remaining > 0) {
+        console.log(`Site firewall block seen: cooling down ${Math.ceil(remaining / 1000)}s before the next scenario`);
+        await new Promise(resolve => setTimeout(resolve, remaining));
+    }
+});
+
 AfterStep(async function (this: ScenarioWorld, { result }: ITestStepHookParameter) {
     const page = this.screen?.page;
     const blockedText = await detectBlockPage(page);
     if (!blockedText) return;
+    lastBlockedAt = Date.now();
 
     const message = blockPageMessage(page.url(), blockedText);
     if (result?.status === 'PASSED') {
@@ -113,6 +136,10 @@ After(async function (this: ScenarioWorld, scenario: ITestCaseHookParameter) {
     const attempt = attemptsByPickle.get(scenario.pickle.id) ?? 1;
     if (scenarioStatus === 'PASSED' && attempt > 1) {
         await this.attach(`${RETRY_PASS_MARKER}: failed ${attempt - 1} attempt(s) before passing`, 'text/plain');
+    }
+
+    if (scenarioStatus === 'FAILED' && this.networkLog) {
+        await this.attach(this.networkLog.format(), 'text/plain');
     }
 
     if (scenarioStatus === 'FAILED' && page) {

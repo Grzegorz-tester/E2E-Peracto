@@ -419,6 +419,9 @@ When(/^I pay with the "([^"]*)" Verifone test card$/, { timeout: 60000 }, async 
 When(/^I attempt to pay with the "([^"]*)" Verifone test card$/, { timeout: 30000 }, async function (this: ScenarioWorld, cardName: string) {
     const { screen: { page } } = this;
 
+    // Even a declined card goes through checkout and can leave a pending order.
+    refuseIfProduction(`I attempt to pay with the "${cardName}" Verifone test card`);
+
     const card = VERIFONE_TEST_CARDS[cardName];
     if (!card) {
         throw new Error(`Unknown Verifone test card "${cardName}". Add it to payment-test-cards.ts.`);

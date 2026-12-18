@@ -134,6 +134,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
   # page either (same list-only pattern as every other entity in this
   # file).
 
+  @requires-commerce
   Scenario: Creating a new Category, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -156,6 +157,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     And I wait for the page to settle
     And I delete the content row containing the stored content title
 
+  @requires-commerce
   Scenario: Creating a new Attribute, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -181,6 +183,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     And I wait for the page to settle
     And I delete the content row containing the stored content title
 
+  @requires-commerce
   Scenario: Creating a new Attribute Group, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -210,6 +213,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     And I wait for the page to settle
     And I delete the content row containing the stored content title
 
+  @requires-commerce
   Scenario: Creating a new Attribute Set, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -231,6 +235,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     And I wait for the page to settle
     And I delete the content row containing the stored content title
 
+  @requires-commerce
   Scenario: Creating a new Promotion, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -270,7 +275,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
   # Needs the standard Location form with Identifier and Alias fields.
   # Benchmarx's Location is a bespoke branch form (name, heading, address,
   # Acuity calendarId, branch features) with neither: confirmed 2026-10-24.
-  @requires-location-identifier
+  @requires-location-identifier @requires-commerce
   Scenario: Creating a new Location, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -302,6 +307,7 @@ Feature: Creating and Deleting Categories, Attributes, Attribute Groups, Attribu
     When I click precisely on the "Delete Location" element
     And I click precisely on the "Confirm Delete Location" element
 
+  @requires-commerce
   Scenario: Creating a new Shipping Service, then deleting it
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user

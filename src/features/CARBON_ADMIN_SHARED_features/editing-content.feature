@@ -124,7 +124,9 @@ Feature: Editing Existing Pages, Articles, Templates and Elements
     And I reload the page
     Then the "Article Heading" input field should have the remembered "original article heading"
 
-
+  # @requires-elements (2026-12-10): tenants with no Elements on the environment opt
+  # out via EXCLUDE_TAGS. PizzaExpress Live admin staging has none (API totalItems 0).
+  @requires-elements
   Scenario: Editing an existing Element's name persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user

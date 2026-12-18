@@ -5,7 +5,7 @@ Benchmarx Kitchens & Joinery storefront (Travis Perkins brand, Peracto on Next.j
 ## Environments
 - `env/BENCHMARX_STAGING.env` -> https://staging.benchmarx.pub. Free rein, BUT see "Consultation booking" below: the booking form talks to real branch calendars.
 - `env/BENCHMARX_RELEASE.env` -> https://3-6-0.benchmarx.pub since 2026-11-23 (was https://next-15.benchmarx.pub, added 2026-11-11 for BEN-379, the Next.js 15.5.28 / React 19 / Node 24 upgrade; the next-15 sections below refer to that host). Treated as staging. Expected behaviour is always "same as staging": run both and compare.
-- No production env yet. Production is www.benchmarxkitchens.co.uk; if one is added, all CLAUDE.md production rules apply.
+- `env/BENCHMARX_PROD.env` -> https://www.benchmarxkitchens.co.uk (added 2026-12-10, `PROJECT=benchmarx_prod`). Production: all CLAUDE.md rules apply. `@submits-real-form` (forms.feature submissions) is filtered out, and booking stops before CONFIRM BOOKING as everywhere. Guest-only, no credentials needed.
 - `PARALLEL=1`, `RETRY=1`, `SCRIPT_TIMEOUT=25000`. `BLOCK_REQUEST_HOSTS=getsitecontrol.com getsitectrl.com cookieyes.com` on staging and release (2026-12-03, see the 2026-12-02 run below).
 
 ## Test accounts and data
@@ -138,3 +138,17 @@ _Last reviewed: 2026-11-11._
 - what3words: removed from the hero card and the map block on the client's request; it stays in the "Contact this branch" sidebar, so the tests only assert it's absent from those two places.
 - Not asserted: section order (no generic step; the ticket puts What to Expect between Finding us and Trade customers), the hero image (placeholder until the client uploads per branch), the Trustpilot widget content.
 - 3-6-0 (release) has an EARLIER BEN-358 build without the 2026-11-25 client changes: no "Your local Benchmarx branch" subtitle, no Trade customer hero button, reviews heading "What our customers say", booking link `branchName=Leeds`. 4 of 6 branch scenarios red there (2026-12-03). Raise with dev: if 3.6.0 ships after 3.5.0 without the merge, the client's changes would regress.
+
+## Staging regression, 2026-12-09 (155/162, no retried passes)
+- Stale Algolia kitchen links and the SKU search scenario are gone from the reds (links now pass; SKU scenario removed 2026-12-03).
+- Fixed test-side (6), verified live: the branch finder and booking step 1 no longer use react-google-places-autocomplete, so `#react-google-places-autocomplete-input` doesn't exist. They're plain inputs ("Search by postcode, town or city" / "Enter Location *") that search on Enter, and Maps loads fine (no RefererNotAllowedMapError). Mappings now match by placeholder. Rerun of branch-finder + book-a-consultation: 10/10, first attempt.
+- R7 soft 404 now on staging too: `/kitchens/does-not-exist` returns 200 for the document (real browser and curl; the 404s in the console are follow-up POSTs). The branded page and noindex are correct.
+- 404 status codes are OUT OF SCOPE (user decision 2026-12-09): every "should return status 404" assertion and the two 404 rows in SEO-05 were removed. The branded 404 page and noindex checks stay. Don't re-add status-code checks for missing pages.
+- 3-6-0.benchmarx.pub returned a 500 for that URL on 2026-12-09; not investigated.
+
+## Production first run (2026-12-10)
+- 146/156 first run -> fixed to all green bar 2 real live defects (changed features rerun on live 43/43 and on staging 47/48, the 1 being PLP-01's known staging Algolia defect).
+- REAL LIVE DEFECT: footer "Travis Perkins plc" link is `href="/https://www.travisperkinsplc.co.uk"` (relative, 404s). Staging's is a correct absolute link. global-layout footer links scenario is expected red on live until the CMS link is fixed.
+- REAL LIVE DEFECT: `/sitemaps/products.xml` lists `/kitchens/nordica-blue-true-handleless-01-nordica-blue-th`, which 404s. sitemap.feature products row is expected red on live.
+- Live differs from staging in content (fixed test-side, verified live): contact/trade/contract form email field is `/form-fields/15` on live vs `/14` on staging (mapping now `input[type='email']`); menu tiers read "Shop by range:" with a colon (regex selector); homepage hero copy differs (now presence-only) and live has no "Browse by type" buttons (Browse Shaker scenario `@not-on-production`); live's Nordica Blue True Handleless has no thumbnails (thumbnail scenario uses Nordica White True Handleless, 6 thumbnails on both).
+- PLP pagination failed once in the full run but passed in a probe and in the rerun: treat as transient unless it repeats.

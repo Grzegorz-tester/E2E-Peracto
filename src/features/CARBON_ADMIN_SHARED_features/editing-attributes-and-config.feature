@@ -44,6 +44,7 @@ Feature: Editing Existing Attributes, Attribute Groups, Attribute Sets, Location
   # again the moment that data issue is actually fixed, same reasoning as
   # tasks.feature's Inactive-task assertions.
 
+  @requires-commerce
   Scenario: Editing an Attribute's label persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -67,6 +68,7 @@ Feature: Editing Existing Attributes, Attribute Groups, Attribute Sets, Location
     Then the "Label" input field should have the remembered "original attribute label"
 
 
+  @requires-commerce
   Scenario: Editing an Attribute Group's name persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -102,6 +104,7 @@ Feature: Editing Existing Attributes, Attribute Groups, Attribute Sets, Location
   # AttributeGroup, which the backend's own validation won't allow to be
   # saved). Expected to stay red until that Attribute Set's data is fixed
   # (or it's no longer first in the list) - not a test bug.
+  @requires-commerce
   Scenario: Editing an Attribute Set's name persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -125,6 +128,9 @@ Feature: Editing Existing Attributes, Attribute Groups, Attribute Sets, Location
     Then the "Name" input field should have the remembered "original attribute set name"
 
 
+  # @requires-locations (2026-12-10): tenants with no Locations on the environment opt
+  # out via EXCLUDE_TAGS. PizzaExpress Live admin staging has none (API totalItems 0).
+  @requires-commerce @requires-locations
   Scenario: Editing a Location's name persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user
@@ -163,6 +169,7 @@ Feature: Editing Existing Attributes, Attribute Groups, Attribute Sets, Location
   # dozens more on the same rows), so no success toast ever appears. The
   # record is left untouched (the save is rejected), so nothing needs
   # restoring.
+  @requires-commerce
   Scenario: Editing a Shipping Service's name persists after a reload, and can be restored
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user

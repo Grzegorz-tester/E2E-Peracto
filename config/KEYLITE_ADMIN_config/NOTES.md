@@ -13,7 +13,7 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 - User type (`users.json`): `admin`, reading `KEYLITE_ADMIN_ADMIN_EMAIL`/`_PASSWORD` (`PROJECT=keylite_admin`). Login re-verified 2026-10-22.
 - Each release branch has its own seeded database: "Invalid credentials" (not a timeout) on a new branch usually means the account/password was not seeded there, not that the creds are broken generally (seen on 2-0-0, 2026-09-15).
 - The admin account's own address book ran out of a safely freeable Delivery address (11 addresses, 2026-09-14), which is why the shared address-book scenarios now use a disposable new user.
-- Fixtures used by the storefront suite, do not delete: Promotion id 39 (Engineer Discount, code `20SKI2025`), Form id 13 ("Contact Query"), and the Size Finder record for serial `1100160000014`.
+- Fixtures used by the storefront suite, do not delete: Promotion id 39 (Engineer Discount, code `20SKI2025`), Form id 13 ("Contact Query"), the Size Finder record for serial `1100160000014`, and product id 113 "Velstar Test Algolia Fixture" (SKU VELSTAR-ALG-FIXTURE, renamed every run by the storefront's algolia-product-sync.feature, added 2026-12-17). Forms 2 (Free Swatch Request) and 25 (Roof Window Replacement Enquiry) now receive one Velstar Test submission per storefront staging regression run.
 
 ## Tenant differences
 - Bespoke tab: Size Finder (`nav-products-size-finder`, under Products, `/size-finder`) holds real installed-window records (serial, window code, height, width). `size-finder.feature` only checks the tab opens its page (content not yet explored).

@@ -4,8 +4,13 @@ JT Dove storefront (builders merchant, Peracto on Next.js, Opayo card payments, 
 
 ## Environments
 - `env/JTDOVE_STAGING.env` -> https://staging.jtdove.pub. Free rein: real orders (Opayo sandbox), fixtures, account edits.
-- `env/JTDOVE_RELEASE.env` -> `release_branch` = https://4-4-0.jtdove.pub (added 2026-10-22). Treated as staging (real orders OK). The host changes per release: update `hosts.json` AND the env's `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` literals.
-- No `JTDOVE_PROD.env` exists (as of 2026-10-23). Production is www.jtdove.co.uk; if one is added, all CLAUDE.md production rules apply.
+- `env/JTDOVE_RELEASE.env` -> `release_branch` = https://4-4-0.jtdove.pub with API 4-4-0-api.jtdove.pub (added 2026-10-22; on 4-5-1 from 2026-12-09 to 2026-12-16, moved back when the 4-5-1 hosts stopped responding with a TLS handshake failure). Treated as staging (real orders OK). The host changes per release: update `hosts.json` AND the env's `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` literals.
+- `env/JTDOVE_PROD.env` -> https://www.jtdove.co.uk (production, added 2026-12-17; API https://api.jtdove.co.uk). Never place an order, register or submit a real form: every order/payment/admin-API/Algolia scenario is tagged and also starts with "I require staging". Credentials `JTDOVE_PROD_LOGGED_IN_*` (`PROJECT=jtdove_prod`); the "admin" user reads `JTDOVE_ADMIN_PROD_ADMIN_*`. The account is a real Velstar staff login with ROLE_ADMIN + ROLE_USER (not a dedicated test account), so profile/address/wishlist scenarios edit that person's own account: they restore or delete what they change. No `credit` account on production.
+  - `@not-on-production` (2026-12-17): promotions.feature and wishlist-pagination.feature (staging fixtures), 3 basket-shipping and 2 PDP-rules scenarios (fixture products narrow-stock, courier, multibuy are 404 on production; plywood, sand, timber, multiples and min-qty products exist), wishlist added to basket (staging wishlist id 26), wishlist share and reset-link request (send real email), wrong password (protects the real account from lockout). Invoices and Make a Payment are untested: they need the account to have a trading account. Regression dry run: 181 scenarios (staging 215).
+  - First full run 2026-12-17: the runner lost its internet connection partway (103 scenarios died on ERR_INTERNET_DISCONNECTED/ENOTFOUND); the 11 affected features were rerun (105/111). Combined, after the fixes below: 174/176 green (town search fixed later the same day) (verified in parts, not yet one clean run). Invoices and Make a Payment pass: the account has a trading account.
+  - Production content differs from staging, so tests were adjusted (2026-12-17): branch heading is "J T Dove Hexham" (test now checks "Dove Hexham"); nav order differs and production adds Tools (staging nav scenario is @not-on-production, a @production-only one checks production's 12 items); home page has no Shop Categories block, Special Offers tile or Bathroom/Kitchen showroom links (those are @not-on-production; it links to /our-premier-showrooms); plywood search has 40 results vs staging's 38 (page 2 now compared with page 1); min-qty and multiples products are enquiry-only on production (ENQUIRE NOW, no basket), so those 2 rules scenarios are @not-on-production.
+  - Related products lazy-load: the cards only render once the block is scrolled into view, so the scenario now uses the new generic `I scroll the "X" into view` step. Production shows 12 related products (staging still shows none: Algolia Recommend, known).
+  - 2 production reds: /branches/velstar-no-such-branch soft 404 (200), and React error #418 (hydration mismatch) raised as an uncaught page error on EVERY production page, never on staging. Ruled out (2026-12-17): Cloudflare Rocket Loader (on for production, 74 scripts rewritten) and Cloudflare's JS Detections script; the error stays with both removed. Cause is in production's own HTML or app; needs a developer. Note: React 19 reports #418 via pageerror, not console, so a probe listening only to console misses it.
 - Both envs: `PARALLEL=1`, `RETRY=1`, `SCRIPT_TIMEOUT=25000`, `BLOCK_REQUEST_HOSTS=cookiebot.com cookiebot.eu` (Cookiebot banner blocked rather than dismissed).
 - Both envs also set `API_BASE_URL=https://staging-api.jtdove.pub` and `ALGOLIA_APP_ID`/`ALGOLIA_SEARCH_KEY`/`ALGOLIA_INDEX=staging_jtd` (2026-11-18). The release storefront (4-4-0) runs on the staging API and Algolia index too (checked in its JS bundle). The Algolia key is the public search-only key shipped to every browser.
 
@@ -22,7 +27,7 @@ JT Dove storefront (builders merchant, Peracto on Next.js, Opayo card payments, 
 - New users: the admin API cannot set passwords; send the reset email and have the user set it.
 - Promotions 15-26 (identifiers `velstar-test-*`, codes `VELSTAR*`, code-only) back `promotions.feature`. DO NOT DELETE. Full list and values in the feature header. VELSTARLIMITEMAIL is already used once by the shared account (intended).
 - Test products (picked 2026-10-23 from the public Algolia index `staging_jtd`):
-  - 310239 Marine Plywood (`test-product`): JT Dove "Delivery" type, main product; £56.98 ex VAT / £68.38 inc VAT (priority-promo scenario assumes this price).
+  - 310239 Marine Plywood (`test-product`): JT Dove "Delivery" type, main product; price differs per environment (2026-12-16: £56.98 ex VAT on staging, £63.88 on 4-4-0), so scenarios read it live; never hard-code it.
   - 203734 neck warmer: courier only, no C&C. 668087 overflow tee: C&C at 2-3 branches. 351725 building sand: C&C at ~20 branches.
   - 791490 scotia: min qty 12. 518913 brick: multiples of 520. 278874 batten: timber length rows. 360384 sealant: Multibuy 3+/6+.
   - If one becomes unpurchasable, re-pick from Algolia with the same criteria (fields `shippingServiceType`, `minimumOrderQuantity`, `timberProduct`, `attributes.offer_type`) and update `pages.json`.
@@ -31,7 +36,7 @@ JT Dove storefront (builders merchant, Peracto on Next.js, Opayo card payments, 
 
 ## Known site defects (expected red)
 - `/privacy-policy` (newsletter block link) and `/cookie-policy` (footer) 404 on staging; `/cookie-policy` also 404s on production (2026-10-22). `footer-newsletter-signup.feature`.
-- Branch finder town search: "Google script not loaded". `branch-finder.feature` (2026-10-05). The A-Z letter filter keying on the full branch name (only J and N enabled) is CLIENT-APPROVED behaviour (user, 2026-11-23); the scenario now asserts it and passes. Revisit if the client reviews it.
+- Branch finder town search: RESOLVED 2026-12-17, it was a stale test, not a site defect (user confirmed branches work). The search was redesigned on staging and production: a plain input plus magnifying-glass button, no Google suggestions dropdown; submitting geocodes the town and lists the nearest branches with distances in the Branch Finder panel. The scenario now submits "Hexham" and expects the first result to be Hexham with "miles"; passes on both. `branch-finder.feature` (2026-10-05). The A-Z letter filter keying on the full branch name (only J and N enabled) is CLIENT-APPROVED behaviour (user, 2026-11-23); the scenario now asserts it and passes. Revisit if the client reviews it.
 - Price sort broken by "9XB TEST Product" (shows £19.99, sorts like ~£12). `products.feature` (2026-10-06).
 - Home promo links to the production login.
 - Opayo Cancel after a decline -> `/checkout` 404, on staging, 4-4-0 AND production. `payments.feature` (2026-10-23). Worth raising via the AM.
@@ -87,7 +92,7 @@ JT Dove storefront (builders merchant, Peracto on Next.js, Opayo card payments, 
   - Stale in Qase: 21, 24 (no such header items), 30-32 (header links aren't tel/mailto), 34 (single "Sign In | Register" link to /login), 139 (no Local Branch), 202 (no self-registration). 29 and 56 have no steps.
   - Blocked by data: 116/118 (basket C&C disabled/enabled by branch) need live branch stock, which was 0 everywhere on 2026-11-18; 153 (Make a Payment with a valid amount) needs an outstanding balance on account 103128 (it owes nothing; balance comes from Kerridge).
   - Needs sign-off: 52 (contact form) and 217/218/220-222 (full account applications and activation) email real JT Dove staff; ask the AM before automating a real submit.
-  - Other: 96 (Limit Total Uses, suspected defect), 105 (postcode branch search, same Google script defect as town search), 168 (wishlist Quick Add suggestions aren't plain links), 204 (password change needs a dedicated account), 207 (CKFinder image upload is an admin UI widget; the storefront side adds little over 206).
+  - Other: 96 (Limit Total Uses, suspected defect), 105 (postcode branch search; the town search now works, see Known defects, so this is buildable), 168 (wishlist Quick Add suggestions aren't plain links), 204 (password change needs a dedicated account), 207 (CKFinder image upload is an admin UI widget; the storefront side adds little over 206).
 - Gaps: none known beyond the cases above. Guest C&C is covered by the mixed-basket checkout (2026-10-23).
 
 ## Tips for extending
@@ -126,3 +131,36 @@ The bugs linked to Benchmarx's Next.js 15 upgrade (BEN-389 to 395, 400 to 402) a
 - Second full run 2026-11-23 12:23 (after the API fix): 128/203 in the PDF, but 61 of the reds were `ERR_NAME_NOT_RESOLVED` for 4-4-0.jtdove.pub on the runner (the run lost DNS partway; every feature from products.feature onward, alphabetically, died opening its first page). Rerunning those 8 features gave 58/65, all 7 reds known. Combined: 184/203. The 19 reds are exactly the 9 known staging defects plus the 10 release-only ones above; nothing new. If a whole tail of a run fails on `ERR_NAME_NOT_RESOLVED`, it's the runner's network, not the site.
 - Third full run 2026-11-23 15:01: 184/203 in one go, no retries, no network errors; the same 19 known reds.
 - Branch finder on 4-4-0 (checked 2026-11-23): Google Maps rejects the release host (`RefererNotAllowedMapError`), so no map and no town search box at all. On staging the map loads, but the Maps script is requested with `libraries=core` only (no `places`), so the town search logs "Google script not loaded" and never suggests anything. The A-Z filter is identical on both: only J and N are enabled because it keys on the first letter of the full branch name ("JT Dove ...", "Nordstrom Timber"); client-approved, test now expects it.
+
+## Next.js 15 checks on 4-4-0 (added 2026-12-16)
+- 4-4-0 runs Next 15.5.28 / React 19; staging was still on 14.2.35 (read from the JS bundles), so staging is the pre-upgrade baseline.
+- Added to match the AT-201 / Keylite / Indespension suites: data calls on the remaining page templates, checkout sign-in and account pages, plus session after reload (platform-upgrade-health.feature); sorted URL reload and Back to page 2 (products.feature). Staging 12/12, 4-4-0 10/10 (guest ones only).
+- The `logged in` account is rejected on 4-4-0 ("Invalid credentials", 2026-12-16), most likely because its password was only rotated on staging (2026-12-03). Every logged-in scenario is blocked there until it is reset or given its own release credentials.
+- A direct /category/Special-Offers?page=2 and the Next button's ?page=2 now work on 4-4-0 (they were red on 2026-11-23). /branches/velstar-no-such-branch is still a soft 404. The thank-you 404 was not rechecked.
+
+## Release 4-4-0 full run of 2026-12-16 (189/215)
+- 12 known reds: thank-you 404 after paid orders x4, town search, privacy link, home production login link, Opayo cancel 404, price sort x2, wishlist share, missing-branch soft 404. The return URL behind the thank-you 404 was not re-traced.
+- 7 reds were the hard-coded plywood price. Fixed; all 7 pass on 4-4-0 and staging.
+- 4 reds: the `credit` account was rejected on 4-4-0 (its password had only been changed on staging, 2026-12-03). Changed on 4-4-0 the same day through the storefront Profile > Reset Password form (needs the existing password, sends no email), so both hosts now use `JTDOVE_CREDIT_PASSWORD`. All 4 pass.
+- Content edit still stale after 300s in the full run, but 7s on 4-4-0 and instant on staging when rerun the same day: intermittent, cause unknown. Treat a repeat as a possible Next.js cache revalidation problem.
+- Algolia delete took longer than 120s (usually ~30s) but did go through. Not rerun.
+- Related products: fails on staging AND 4-4-0, so not a release regression.
+- Staging and 4-4-0 share the `staging_jtd` index, so running the product indexer from either overwrites the other's prices in search. On 2026-12-16 the index held the 4-4-0 plywood price while staging's own was £56.98. `algolia-product-sync.feature` triggers that indexer.
+- Leftovers in the index: objectID 20048 (product gone from both backends) and 20050 (VELSTAR-ALG-1796303784828, product still on staging).
+- Fixed on 4-4-0 since 2026-11-23: category/search pagination, /cookie-policy.
+
+## Staging full run of 2026-12-16 21:46 (204/215)
+- 8 known reds, all also red on 4-4-0: town search, privacy link, home production login link, Opayo cancel 404, price sort x2, related products, wishlist share.
+- 3 one-offs, green on 4-4-0 and 2/2 on isolated staging reruns (RETRY=0): checkout sign-in (added-to-basket drawer not shown within 15s), header basket count (PDP load over 25s), core pages console check ("Failed to fetch RSC payload" for menu links, most likely prefetches cut off when the test moved to the next page; not confirmed).
+- The shared Algolia index showed staging prices again (plywood £56.98) after this run, having held 4-4-0's £63.88 earlier the same day.
+
+## Release 4-4-0 full run of 2026-12-17 09:47 (201/215, no retries)
+- 12 known reds: thank-you 404 after paid orders x4, town search, privacy link, home production login link, Opayo cancel 404, price sort x2, wishlist share, missing-branch soft 404. Related products is also red (red on staging too).
+- All 11 fixes from 2026-12-16 hold: plywood price x7 and credit login x4 green. Algolia delete passed.
+- Content edit red again. CONFIRMED with a timed probe (throwaway content 352, deleted): after a PUT, 4-4-0 served the edited and the ORIGINAL page alternately, request by request, for ~290s (3 parallel uncached requests every 5s, CloudFront Miss, no-store). Staging, same probe: all edited by t+11s. So it's NEW on 4-4-0 (Next 15) and points at a per-instance server cache that not every instance revalidates. Same symptom as Andy Thornton's Next 16 staging (accepted there). ACCEPTED as a known issue (user, 2026-12-17): listed in known-issues.json, so the PDF badges it KNOWN ISSUE.
+
+## Staging full run of 2026-12-17 12:55 (206/215, no retries)
+- Staging now runs Next 15.5.28 (read from the JS bundles on 2026-12-17; it was 14.2.35 on 2026-12-16), so it is no longer a pre-upgrade baseline for 4-4-0.
+- 8 known reds: town search, privacy link, home production login link, Opayo cancel 404, price sort x2, related products, wishlist share.
+- 1 new on staging: /branches/velstar-no-such-branch returns 200 (soft 404), confirmed by curl (an unknown top-level path still 404s). Same as 4-4-0 since 2026-11-23, so it arrived with the Next 15 upgrade.
+- The 3 one-offs from 2026-12-16 all passed. Content edit passed.

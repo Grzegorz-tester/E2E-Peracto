@@ -1,4 +1,5 @@
 {
   "logged in": { "email": "", "password": "" },
-  "guest": {}
+  "guest": {},
+  "admin": { "credentialsEnvPrefix": "KEYLITE_ADMIN_ADMIN" }
 }

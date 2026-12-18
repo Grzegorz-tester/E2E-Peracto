@@ -231,7 +231,11 @@ When(
             token = undefined;
         }
         if (res.status !== 200 || typeof token !== "string") {
-            throw new Error(`API login as "${userType}" failed: ${url} -> ${res.status}`);
+            // A failed login's body is the API's reason (bad credentials vs.
+            // throttling vs. a locked account); a 200 body is never shown, since
+            // it carries the token.
+            const reason = res.status !== 200 ? ` ${res.body.slice(0, 200)}` : " (no token in response)";
+            throw new Error(`API login as "${userType}" failed: ${url} -> ${res.status}${reason}`);
         }
         this.globalVariables["__apiToken"] = token;
     }

@@ -1,3 +1,5 @@
 {
-  "staging": "https://staging-peracto.intapart.pub/"
+  "staging": "https://staging-peracto.intapart.pub/",
+  "release_branch": "https://1-8-0-peracto.intapart.pub/",
+  "production": "https://peracto.intapart.com/"
 }

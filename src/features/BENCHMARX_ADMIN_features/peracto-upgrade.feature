@@ -28,19 +28,33 @@ Feature: Peracto API and Admin upgrade checks (BEN-233)
   # BEN-233 / BEN-251: "No payload size errors when loading large datasets"
   # and "All existing data is intact post-upgrade".
   Scenario Outline: <list> loads all <minimum>+ rows at 1000 per page without a failed API call
-    Given I start monitoring failed network responses from hosts matching "benchmarx\.pub"
+    Given I start monitoring failed network responses from hosts matching "benchmarx(kitchens)?\."
     And I am on the "<page id>" page
     When I select the "1000" option from the "result count dropdown" dropdown
     Then I should see at least <minimum> "table row" displayed
     And there should be no failed network responses
 
-    Examples:
+    @not-on-production
+    Examples: Staging
       | list                   | page id   | minimum |
       | Products               | products  | 133     |
       | Pages                  | pages     | 355     |
       | Articles               | articles  | 31      |
       | Locations              | locations | 139     |
       | User Generated Content | kitchens  | 35      |
+
+    # Live counts on 2026-12-10 (peracto.live.benchmarxkitchens.co.uk). Pages
+    # has 359 on live (default 25-per-page view reads "of 359"), but the 1000
+    # per page view shows 200 with Next disabled: the same API cap defect as
+    # staging, CONFIRMED on live 2026-12-10. The Pages row is expected red.
+    @production-only
+    Examples: Production
+      | list                   | page id   | minimum |
+      | Products               | products  | 130     |
+      | Pages                  | pages     | 359     |
+      | Articles               | articles  | 31      |
+      | Locations              | locations | 134     |
+      | User Generated Content | kitchens  | 34      |
 
   # BEN-233 / BEN-251: "Telephone and email fields accept valid formats
   # including + in email addresses".

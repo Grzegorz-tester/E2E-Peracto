@@ -4,7 +4,10 @@ Feature: Guest purchase journey
   # Places a REAL order on whichever staging-API host this runs against
   # (staging or feature-next-15), paid through the Opayo SANDBOX with its
   # frictionless test Visa. Order 000458 was placed this way on 2026-11-26.
-  # Staging does not reduce stock, so the same mirror stays purchasable.
+  # Uses the "checkout-product" fixture (L Taillight, Vauxhall Astra, SKU
+  # 55329, £24), not the mirror: every scenario that goes through Opayo buys
+  # this part, so the basket/PDP scenarios on the mirror don't share its
+  # single unit of stock (the mirror went out of stock mid-run 2026-12-07).
   # The phone validator rejects Ofcom's fictional 07700 900xxx range.
   #
   # EXPECTED RED on INTAPART_RELEASE (environment, not a Next 15 regression,
@@ -18,7 +21,7 @@ Feature: Guest purchase journey
 
   @smoke @places-real-order
   Scenario: User can complete a guest purchase through to the thank-you page
-    Given I am on the "pdp" page
+    Given I am on the "checkout-product" page
     And I wait for the page to settle
     When I fill in the "vehicle reg input" input field with "AB12CDE"
     And I click on the "Check" button
@@ -58,7 +61,7 @@ Feature: Guest purchase journey
   # billed to a different address than the account/delivery one.
   @places-real-order
   Scenario: A guest can place a Click and Collect order billed to a separate address
-    Given I am on the "pdp" page
+    Given I am on the "checkout-product" page
     And I wait for the page to settle
     When I fill in the "vehicle reg input" input field with "AB12CDE"
     And I click on the "Check" button

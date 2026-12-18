@@ -7,11 +7,11 @@ MIPA Paints trade storefront (refinishing/industrial paints and coatings), Next.
 - `env/MIPA_RELEASE.env` -> currently `feature-next-15.mipa-paints.pub`. DORMANT since 2026-10-14: the branch was merged to staging and the host destroyed (TLS error = dormant, not broken). Kept unchanged until the next release host exists; then update `hosts.json` `release_branch` AND the env's `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` literals. Release hosts are treated as staging (real orders OK).
 - Release history: `release-2-8-0` -> `release-2-8-1` (2026-09-15) -> `feature-next-15` (2026-09-21). feature-next-15 used `staging-api`, the same backend as staging, so data matched; 2-8-1 had its own backend (`2-8-1-api`) and its own data.
 - `hosts.json` also has `dev` (`localhost:3001`). No production env exists for MIPA.
-- `SCRIPT_TIMEOUT=25000`. Neither env sets `PROJECT=`, so credentials resolve from the generic variables.
+- `SCRIPT_TIMEOUT=25000`. Both envs set `PROJECT=mipa`.
 - Admin site: see `config/MIPA_ADMIN_config/NOTES.md`.
 
 ## Test accounts and data
-- `users.json`: `admin`, `logged in`, `guest`. `.env`: generic `LOGGED_IN_EMAIL/_PASSWORD` (no `MIPA_LOGGED_IN_*` override exists).
+- `users.json`: `admin`, `logged in`, `guest`. `.env`: `MIPA_LOGGED_IN_PASSWORD` overrides the password; the email still comes from the generic `LOGGED_IN_EMAIL` (checked 2026-12-07).
 - The `logged in` account is a trade/credit customer: checkout ends in Pay on Account with a mandatory PO reference, no card gateway. It is shared, so heavy back-to-back runs against it can interfere with each other.
 - **Fixture, do not delete:** staging admin promotion id 17 "Velstar Test 1% Off", identifier `velstar-test-1-percent`, code `VELSTARTEST1`, no conditions, 999999 uses. Backs basket.feature's valid-promo scenario (expected -£0.13 on £12.23, total £12.10; the site rounds the discount up). A release branch with its own backend will not have it.
 - Test product: `test-product` = "Mipa 2K HS F37 Filler (1L) Light Grey", SKU 229510000 (admin product id 836 on 2-8-1). Used for deterministic price/UOM checks and header search.
@@ -22,6 +22,7 @@ MIPA Paints trade storefront (refinishing/industrial paints and coatings), Next.
 
 ## Known site defects (expected red)
 - Order detail: opening any `/account/orders/MSO-x` falls back to the Orders list (my-account.feature last scenario). On feature-next-15 the API call returned 500; on staging/2-8-1 it redirected without calling the API. Confirmed 2026-09-25, still listed as red in memory; re-check on staging.
+- 2026-12-07 staging outage (open): `GET /products/product-information?sku[]=229510000|EACH` returns 200 with `price: null` for the logged-in trade account, so the PDP falls back to guest-style "ADD TO ENQUIRY" (no Add to basket / Add to List testids). Quick Order CSV upload shows "Bad request to DC", Invoices renders an empty table with no "no results" row, dashboard Recent Orders is empty. Account balance still loads. Took the regression from 75 to 56/75 (19 reds, all downstream of this); PDP rerun same day still 3/7. Server-side pricing/ERP integration, not test-fixable: check `price` in that response before debugging any "Add to basket not found" failure.
 - Sitemap category and article links are all `display: none` with no toggle (looks like a rendering bug, not chased; doesn't fail the test).
 - Resolved: "All Refinishing Products" 404 (fixed by MIPA 2026-10-01); product title mismatch on SKU 229510000 (fixed via admin data edit 2026-09-15); Quick Order CSV upload 500 (release-2-8-1 only, passed on feature-next-15; quick-order.feature's header comment still describes it as current).
 
@@ -52,3 +53,7 @@ MIPA Paints trade storefront (refinishing/industrial paints and coatings), Next.
 - New test promotions/fixtures go in staging admin with the user's go-ahead, then get recorded here as "do not delete".
 
 _Last reviewed: 2026-10-24. Sources: memory notes + feature file comments._
+
+## Staging regression, 2026-12-09 (69/75, no retried passes)
+- Test product price went up from £12.23 to £12.83 per unit (consistent across two runs). Expected totals updated in basket, pdp, customer-flow and quick-order features (5 scenarios); rerun 5/5 first attempt. If totals drift again, check the PDP unit price first: every expected total is a multiple of it (customer-flow adds the £18.53 courier charge, the promo takes 1% rounded up).
+- Open, server-side (1): dashboard Recent Orders shows "You haven't placed any orders yet" and the Orders page finds nothing for the last 30 days, although checkout reaches "Thank you for your order" with an order reference. Both read `staging-api.mipa-paints.pub/dc/orders` (ERP), which answers 200 with no orders. Same symptom as the 2026-12-07 outage; pricing has recovered, order history hasn't. my-account "opening an order from the dashboard" stays red until it does.

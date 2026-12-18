@@ -52,7 +52,11 @@ Feature: Purchase Journey
     Then I should be redirected to the "checkout" page
     When I click on the "Delivery" element
     And I fill in the "Telephone" input field with "07911123456"
-    And I click on the "PROCEED" button
+    And I fill in the "Delivery Note" input field with "Velstar Test - automation, please ignore"
+    # PROCEED stays disabled until the saved address loads, and the click step
+    # forces past a disabled button, so clicking early silently does nothing.
+    Then the "PROCEED" should be enabled
+    When I click on the "PROCEED" button
     Then the "delivery options" should be displayed
     When I click on the "first delivery option" element
     And I click on the "PROCEED" button
@@ -84,7 +88,11 @@ Feature: Purchase Journey
 
     When I click on the "Delivery" element
     And I fill in the "Telephone" input field with "07911123456"
-    And I click on the "PROCEED" button
+    And I fill in the "Delivery Note" input field with "Velstar Test - automation, please ignore"
+    # PROCEED stays disabled until the saved address loads, and the click step
+    # forces past a disabled button, so clicking early silently does nothing.
+    Then the "PROCEED" should be enabled
+    When I click on the "PROCEED" button
     Then the "delivery options" should be displayed
     When I click on the "first delivery option" element
     And I click on the "PROCEED" button

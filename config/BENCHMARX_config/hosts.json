@@ -1,4 +1,5 @@
 {
   "staging": "https://staging.benchmarx.pub",
-  "release_branch": "https://3-6-0.benchmarx.pub"
+  "release_branch": "https://3-6-0.benchmarx.pub",
+  "production": "https://www.benchmarxkitchens.co.uk"
 }

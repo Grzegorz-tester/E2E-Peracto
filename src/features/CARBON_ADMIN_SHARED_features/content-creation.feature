@@ -63,12 +63,14 @@ Feature: Creating A Page Or Article Adds It To The Orphaned Pages Menu
   # discovered via scripts/check-duplicate-admin-features.sh) rather than
   # lost on cleanup:
   # - CONFIRMED (live, Carbon Admin staging, 2026-08-31) Carbon's own
-  #   dropdown save genuinely opens and works. CONFIRMED SEPARATELY (live,
-  #   PizzaExpressLive staging) its identical-LOOKING dropdown never opens -
-  #   a real site bug on PizzaExpressLive specifically, not a selector gap -
-  #   so a failure there on the "Save content" click (stuck behind a
-  #   dropdown that won't open) is expected until that's fixed, not a sign
-  #   the "if present" handling here is wrong.
+  #   dropdown save genuinely opens and works. An earlier note here called
+  #   PizzaExpressLive's dropdown "never opens, a real site bug" - DISPROVED
+  #   live 2026-12-10: the dropdown opens fine; its "Save content" mapping was
+  #   `button:has(svg[data-icon='save'])`, which matches the dropdown TOGGLE
+  #   itself (the only button with a save icon), so the test re-clicked the
+  #   toggle and never picked "Save". Fixed to [data-testid='content-save'];
+  #   all 4 content create/edit scenarios pass. If a tenant's save icon-button
+  #   selector also matches its dropdown toggle, use the item's testid.
   # - CONFIRMED (live, HIB staging, 2026-08-31): HIB's dropdown has a THIRD
   #   option too ("Save and Index"), not just "Save" - only "Save content"
   #   is clicked here, same as everywhere else. Clicking the dropdown

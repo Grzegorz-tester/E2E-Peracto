@@ -149,3 +149,40 @@ Feature: Product Listing Page (PLP)
     And I wait for the page to settle
     Then the "PLP first product card title" text should not equal the remembered "first page product"
     And the "PLP pagination" should be displayed
+
+
+  # Added 2026-12-16 (Next 15 checks for 4-4-0). The sort scenarios above only
+  # click; a reload makes the server render the ?sortBy= URL. Name order is
+  # used because the price sort has a known data issue.
+  Scenario: A sorted listing keeps its order when its URL is loaded again
+    Given I am on the "special-offers" page
+    And I wait for the page to settle
+    And I remember the text of "PLP first product card title" as "featured first product"
+    When I click on the "Sort By" element
+    And I click on the "Name Z-A option" element
+    And I wait for the search results to update
+    Then the current URL should contain "sortBy="
+    And the "PLP first product card title" text should not equal the remembered "featured first product"
+    And I remember the text of "PLP first product card title" as "sorted first product"
+    When I reload the page
+    And I wait for the page to settle
+    Then the "Sort By" should contain the text "Name - Z-A"
+    And the "PLP first product card title" text should equal the remembered "sorted first product"
+
+
+  # Back must return to the same page 2, client-side, not page 1 or a fresh
+  # document. Works on staging and 4-4-0 (2026-12-16).
+  Scenario: Back from a product opened on page 2 returns to the same page of the listing
+    Given I navigate directly to the path "/category/Special-Offers?page=2"
+    And I wait for the page to settle
+    And I remember the text of "PLP first product card title" as "first product on page 2"
+    And I mark the current document so a full page reload can be detected
+    When I click precisely on the "PLP first product card view product" element
+    Then I should eventually be redirected to the "pdp" page
+    And the page should not have been fully reloaded since it was marked
+    When I go back in the browser history
+    And I wait for the page to settle
+    Then I should eventually be redirected to the "special-offers" page
+    And the current URL should contain "page=2"
+    And the "PLP first product card title" text should equal the remembered "first product on page 2"
+    And the page should not have been fully reloaded since it was marked

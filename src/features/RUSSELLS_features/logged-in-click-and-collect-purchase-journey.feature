@@ -32,6 +32,11 @@ Feature: Purchase journey (Logged-in, Click and Collect)
     When I click on the "Checkout" button
 
     Then I should be redirected to the "checkout-sign-in" page
+    # Wait for hydration: a Continue clicked before it is submitted as a native
+    # form POST, which the site answers with a 303 that swaps the user's basket
+    # for a guest basket and shows the guest sign-in form (site defect, confirmed
+    # 2026-12-13 by blocking JS: 2/2). A retry can't recover from that.
+    And I wait for the page to settle
     When I click on the "Continue" button, retrying until redirected to the "checkout-delivery-method" page
     When I click on the "Click and Collect option" button
     And I click on the "Delivery method continue" button
@@ -49,12 +54,16 @@ Feature: Purchase journey (Logged-in, Click and Collect)
     When I click on the "Pay with Card" button
 
     Then I should be redirected to the "checkout-billing" page
+    # Same pre-hydration lost click as sign-in (2026-12-13: billing address
+    # selected, Continue did nothing, page stayed on /checkout/billing).
+    And I wait for the page to settle
     When I click on the "1st" "saved address option" element
-    And I click on the "delivery continue" button
+    And I click on the "delivery continue" button, retrying until redirected to the "checkout-review" page
 
     Then I should be redirected to the "checkout-review" page
     And the "review content" should contain the text "Collection from"
     Then the "review terms and conditions" should contain the text "Terms & Conditions"
+    And I wait for the page to settle
     When I click on the "Continue to Payment" button
     And I pay with the "default" GlobalPayments test card
 

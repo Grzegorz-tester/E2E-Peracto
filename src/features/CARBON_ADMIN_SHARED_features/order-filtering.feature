@@ -1,4 +1,4 @@
-@regression
+@regression @requires-commerce
 Feature: Filtering Orders By Order Reference Or Email
 
   # Shared Peracto Admin boilerplate (per CLAUDE.md: every Peracto Admin

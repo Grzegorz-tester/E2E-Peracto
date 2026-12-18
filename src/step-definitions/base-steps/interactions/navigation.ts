@@ -40,6 +40,17 @@ When(/^I wait for the page to settle$/, async function (this: ScenarioWorld) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
 });
 
+// A deliberate fixed wait, ONLY for asserting a server-side time window that
+// has no observable state to poll (e.g. a used refresh token's grace period
+// running out - PizzaExpress Live PE-76, 2026-12-10). Never use it to wait
+// for the page or a request: wait on the real condition instead (see the
+// settle/basket/save steps above and below). Capped at 120s.
+When(/^I wait (\d+) seconds for a server-side time window to pass$/, { timeout: 130000 }, async function (this: ScenarioWorld, seconds: string) {
+    const ms = Number(seconds) * 1000;
+    if (ms > 120000) throw new Error(`Refusing to wait ${seconds}s: the cap is 120s`);
+    await new Promise((resolve) => setTimeout(resolve, ms));
+});
+
 // CONFIRMED live (Keylite blinds configurator, 2026-09-22): clicking "Add
 // to basket" fires an async POST that "I wait for the page to settle"
 // doesn't reliably wait out - a DEBUG_NETWORK trace showed the confirming

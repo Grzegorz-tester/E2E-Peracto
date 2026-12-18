@@ -1,4 +1,4 @@
-@regression @mutates-admin-data
+@regression @mutates-admin-data @requires-commerce
 Feature: Selecting An Image Via The File Manager From A Form Field
 
   # Promoted from MIPA_ADMIN_features to the shared CARBON_ADMIN_SHARED_features boilerplate
@@ -62,6 +62,11 @@ Feature: Selecting An Image Via The File Manager From A Form Field
   # need re-verifying per tenant any more, since it no longer depends on
   # pre-existing tenant content.
 
+  # @requires-commerce (feature tag, 2026-12-08): the only scenario uses a
+  # Category, which content-only tenants (Jigsaw24 Services/Media) lack.
+  # @requires-categories (2026-12-10): tenants with no Categories on the environment opt
+  # out via EXCLUDE_TAGS. PizzaExpress Live admin staging has none (API totalItems 0).
+  @requires-categories
   Scenario: Choosing an image via Category's Main Image Browse button does not currently populate the field
     Given I require a staging admin for this scenario
     And I am navigating the page as a "admin" user

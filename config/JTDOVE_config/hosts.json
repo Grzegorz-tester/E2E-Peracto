@@ -1,4 +1,5 @@
 {
   "release_branch": "https://4-4-0.jtdove.pub",
-  "staging": "https://staging.jtdove.pub"
+  "staging": "https://staging.jtdove.pub",
+  "production": "https://www.jtdove.co.uk"
 }

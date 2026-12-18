@@ -1,8 +1,8 @@
 {
   "branch finder": "[data-testid='branch-finder']",
-  "branch search input": "#react-google-places-autocomplete-input",
-  "address autocomplete listbox": "#react-google-places-autocomplete-input-listbox",
-  "address autocomplete options": "[id^='react-google-places-autocomplete-input-option']",
+  "branch search input": "[data-testid='branch-finder'] input[placeholder='Search by postcode, town or city']",
+  "branch search button": "[data-testid='branch-finder'] button:has(svg[data-icon='magnifying-glass'])",
+  "first branch search result": "[data-testid='branch-finder'] a[href^='/branches/']:visible >> nth=0",
   "branch cards": "[data-testid='branches_section__branch']:visible",
   "first branch card link": "a[data-testid='branches_section__branch']:visible >> nth=0",
   "Hexham branch link": "a[data-testid='branches_section__branch'][href='/branches/hexham']:visible",

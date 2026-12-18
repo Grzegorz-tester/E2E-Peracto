@@ -34,6 +34,15 @@ Feature: Test Harness - Send Order
   # environments, so this scenario isn't tied to one environment's
   # order history the way a hardcoded staging-only ID would be.
   #
+  # UPDATE 2026-12-09 (staging): Order ID 1 now fails - the harness API
+  # answers 500 "Internal Server Error" for it even with a fresh reference
+  # (confirmed via network log; order 1 itself still exists, GET /orders/1
+  # is 200). The user's manual send with Order ID 216 worked: a real
+  # staging order placed by this suite's own test account (customerId 195,
+  # paymentAuthCode "Velstar Test"). Switched to 216. It exists on staging
+  # only; the MIPA release hosts are gone (2026-10-14), so a future release
+  # env will need its own order ID here.
+  #
   # CONFIRMED (live, MIPA_ADMIN staging, 2026-09-08): BC's own "No." field
   # has a hard 20-character limit - a longer reference is rejected with
   # "The length of the string is X, but it must be less than or equal to
@@ -49,7 +58,7 @@ Feature: Test Harness - Send Order
     Given I am navigating the page as a "admin" user
     When I click precisely on the "Test Harnesses" element
     And I click precisely on the "Send Order" element
-    And I fill in the "Order ID" input field with "1"
+    And I fill in the "Order ID" input field with "216"
     And I fill in the "Order Reference" input field with a unique value, remembering it as "order reference"
     And I click precisely on the "Submit" element
     Then the "response details" should contain the remembered "order reference", case-insensitively
@@ -60,12 +69,12 @@ Feature: Test Harness - Send Order
     Given I am navigating the page as a "admin" user
     When I click precisely on the "Test Harnesses" element
     And I click precisely on the "Send Order" element
-    And I fill in the "Order ID" input field with "1"
+    And I fill in the "Order ID" input field with "216"
     And I fill in the "Order Reference" input field with a unique value, remembering it as "duplicate order reference"
     And I click precisely on the "Submit" element
     Then the "response details" should contain the remembered "duplicate order reference", case-insensitively
 
-    When I fill in the "Order ID" input field with "1"
+    When I fill in the "Order ID" input field with "216"
     And I fill in the "Order Reference" input field with the remembered "duplicate order reference"
     And I click precisely on the "Submit" element
     Then the "error toast" should contain the text "already exists"

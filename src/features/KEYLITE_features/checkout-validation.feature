@@ -91,3 +91,50 @@ Feature: Checkout validation
     And I click on the "1st" "Billing continue" element via JavaScript
     Then I should be redirected to the "checkout-review" page
     And the "review current address" should contain the text "SW1A 2AA"
+
+
+  # Added 2026-12-17. Shipping service depends on the delivery postcode:
+  # staging has "GB shipping service", "Northern Ireland & Republic Of
+  # Ireland Shipping Service" and "Islands & Highlands Shipping Service"
+  # (plus CAT4 Standard/Specialist for oversized items), API
+  # /shipping-services. The old note that staging has only one method was
+  # about a mainland address. Stops at the delivery method; no order.
+  Scenario Outline: A <region> delivery address is offered the <service> delivery method
+    When I fill in the "Guest email" input field with a unique guest email
+    And I click on the "Guest continue" button
+    Then I should be redirected to the "checkout-delivery" page
+    When I wait for the page to settle
+    And I fill in the "address first name" input field with "Velstar"
+    And I fill in the "address last name" input field with "Test"
+    And I fill in the "address line 1" input field with "<line 1>"
+    And I fill in the "address city" input field with "<city>"
+    And I fill in the "address county" input field with "<county>"
+    And I fill in the "address postcode" input field with "<postcode>"
+    And I click on the "1st" "Use this address" element via JavaScript
+    And I wait for the page to settle
+    Then the "delivery method option" should be displayed
+    And the "delivery form" should contain the text "<service>"
+
+    Examples:
+      | region           | service                 | line 1         | city       | county         | postcode |
+      | Northern Ireland | Northern Ireland        | 1 Donegall Sq  | Belfast    | County Antrim  | BT1 5GS  |
+      | Scottish island  | Islands & Highlands     | 1 Cromwell St  | Stornoway  | Isle of Lewis  | HS1 2DF  |
+
+
+  # Added 2026-12-17. NOTES.md had this as an open question since 2026-09
+  # (checkout accepted "NOTAPOSTCODE"). Re-checked 2026-12-17: Keylite now
+  # validate it ("This postcode is not a valid Great Britain postcode...")
+  # and keep "Use this address" disabled, so this guards that fix.
+  Scenario: A delivery address with an invalid UK postcode is rejected
+    When I fill in the "Guest email" input field with a unique guest email
+    And I click on the "Guest continue" button
+    Then I should be redirected to the "checkout-delivery" page
+    When I wait for the page to settle
+    And I fill in the "address first name" input field with "Velstar"
+    And I fill in the "address last name" input field with "Test"
+    And I fill in the "address line 1" input field with "10 Downing Street"
+    And I fill in the "address city" input field with "London"
+    And I fill in the "address county" input field with "Greater London"
+    And I fill in the "address postcode" input field with "NOTAPOSTCODE"
+    Then the "main content" should contain the text "This postcode is not a valid Great Britain postcode"
+    And the "Use this address" should not be enabled

@@ -12,6 +12,16 @@ const BLOCK_PAGE_PATTERNS: RegExp[] = [
     /Your request has been blocked for security reasons/i,
 ];
 
+// CONFIRMED (live, 2026-12-15): Russells production (www.russellsparts.com)
+// serves headless Chromium a Cloudflare managed challenge (HTTP 403, title
+// "Just a moment...", "Performing security verification") that never
+// resolves. Its body is ~4 KB because of an inline challenge script, so it is
+// over MAX_BLOCK_PAGE_TEXT_LENGTH; it is recognised by its exact title plus
+// Cloudflare's own challenge-script marker instead, which a real page
+// wouldn't carry. Andy Thornton prod has served the same challenge.
+const CLOUDFLARE_CHALLENGE_TITLE = 'Just a moment...';
+const CLOUDFLARE_CHALLENGE_MARKER = '_cf_chl_opt';
+
 // A block page is a tiny stub; only its text is checked, so a real page that
 // happens to quote one of these phrases (e.g. an FAQ) isn't misreported.
 const MAX_BLOCK_PAGE_TEXT_LENGTH = 2000;
@@ -26,13 +36,18 @@ export const detectBlockPage = async (page: Page | undefined): Promise<string | 
     try {
         // textContent (not innerText) so this doesn't force a layout on
         // every step of every scenario.
-        const text = await page.evaluate(
-            (maxLength) => {
+        const { text, cloudflareChallenge } = await page.evaluate(
+            ({ maxLength, title, marker }) => {
                 const content = document.body?.textContent ?? '';
-                return content.length <= maxLength ? content : '';
+                return {
+                    text: content.length <= maxLength ? content : '',
+                    cloudflareChallenge:
+                        document.title === title && document.documentElement.innerHTML.includes(marker),
+                };
             },
-            MAX_BLOCK_PAGE_TEXT_LENGTH
+            { maxLength: MAX_BLOCK_PAGE_TEXT_LENGTH, title: CLOUDFLARE_CHALLENGE_TITLE, marker: CLOUDFLARE_CHALLENGE_MARKER }
         );
+        if (cloudflareChallenge) return `Cloudflare bot challenge "${CLOUDFLARE_CHALLENGE_TITLE}"`;
         const match = BLOCK_PAGE_PATTERNS.map((pattern) => text.match(pattern)).find(Boolean);
         return match ? match[0] : null;
     } catch {

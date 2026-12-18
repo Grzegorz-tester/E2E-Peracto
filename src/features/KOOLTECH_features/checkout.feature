@@ -34,7 +34,10 @@ Feature: Checkout - Delivery, Billing, and Review and Payment
   Scenario: Completing Delivery and Billing reaches Review and Payment with the order summary
     When I click on the "Delivery" element
     And I fill in the "Telephone" input field with "07911123456"
-    And I click on the "PROCEED" button
+    # PROCEED stays disabled until the saved address loads, and the click step
+    # forces past a disabled button, so clicking early silently does nothing.
+    Then the "PROCEED" should be enabled
+    When I click on the "PROCEED" button
     Then the "delivery options" should be displayed
 
     When I click on the "first delivery option" element
@@ -49,7 +52,10 @@ Feature: Checkout - Delivery, Billing, and Review and Payment
   Scenario: Editing the delivery address from Review and Payment returns to the Delivery step
     When I click on the "Delivery" element
     And I fill in the "Telephone" input field with "07911123456"
-    And I click on the "PROCEED" button
+    # PROCEED stays disabled until the saved address loads, and the click step
+    # forces past a disabled button, so clicking early silently does nothing.
+    Then the "PROCEED" should be enabled
+    When I click on the "PROCEED" button
     And I click on the "first delivery option" element
     And I click on the "PROCEED" button
     And I click on the "billing address" element

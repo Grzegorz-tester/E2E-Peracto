@@ -3,5 +3,8 @@
     "email": "",
     "password": ""
   },
-  "guest": {}
+  "guest": {},
+  "admin": {
+    "credentialsEnvPrefix": "INTAPART_ADMIN_ADMIN"
+  }
 }

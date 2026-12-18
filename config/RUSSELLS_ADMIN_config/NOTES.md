@@ -6,7 +6,7 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 
 ## Environments
 - `env/RUSSELLS_ADMIN_STAGING.env` -> `staging-peracto.russells-parts.work`. Staging: CRUD freely. `SCRIPT_TIMEOUT=35000`.
-- No release or production admin env (only `staging` in `hosts.json`).
+- `env/RUSSELLS_ADMIN_PROD.env` -> `peracto.russellsparts.com` (added 2026-12-15). Strictly READ-ONLY (64 of the shared scenarios run there). Dedicated automation account in `RUSSELLS_ADMIN_PROD_ADMIN_*` (same password as staging). Not behind Cloudflare, unlike the www storefront. Login verified 2026-12-15; Forgotten Password fails on reCAPTCHA ("Recaptcha token not in header"), same as staging. No release admin env. First full run 2026-12-15: 59/64. Articles, Article Categories and Redirects are genuinely empty on prod, so `EXCLUDE_TAGS=@requires-articles @requires-redirects` (61 scenarios); Shipping Services red was a one-off 60s login page timeout (list has 7 rows). Expected result now 60/61 (only Forgotten Password reCAPTCHA).
 - Scaffolded 2026-08-25 in the admin coverage rollout; host live-verified as Peracto Admin before scaffolding.
 
 ## Test accounts and data
@@ -23,6 +23,8 @@ All live-verified 2026-12-01 by probing the API responses directly:
 - Location create: `POST /locations` returns 500 with a fully filled form, so "Creating a new Location" stays red. Nothing is created, so no clean-up needed.
 - product_indexer task: the play button shows "There was a problem when attempting to run the product_indexer task." The other 10 tasks (sitemaps, cleanup, feeds, S3 import) run fine. tasks.feature stays red.
 - Forgotten Password returns "Recaptcha token not in header: g-recaptcha-response": the admin app loads no reCAPTCHA script at all (`window.grecaptcha` undefined, no google requests), as on Insinkerator EU. Environment config, not a timing issue; "Resetting password" stays red.
+- 2026-12-10 (RUS-523, after the Peracto API 82.0.0 upgrade reached staging): 93/96, no retries. Both Attribute Group/Set "Editing ... name" scenarios now pass (500 gone). Still red: Location create (no success toast; cause not re-traced this run), Forgotten Password reCAPTCHA, product_indexer (also returns 500 via `GET /tasks/product_indexer/run`; the task is inactive). Expected result is now 93/96.
+- 2026-12-14 10:26 (user run, release day): 93/96 again, no retries, same 3 reds (Location create, Forgotten Password reCAPTCHA, product_indexer). Stable since 2026-12-10. Location create re-traced the same day on 82.0.0: `POST /locations` still returns a generic 500 with a fully filled form, and nothing is created (13 locations before and after). A real save failure, not just a missing toast.
 - First full baseline 2026-12-01: 88/96. 3 more fixed by seeding (above), so 91/96 is the expected result, with only the 5 reds above.
 
 ## Tenant-specific differences
@@ -38,4 +40,4 @@ All live-verified 2026-12-01 by probing the API responses directly:
 ## Tips for extending
 - Bespoke Russells admin coverage goes in `src/features/RUSSELLS_ADMIN_features/`; run `scripts/check-duplicate-admin-features.sh` before promoting anything to the shared folder.
 
-_Last reviewed: 2026-12-01. Sources: memory notes + feature file comments._
+_Last reviewed: 2026-12-10. Sources: memory notes + feature file comments._

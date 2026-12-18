@@ -5,7 +5,9 @@ Feature: Footer newsletter sign-up and links
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
 
-  @smoke
+  # Submits a real sign-up, so staging only (2026-12-17: it had been
+  # subscribing a throwaway address on production in every prod regression).
+  @smoke @submits-real-form
   Scenario: Newsletter form validates the email address and confirms a successful sign-up
     Then the "newsletter form" should be displayed
     And the "newsletter email input" should be displayed

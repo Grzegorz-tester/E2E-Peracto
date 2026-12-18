@@ -53,6 +53,7 @@ Feature: Admin Tabs Contain Expected Data
     And the "page heading" should contain the text "<heading>"
     And the "table row" should be displayed or the "no results message" should be displayed
 
+    @requires-commerce
     Examples:
       | nav item   | page id    | heading    |
       | Orders     | orders     | Orders     |
@@ -67,6 +68,13 @@ Feature: Admin Tabs Contain Expected Data
     Examples:
       | parent        | nav item           | page id            | heading            |
       | Configuration | Navigation         | navigation         | Navigation         |
+
+    # Commerce-only rows split into their own @requires-commerce block (2026-12-08):
+    # content-only tenants (Jigsaw24 Services/Media) have no Products, Orders,
+    # Promotions, Locations, Shipping Services or Countries sections at all.
+    @requires-commerce
+    Examples:
+      | parent        | nav item           | page id            | heading            |
       | Configuration | Countries          | countries          | Countries          |
 
   Scenario: The Dashboard tab loads with its own recent-orders widget rather than a list table

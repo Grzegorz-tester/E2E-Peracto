@@ -134,7 +134,16 @@ When(/^I add the catalogue item matching "([^"]*)" to the section I just created
 
     const firstOption = page.locator(".shadow-lg [role=\"button\"]:visible").first();
     await firstOption.waitFor({ state: "visible", timeout: 10000 });
+    const optionText = ((await firstOption.textContent()) ?? "").trim();
     await firstOption.click();
+
+    // Wait for the item's row to appear: the item is added only after a
+    // product-information lookup, and a save sent before then persists the
+    // section empty (KOOLTECH staging 2026-12-16, PUT had "items":[]).
+    const itemToken = optionText.split(/\s+/)[0];
+    if (itemToken) {
+        await page.locator("tr:visible", { hasText: itemToken }).first().waitFor({ state: "visible", timeout: 15000 });
+    }
 });
 
 When(/^I add a custom item named "([^"]*)" to the section I just created$/, async function (this: ScenarioWorld, itemName: string) {
@@ -182,6 +191,9 @@ async function fillAndSubmitDiscountModal(page: import("playwright").Page, globa
 
     await page.locator(discountInputSelector).fill(discount);
     await page.locator(submitSelector).click();
+    // Wait for the modal to close: a save clicked while it is still closing
+    // lands on its overlay and sends no PUT (KOOLTECH staging 2026-12-16).
+    await page.locator(discountInputSelector).first().waitFor({ state: "hidden", timeout: 10000 });
 }
 
 When(/^I apply an additional discount of "([^"]*)" to the whole quote$/, async function (this: ScenarioWorld, discount: string) {

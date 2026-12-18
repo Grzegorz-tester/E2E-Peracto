@@ -43,6 +43,7 @@
   "product card": "[data-testid=\"product-card\"]",
   "first product card": ":nth-match([data-testid=\"product-card\"] a[href^=\"/products/\"], 1)",
   "hit count": "[data-testid=\"algolia-hit-count\"]",
+  "PLP heading": "[data-testid=\"algolia-hits-heading\"]",
   "Sort By": "[data-testid=\"algolia-sort-by\"]",
   "product card prices": "[data-testid=\"algolia-hits\"] [data-testid=\"product-card__now-price\"]",
   "first product name": "[data-testid=\"product-card__name\"]",
@@ -66,5 +67,8 @@
   "not found heading": "//h1[contains(., \"find the page you\")]",
   "content page body": "main",
   "account nav Quotes link": "main a[href='/account/quotes']",
-  "account nav Moodboards link": "main a[href='/account/moodboards']"
+  "account nav Moodboards link": "main a[href='/account/moodboards']",
+  "footer Contract Furniture link": "footer a[href='/contract-furniture'] >> nth=0",
+  "footer Delivery & Returns link": "footer a[href='/delivery-and-returns'] >> nth=0",
+  "product card names": "[data-testid='algolia-hits'] [data-testid='product-card__name']"
 }

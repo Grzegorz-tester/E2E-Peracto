@@ -85,7 +85,17 @@ const fillNewAddressForm = async (page: Page, globalConfig: GlobalConfig, addres
   await enterValue(page, getElementLocator(page, "Address City", globalConfig), fields["city"]);
   await enterValue(page, getElementLocator(page, "Address Postcode", globalConfig), fields["postcode"]);
   await selectAddressTypeReactSelect(page, globalConfig, "Address Country", fields["country"]);
+  // Wait for the create request itself before addressIsPersisted reloads,
+  // so the reload can't abort it. Seen live (Jigsaw24 Media admin staging,
+  // 2026-12-08): the reload cut off POST /addresses (net::ERR_ABORTED), which
+  // hid the real 422 response from the network log. A tenant whose request
+  // never matches just times out here and falls through to the same reload
+  // check as before.
+  const saved = page
+    .waitForResponse((r) => r.request().method() === "POST" && /\/addresses\/?$/.test(new URL(r.url()).pathname), { timeout: 20000 })
+    .catch(() => null);
   await clickElement(page, getElementLocator(page, "Save Address", globalConfig));
+  await saved;
 };
 
 const addressIsPersisted = async (page: Page, globalConfig: GlobalConfig, marker: string) => {

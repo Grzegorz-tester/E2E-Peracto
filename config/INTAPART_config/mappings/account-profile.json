@@ -3,5 +3,12 @@
   "Last name": "input[name=\"lastName\"]",
   "Contact number": "input[name=\"telephone\"]",
   "Save Changes": "[data-testid=\"save-changes-button\"]",
-  "toast message": ".Toastify__toast"
+  "toast message": ".Toastify__toast",
+  "Change Password": "[data-testid=\"my-details__reset-password-form-btn\"]",
+  "Existing password": "input#existingPassword",
+  "New password": "input#newPassword",
+  "Repeat new password": "input#repeatNewPassword",
+  "Back to User Form": "a:has-text(\"Back to User Form\"):visible",
+  "password mismatch error": ":text('Passwords must match')",
+  "Change password alert": "[data-testid=\"alert__description\"]"
 }

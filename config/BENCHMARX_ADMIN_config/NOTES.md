@@ -4,7 +4,7 @@ Benchmarx's Peracto Admin. Runs the shared suite `src/features/CARBON_ADMIN_SHAR
 
 ## Environments
 - `env/BENCHMARX_ADMIN_STAGING.env` -> https://staging-peracto.benchmarx.pub. Free rein (create/edit/delete), `@mutates-admin-data` scenarios run.
-- No release or production admin env (as of 2026-10-24). If a production one is added it must be read-only.
+- `env/BENCHMARX_ADMIN_PROD.env` -> https://peracto.live.benchmarxkitchens.co.uk (added 2026-12-10). READ-ONLY: `@mutates-admin-data` is stripped by the production gate (54 scenarios run). Credentials: `BENCHMARX_ADMIN_PROD_ADMIN_EMAIL`/`_PASSWORD` in `.env` (`PROJECT=benchmarx_admin_prod`). No release admin env.
 - `PARALLEL=1`, `RETRY=1`, `SCRIPT_TIMEOUT=20000`, `EXCLUDE_TAGS=@user-groups @product-variants @requires-product-export @requires-shipping-services @requires-active-promotions @requires-orders @requires-location-identifier` (98 of 115 shared scenarios run; each exclusion confirmed live on 2026-10-24, see below).
 
 ## Test accounts and data
@@ -39,4 +39,8 @@ Benchmarx's Peracto Admin. Runs the shared suite `src/features/CARBON_ADMIN_SHAR
 - Full staging run 2026-11-20: admin 104/106 (only the Pages cap above and the known sticky_bar Element), storefront 184/216 (30 CookieYes registered-URL console warnings, now on staging too; SKU search and stale Eton links known). No upgrade regressions found.
 - Ad hoc reruns: use `npx cucumber-js` with `JSON_REPORT_FILE=./reports/BENCHMARX_ADMIN_ADHOC/report.json`, not `run_tests.sh`, or the main report's PDF is deleted.
 
-_Last reviewed: 2026-11-19._
+## Production first run (2026-12-10)
+- 50/54 first run. 4 were peracto-upgrade.feature's staging-sized data floors: the Examples are now split into `@not-on-production` (staging counts) and `@production-only` (live counts on 2026-12-10: Products 130, Articles 31, Locations 134, UGC 34). The failed-network monitor matched only `benchmarx\.pub`, so it was blind on live; it now matches `benchmarx(kitchens)?\.`.
+- CONFIRMED on live too: Pages at 1000 per page shows 200 rows with Next disabled (same API cap defect as staging). Live has 359 pages (default list view reads "of 359"), so 159 can't be reached from the 1000-per-page view; production floor is 359. Expected red. Rerun: 5/6, only that row red.
+
+_Last reviewed: 2026-12-10._

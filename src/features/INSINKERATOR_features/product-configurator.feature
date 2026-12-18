@@ -24,6 +24,7 @@ Feature: PDP product configurator
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
     And I navigate directly to the path "/products/evolution-plus-750-ec"
+    And I click on the "Accept cookies" button if present
 
     When I remember the text of "product name" as "disposer product name"
     And I remember the text of "product sku" with the prefix "SKU" stripped, as "disposer product sku"
@@ -50,6 +51,7 @@ Feature: PDP product configurator
     Given I am on the "home" page
     And I click on the "Accept cookies" button if present
     And I navigate directly to the path "/products/evolution-plus-750-ec"
+    And I click on the "Accept cookies" button if present
     And I select the first priced configurator option and validate the PDP total updates
     And I click on the "Add to basket" button
     And the "added to basket confirmation" should be displayed

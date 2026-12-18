@@ -1,3 +1,4 @@
 {
-  "staging": "https://staging-peracto.russells-parts.work"
+  "staging": "https://staging-peracto.russells-parts.work",
+  "production": "https://peracto.russellsparts.com"
 }

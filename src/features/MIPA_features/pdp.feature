@@ -43,7 +43,7 @@ Feature: Product Detail Page (PDP)
   # only 1 unit had been added, despite setting quantity to 3 first -
   # reproduced several times via this automated suite, including with a
   # deliberate pause before "Add to basket" and a screenshot showing
-  # Quantity: 1 / "Now £12.23" on the real rendered page. BUT: the user
+  # Quantity: 1 / "Now £12.83" (£12.23 until 2026-12-09) on the real rendered page. BUT: the user
   # manually re-tested twice (a quick click-through, and a careful one
   # watching the quantity picker) and got the correct quantity and total
   # both times, on this same branch - and confirmed the one real quirk they
@@ -72,7 +72,7 @@ Feature: Product Detail Page (PDP)
     And I click on the "Checkout" element
     Then I should be redirected to the "basket" page
     And I wait for the page to settle
-    And the "order total price" should contain the text "36.69"
+    And the "order total price" should contain the text "38.49"
 
 
   # Until 2026-10-01 this scenario only opened the Add to List modal, so

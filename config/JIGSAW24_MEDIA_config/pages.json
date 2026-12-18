@@ -1,0 +1,62 @@
+{
+  "home": {
+    "route": "/",
+    "regex": "^/$"
+  },
+  "contact-us": {
+    "route": "/contact",
+    "regex": "^/contact$"
+  },
+  "about": {
+    "route": "/about/social-responsibilities",
+    "regex": "^/about/.+$"
+  },
+  "insights": {
+    "route": "/insights-2",
+    "regex": "^/insights(-2)?$"
+  },
+  "portfolio": {
+    "route": "/portfolio-3",
+    "regex": "^/portfolio-3$"
+  },
+  "portfolio-page": {
+    "route": "/portfolio-2/audio-2",
+    "regex": "^/portfolio(-2)?/[^/]+$"
+  },
+  "partners": {
+    "route": "/partners-2",
+    "regex": "^/(partners-2|Partners)$"
+  },
+  "partner": {
+    "route": "/partners/avid",
+    "regex": "^/partners/[^/]+$"
+  },
+  "why-jigsaw24-media": {
+    "route": "/why-jigsaw24-media-3",
+    "regex": "^/why-jigsaw24-media(-3)?$"
+  },
+  "article-list": {
+    "route": "/resources/articles",
+    "regex": "^/resources/[^/]+$"
+  },
+  "resource": {
+    "route": "/resource/customer-story-gorilla",
+    "regex": "^/resource/.+$"
+  },
+  "search": {
+    "route": "/search",
+    "regex": "^/search$"
+  },
+  "sitemap": {
+    "route": "/sitemap",
+    "regex": "^/sitemap$"
+  },
+  "not-found": {
+    "route": "/this-page-does-not-exist-velstar",
+    "regex": "^/this-page-does-not-exist-velstar$"
+  },
+  "thank-you": {
+    "route": "/thank-you",
+    "regex": "^/thank-you$"
+  }
+}

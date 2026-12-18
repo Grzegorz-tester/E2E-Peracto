@@ -102,7 +102,6 @@ Feature: Branch detail pages
     And the "step heading" should contain the text "Leeds Elland Road branch"
 
   # BR-07: an unknown branch must be a branded 404, not a 500.
-  Scenario: An unknown branch URL shows the branded 404 page with a 404 status
+  Scenario: An unknown branch URL shows the branded 404 page
     Given I navigate directly to the path "/branches/does-not-exist"
     Then the "not found page" should be displayed
-    And requesting the path "/branches/does-not-exist" should return status 404

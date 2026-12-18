@@ -135,6 +135,26 @@ const retryNote = (element: CucumberElement): string | null =>
             : Buffer.from(embedding.data, 'base64').toString('utf-8'))
         .find(text => text.startsWith(RETRY_PASS_MARKER)) ?? null
 
+// Per-project known issues: config/<PROJECT>_config/known-issues.json (next to
+// pages.json, found via PAGES_URL_PATH), mapping an exact scenario name to a
+// short note, e.g. a defect the client or PM has decided not to fix. A listed
+// scenario that fails stays FAILED (it is still broken) but gets a KNOWN ISSUE
+// badge and the note, so whoever reads the report knows it is expected. A
+// listed scenario that passes gets a note saying the entry may be stale.
+// The file is optional; keys starting with "_" are comments.
+const loadKnownIssues = (): Record<string, string> => {
+    const pagesPath = env('PAGES_URL_PATH', '')
+    if (!pagesPath) return {}
+    const file = path.join(process.cwd(), path.dirname(pagesPath), 'known-issues.json')
+    if (!fs.existsSync(file)) return {}
+    const parsed: Record<string, string> = JSON.parse(fs.readFileSync(file, 'utf-8'))
+    return Object.fromEntries(Object.entries(parsed).filter(([name]) => !name.startsWith('_')))
+}
+const KNOWN_ISSUES = loadKnownIssues()
+const KNOWN_ISSUE_COLOR = '#5E4DB2'
+const knownIssue = (element: CucumberElement): string | null => KNOWN_ISSUES[element.name] ?? null
+const isKnownFailure = (element: CucumberElement): boolean => scenarioStatus(element) === 'failed' && knownIssue(element) !== null
+
 const sumDurations = (element: CucumberElement): number =>
     (element.steps ?? []).reduce((sum, step) => sum + (step.result?.duration ?? 0), 0)
 
@@ -224,11 +244,13 @@ const renderScenarioPage = (scenario: CucumberElement, projectName: string, feat
         <div class="breadcrumb">${escapeHtml(projectName)} / ${escapeHtml(featureName)}</div>
         <h1>${escapeHtml(scenario.name)}</h1>
         <div class="meta-grid meta-grid-3">
-            <div><span class="meta-label">Status</span><span class="meta-value"><span class="badge" style="background:${STATUS_COLOR[status]}">${status.toUpperCase()}</span>${retryNote(scenario) ? ` <span class="badge" style="background:${RETRY_COLOR}">RETRIED</span>` : ''}</span></div>
+            <div><span class="meta-label">Status</span><span class="meta-value"><span class="badge" style="background:${STATUS_COLOR[status]}">${status.toUpperCase()}</span>${retryNote(scenario) ? ` <span class="badge" style="background:${RETRY_COLOR}">RETRIED</span>` : ''}${isKnownFailure(scenario) ? ` <span class="badge" style="background:${KNOWN_ISSUE_COLOR}">KNOWN ISSUE</span>` : ''}</span></div>
             <div><span class="meta-label">Time spent</span><span class="meta-value">${timeSpent}</span></div>
             <div><span class="meta-label">Run by</span><span class="meta-value">${escapeHtml(runner)}</span></div>
         </div>
         ${retryNote(scenario) ? `<p class="retry-note">${escapeHtml(retryNote(scenario) ?? '')}. This passed, but is unstable - check it before trusting the result.</p>` : ''}
+        ${knownIssue(scenario) && status === 'failed' ? `<p class="known-issue-note"><strong>Known issue:</strong> ${escapeHtml(knownIssue(scenario) ?? '')}</p>` : ''}
+        ${knownIssue(scenario) && status === 'passed' ? `<p class="known-issue-note"><strong>Listed as a known issue but passed.</strong> It may have been fixed: check, then remove it from known-issues.json. (${escapeHtml(knownIssue(scenario) ?? '')})</p>` : ''}
         <h2 class="section-label">Scenario</h2>
         <table class="steps-table">
             <thead><tr><th>#</th><th>Step</th><th>Comment</th><th>Attachments</th><th>Status</th></tr></thead>
@@ -265,6 +287,7 @@ const buildHtml = (features: CucumberFeature[], generatedAt: Date): string => {
     const failed = allScenarios.filter(el => scenarioStatus(el) === 'failed').length
     const skipped = allScenarios.length - passed - failed
     const passedOnRetry = allScenarios.filter(el => scenarioStatus(el) === 'passed' && retryNote(el)).length
+    const knownFailures = allScenarios.filter(isKnownFailure).length
     const total = allScenarios.length
     const completionRate = total === 0 ? '-' : `${Math.round((passed / total) * 100)}%`
 
@@ -282,7 +305,8 @@ const buildHtml = (features: CucumberFeature[], generatedAt: Date): string => {
 
     const pillLabel = (status: Status): string => status === 'passed' ? 'PASS' : status === 'failed' ? 'FAIL' : 'SKIP'
     const retryPill = (scenario: CucumberElement): string =>
-        retryNote(scenario) ? ` <span class="pill" style="background:${RETRY_COLOR}">RETRIED</span>` : ''
+        (retryNote(scenario) ? ` <span class="pill" style="background:${RETRY_COLOR}">RETRIED</span>` : '') +
+        (isKnownFailure(scenario) ? ` <span class="pill" style="background:${KNOWN_ISSUE_COLOR}">KNOWN ISSUE</span>` : '')
 
     const featureBlocks = scenariosByFeature.map(({name, scenarios}) => {
         const featurePassed = scenarios.filter(el => scenarioStatus(el) === 'passed').length
@@ -356,6 +380,7 @@ const buildHtml = (features: CucumberFeature[], generatedAt: Date): string => {
   .pill-passed { background: ${STATUS_COLOR.passed}; }
   .pill-failed { background: ${STATUS_COLOR.failed}; }
   .pill-skipped { background: ${STATUS_COLOR.skipped}; }
+  .known-issue-note { background: #f3f0ff; border-left: 3px solid ${KNOWN_ISSUE_COLOR}; padding: 8px 12px; margin: 12px 0; }
   .retry-note { background: #fff4e5; border-left: 3px solid ${RETRY_COLOR}; padding: 8px 12px; margin: 12px 0; }
 
   /* --- Scenario pages --- */
@@ -406,6 +431,7 @@ const buildHtml = (features: CucumberFeature[], generatedAt: Date): string => {
         <li><span class="dot" style="background:${STATUS_COLOR.failed}"></span>Failed <span class="stat-count">(${failed})</span></li>
         <li><span class="dot" style="background:${STATUS_COLOR.skipped}"></span>Skipped <span class="stat-count">(${skipped})</span></li>
         <li><span class="dot" style="background:${RETRY_COLOR}"></span>Passed only on retry <span class="stat-count">(${passedOnRetry})</span></li>
+        ${knownFailures > 0 ? `<li><span class="dot" style="background:${KNOWN_ISSUE_COLOR}"></span>Failed: known issues <span class="stat-count">(${knownFailures} of the ${failed} failed)</span></li>` : ''}
       </ul>
     </div>
     <div>
@@ -443,6 +469,17 @@ const run = async () => {
     if (retried.length > 0) {
         console.log(`\n⚠️  ${retried.length} scenario(s) passed only on retry (unstable):`)
         retried.forEach(el => console.log(`   - ${el.name}`))
+    }
+    const allElements = features.flatMap(feature => feature.elements ?? [])
+    const knownFailed = allElements.filter(isKnownFailure)
+    if (knownFailed.length > 0) {
+        console.log(`\nℹ️  ${knownFailed.length} failed scenario(s) are listed known issues:`)
+        knownFailed.forEach(el => console.log(`   - ${el.name}: ${knownIssue(el)}`))
+    }
+    const knownPassed = allElements.filter(el => scenarioStatus(el) === 'passed' && knownIssue(el))
+    if (knownPassed.length > 0) {
+        console.log(`\n⚠️  ${knownPassed.length} scenario(s) listed as known issues passed (fixed? remove from known-issues.json):`)
+        knownPassed.forEach(el => console.log(`   - ${el.name}`))
     }
 
     // Derived the same way as buildHtml's own reportTitle, so the PDF's

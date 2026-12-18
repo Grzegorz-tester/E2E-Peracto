@@ -6,7 +6,7 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 
 ## Environments
 - `env/ANDY_THORNTON_ADMIN_STAGING.env` -> `staging-peracto.andythornton.pub`. Free rein (CRUD OK). `SCRIPT_TIMEOUT=20000`.
-- `env/ANDY_THORNTON_ADMIN_RELEASE.env` -> `release_branch` in hosts.json, currently `at-172-peracto.andythornton.pub` (moved from AT-171 on 2026-09-15). Treated as staging. `SCRIPT_TIMEOUT=35000` after intermittent login timeouts. When the branch number bumps, update hosts.json and the env's three URLs together. This is the ADMIN release branch; AT URLs have twice been mistaken for the storefront.
+- `env/ANDY_THORNTON_ADMIN_RELEASE.env` -> `release_branch` in hosts.json, currently `2-10-0-peracto.andythornton.pub` (2026-12-07; was at-172-peracto, AT-171 before 2026-09-15). Login live-verified 2026-12-07 with the shared (new) password. Treated as staging. `SCRIPT_TIMEOUT=35000` after intermittent login timeouts. When the branch number bumps, update hosts.json and the env's three URLs together. This is the ADMIN release branch; AT URLs have twice been mistaken for the storefront.
 - `env/ANDY_THORNTON_ADMIN_PROD.env` -> `peracto.andythornton.com`. STRICTLY READ-ONLY per the user ("remember no edits allowed"): no create, edit or delete, and no ad hoc live testing that saves anything. Only the production tag exclusion (`@mutates-admin-data` etc.) and the staging-admin guard keep writes out, so check any new or promoted shared scenario can't reach this env untagged. 83 scenarios, all read-only (navigation, list filters, login errors, fake-address password reset, CSV exports).
 
 ## Test accounts and data
@@ -23,6 +23,7 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 ## Tenant-specific differences
 - No "User Groups" tab under Users (only "All Users"), permanent per the user. `EXCLUDE_TAGS=@user-groups` on all three envs.
 - Prod has no active promotions (empty under the default "Active" filter) and can't create one, so prod also excludes `@requires-active-promotions`.
+- File Manager resource types are "Content" (txt, png, pdf...) and "Products" (images only), no "Files"/"Images". 2026-12-15: all 3 upload scenarios (file-manager x2, image-picker) failed because the shared helper stranded CKFinder on the root listing (no Upload button) looking for "Files"; fixed in file-manager.ts (falls back to the type it opened on), 3/3 pass. That run also cleared a leftover `velstar-test-file-manager-upload(1).png` from 2026-09-30.
 - Lists paginate at 25 and Article Categories / Shipping Services run to 2 pages: the shared entity-creation delete steps filter by stored title first (fixed 2026-09-30).
 - Content editor: "Save content" (`content-save`) is hidden until "Open save menu" (`content-dropdown-save`) is clicked. Looked like a different visual-builder UI at first; RETRACTED as a divergence (2026-09-10), it was the hidden dropdown plus a missing "Content Name" alias key.
 - Content saves show a success toast here (unlike MIPA); "I wait for the save to complete" uses it.

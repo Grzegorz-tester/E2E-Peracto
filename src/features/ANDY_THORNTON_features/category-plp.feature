@@ -25,7 +25,9 @@ Feature: Category landing pages, venue pages and PLPs
 
   Scenario Outline: The "<path>" PLP lists products with a count, filters and sorting
     When I navigate directly to the path "<path>"
-    Then a heading with the text "<heading>" should be displayed
+    # The heading's accessible name includes the hit count, e.g. "Commercial Dining Chairs (1110)",
+    # once Algolia has loaded, so an exact heading-name match races it (failed 2026-12-15).
+    Then the "PLP heading" should contain the text "<heading>"
     And the "product card" should be displayed
     And the "hit count" should be displayed
     And the "Filter" should be displayed
@@ -72,3 +74,28 @@ Feature: Category landing pages, venue pages and PLPs
     And I click on the "next page" button
     Then the current URL should contain "page=2"
     And the "first product name" text should not equal the remembered "first product on page 1"
+
+
+  # AT-201 (Next.js 16.4.3): the two scenarios above get to sorted and page-2
+  # listings by clicking. After the same kind of upgrade Benchmarx ignored
+  # ?page=2 on a direct load, so this opens the listing state from the URL
+  # and reloads it. CONFIRMED 2026-12-03 on staging: ?page=2 and
+  # ?sortBy=price_asc are both honoured on a direct load.
+  @AT-201
+  Scenario: A PLP opened from a page-2 or sorted URL, and reloaded, keeps that state
+    Given I am on the "dining-chairs" page
+    And I remember the text of "first product name" as "first product on page 1"
+    When I navigate directly to the path "/category/contract-furniture/dining-chairs?page=2"
+    And I wait for the page to settle
+    Then the "first product name" text should not equal the remembered "first product on page 1"
+    When I reload the page
+    And I wait for the page to settle
+    Then the "first product name" text should not equal the remembered "first product on page 1"
+    When I navigate directly to the path "/category/contract-furniture/dining-chairs?sortBy=price_asc"
+    And I wait for the page to settle
+    Then the "Sort By" should contain the text "Price - low to high"
+    And the "product card prices" prices should be sorted in "ascending" order
+    When I reload the page
+    And I wait for the page to settle
+    Then the "Sort By" should contain the text "Price - low to high"
+    And the "product card prices" prices should be sorted in "ascending" order

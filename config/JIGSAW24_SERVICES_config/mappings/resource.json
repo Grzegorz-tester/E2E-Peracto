@@ -1,0 +1,6 @@
+{
+  "page heading": "[data-testid='article'] h1 >> visible=true",
+  "article": "[data-testid='article']",
+  "article links": "[data-testid='article'] a[href^='/']",
+  "first article image": "[data-testid='article'] [data-testid='image-component'] img >> visible=true >> nth=0"
+}

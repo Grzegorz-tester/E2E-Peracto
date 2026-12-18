@@ -62,7 +62,8 @@ Feature: Guest purchase journey
     And I click on the "1st" "Use this address" element via JavaScript
     And I wait for the page to settle
     And I fill in the "Phone number" input field with "07911123456"
-    And I fill in the "delivery notes" input field with "Velstar Test - automated QA order, please ignore"
+    # Delivery Note is capped at 30 characters by the form ("Max 30 characters").
+    And I fill in the "delivery notes" input field with "Velstar Test - please ignore"
     And I click on the "1st" "delivery method option" element
     And I click on the "Delivery method continue" button
     Then I should be redirected to the "checkout-billing" page
@@ -99,3 +100,15 @@ Feature: Guest purchase journey
     And the "order delivery address" should contain the text "SW1A 2AA"
     And the "order product name" should contain the text "ray.lux"
     And the "order payment details" should contain the text "M1 1AE"
+    # Added 2026-12-17: the order reached Peracto with the right details
+    # (admin API, read-only). A paid order is "processing".
+    When I remember the part of the "order reference" text matching the pattern "W\d+" as "order reference"
+    And I authenticate against the API as the "admin" user
+    And I GET the API path "/orders?reference={{order reference}}"
+    Then the response status should be 200
+    And the response JSON at "hydra:totalItems" should equal "1"
+    And the response JSON at "hydra:member[0].status" should equal "processing"
+    And the response JSON at "hydra:member[0].email" should equal the remembered "guest email"
+    And the response JSON at "hydra:member[0].deliveryAddress.postalCode" should equal "SW1A 2AA"
+    And the response JSON at "hydra:member[0].shippingServiceCode" should equal "gb-shipping-service"
+    And the response JSON at "hydra:member[0].deliveryNotes" should equal "Velstar Test - please ignore"

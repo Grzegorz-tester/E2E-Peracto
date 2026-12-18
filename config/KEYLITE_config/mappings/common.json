@@ -64,5 +64,12 @@
   "Sign Out": "[data-testid='account-menu__logout']",
   "newsletter email": "[data-testid='newsletter-form__input']",
   "newsletter submit": "[data-testid='newsletter-form__submit-button']",
-  "newsletter alert": "[data-testid='newsletter-form__alert']"
+  "newsletter alert": "[data-testid='newsletter-form__alert']",
+  "canonical link": "link[rel='canonical']",
+  "meta description": "meta[name='description']",
+  "og title": "meta[property='og:title']",
+  "robots meta": "meta[name='robots']",
+  "json-ld": "script[type='application/ld+json']",
+  "navigation drawer Replace My Window link": "[data-testid^='navigation-drawer-sheet__current-tier-link-']:has-text('Replace My Window')",
+  "main content": "main"
 }

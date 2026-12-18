@@ -1,3 +1,4 @@
 {
-  "staging": "https://staging-peracto.benchmarx.pub"
+  "staging": "https://staging-peracto.benchmarx.pub",
+  "production": "https://peracto.live.benchmarxkitchens.co.uk"
 }

@@ -33,7 +33,13 @@ Feature: Guest purchase journey
 
     When I fill in the "address first name" input field with "Velstar"
     And I fill in the "address last name" input field with "Test"
-    And I search for an address in the "address line 1" field using the term "Rua Augusta"
+    # Loqate drops lookups while one is in flight, so the fast-typed "Rua
+    # Augusta" search only ever got the "R" lookup answered: unrelated Oledo
+    # street groups that expand instead of filling city/postcode, leaving
+    # "Use this address" disabled (2 of 3 runs red, confirmed live
+    # 2026-12-07). The slow-typed postcode lookup (as JTDove) fills
+    # Rua Augusta 1, Lisboa, 1100-048 every time.
+    And I pick the first Loqate address for the postcode "1100-048" in the "address line 1" field
     And I click precisely on the "Use this address" button, dismissing the "Accept cookies" if it interferes
     And I fill in the "Phone number" input field with "07911123456"
     And I click on the "1st" "delivery method option" element

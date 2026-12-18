@@ -18,7 +18,8 @@ Feature: Branch finder
     Given I am on the "branches" page
     And I wait for the page to settle
     When I click on the "Hexham branch link" element, retrying until redirected to the "branch-hexham" page
-    Then the "branch heading" should contain the text "JT Dove Hexham"
+    # Staging names it "JT Dove Hexham", production "J T Dove Hexham" (2026-12-17).
+    Then the "branch heading" should contain the text "Dove Hexham"
     And the "branch monday hours" should contain the text "7:30 am - 5:00 pm"
     And the "branch sunday hours" should contain the text "Closed"
     And the "branch address" should contain the text "NE46 4DQ"
@@ -56,14 +57,16 @@ Feature: Branch finder
     Then the "all branches section" should be scrolled into view
 
 
-  # KNOWN SITE ISSUE (confirmed live 2026-10-05): the search box never
-  # suggests anything - the page logs "[react-google-places-autocomplete]:
-  # Google script not loaded", the same Maps-script failure seen on KOOL's
-  # release branch finder. Expected to stay red until the Google Maps script
-  # loads on staging.
+  # The search was redesigned (confirmed live 2026-12-17, staging and
+  # production): no Google suggestions dropdown any more. Submitting a town or
+  # postcode geocodes it and lists the nearest branches with their distance,
+  # closest first ("JT Dove Hexham (1.1 miles)" for Hexham).
   @smoke
-  Scenario: Searching for a town suggests matching places
+  Scenario: Searching for a town lists the nearest branch first
     Given I am on the "branches" page
     And I wait for the page to settle
     When I fill in the "branch search input" input field with "Hexham"
-    Then the "address autocomplete options" should be displayed within "10" seconds
+    And I click on the "branch search button" button
+    Then the "first branch search result" should be displayed within "10" seconds
+    And the "first branch search result" should contain the text "Hexham"
+    And the "first branch search result" should contain the text "miles"

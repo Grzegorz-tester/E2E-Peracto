@@ -26,5 +26,6 @@
   "Opayo Cancel": "a:has-text('Cancel'), button:has-text('Cancel')",
   "page heading": ":nth-match(:is(h1,h2):visible, 1)",
   "mobile menu Parts Finder link": "a[href=\"/parts-finder\"]:has(h2:text-is(\"Parts Finder\")):visible",
-  "application error": ":text(\"Application error: a client-side exception has occurred\")"
+  "application error": ":text(\"Application error: a client-side exception has occurred\")",
+  "content page body": ":nth-match([data-testid=\"content-page\"], 1)"
 }

@@ -29,5 +29,19 @@
   "FAQ trigger": "[data-testid='product-faq-accordion__trigger']:visible",
   "FAQ content": "[data-testid='product-faq-accordion__content']:visible",
   "product name": "[data-testid='product-info__name']",
-  "product thumbnails": "[data-testid='product-media__thumbnail']"
+  "product thumbnails": "[data-testid='product-media__thumbnail']",
+  "Use product size tab": "[data-testid='product-configurator'] button:text-is('Use product size')",
+  "product size select": "[data-testid='product-configurator'] button[role='combobox']",
+  "swatch colour": "[data-testid='product-enquiry-form__swatch'] button[role='combobox']",
+  "swatch first name": "[data-testid='product-enquiry-form__first-name']",
+  "swatch last name": "[data-testid='product-enquiry-form__last-name']",
+  "swatch email": "[data-testid='product-enquiry-form__email']",
+  "swatch phone": "[data-testid='product-enquiry-form__phone']",
+  "swatch address line 1": "[data-testid='product-enquiry-form__address-line1']",
+  "swatch address line 2": "[data-testid='product-enquiry-form__address-line2']",
+  "swatch town": "[data-testid='product-enquiry-form__town']",
+  "swatch county": "[data-testid='product-enquiry-form__county']",
+  "swatch postcode": "[data-testid='product-enquiry-form__postcode']",
+  "Submit Swatch Request": "[data-testid='product-enquiry-form__submit-button']",
+  "swatch request panel": "[role='dialog']:has([data-testid='product-enquiry-form__form'])"
 }

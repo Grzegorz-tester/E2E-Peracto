@@ -16,6 +16,8 @@ Feature: Login Page
     And the "account welcome" should be displayed
 
 
+  # Not on production: a failed login on the real production account each run risks locking it.
+  @not-on-production
   Scenario: Wrong password is rejected
     Given I am on the "login" page
     And I wait for the page to settle

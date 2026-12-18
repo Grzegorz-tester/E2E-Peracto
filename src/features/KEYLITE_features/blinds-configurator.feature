@@ -118,3 +118,51 @@ Feature: PDP blinds configurator (Use Product Size)
     And I dismiss the newsletter popup if present
     When I click on the "1st" "Request a FREE swatch sample" element via JavaScript
     Then the "swatch request form" should be displayed
+
+  # Added 2026-12-17: the "Use product size" tab, the alternative to a
+  # serial code for customers who know their window's size code (e.g. T04).
+  # Confirmed live: the tab swaps the serial input for a Radix "Product
+  # Size" combobox of 112 sizes ("550mm X 780mm (01) - £0.00" first). Like
+  # every Keylite PDP control, a mouse click on it lands on the sticky
+  # gallery; the listbox step opens it from the keyboard instead. The rest
+  # of the wizard is the same as the serial path above, so this stops once
+  # Step 2's options appear.
+  Scenario: Choosing a product size instead of a serial code unlocks the next step
+    Given I am navigating the page as a "guest" user
+    And I navigate directly to the path "/products/blackout-blinds"
+    And I dismiss the newsletter popup if present
+    When I click on the "1st" "Use Product Size" element via JavaScript
+    Then the "size serial number" should be displayed
+    When I click on the "1st" "Use product size tab" element via JavaScript
+    Then the "product size select" should be displayed
+    When I select the "1st" option from the "product size select" listbox
+    And I click on the "1st" "configurator next step" element via JavaScript, retrying until the "configurator options" is displayed
+    Then the "product-configurator" should contain the text "550mm X 780mm"
+
+  # A REAL submission, added 2026-12-17 at the user's request. The "Free
+  # Swatch Request" form (Peracto Admin > Forms id 2) emails Keylite's sales
+  # inbox even on staging and passes the details to their Mailchimp list.
+  # Every field says what it is ("Velstar Test", "automated test - DO NOT
+  # POST" in the address), marketing opt-in is left unticked. Confirmed live
+  # 2026-12-17: success is shown inside the drawer ("Thank you for enquiring
+  # about our product."), with no redirect.
+  # @submits-real-form keeps it off production.
+  @submits-real-form
+  Scenario: A free swatch sample request is sent and reaches the thank-you page
+    Given I am navigating the page as a "guest" user
+    And I navigate directly to the path "/products/blackout-blinds"
+    And I dismiss the newsletter popup if present
+    When I click on the "1st" "Request a FREE swatch sample" element via JavaScript
+    Then the "swatch request form" should be displayed
+    When I select the "Salmon" option from the "swatch colour" listbox
+    And I fill in the "swatch first name" input field with "Velstar"
+    And I fill in the "swatch last name" input field with "Test"
+    And I fill in the "swatch email" input field with a unique email, remembering it as "swatch email"
+    And I fill in the "swatch phone" input field with "07911123456"
+    And I fill in the "swatch address line 1" input field with "Velstar Test - automated test, DO NOT POST"
+    And I fill in the "swatch address line 2" input field with "Please ignore this request"
+    And I fill in the "swatch town" input field with "London"
+    And I fill in the "swatch county" input field with "Greater London"
+    And I fill in the "swatch postcode" input field with "SW1A 2AA"
+    And I click on the "1st" "Submit Swatch Request" element via JavaScript
+    Then the "swatch request panel" should contain the text "Thank you for enquiring about our product"

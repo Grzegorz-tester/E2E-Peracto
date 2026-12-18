@@ -96,3 +96,34 @@ Feature: Operations in the user's account
     And I wait for the page to settle
     And I navigate directly to the path "/account"
     Then I should eventually be redirected to the "login" page
+
+  # Added 2026-12-17 at the user's request: the add/delete journey the
+  # read-only scenario above stood in for. ROOT CAUSE of the 2026-09 "site
+  # bug", found 2026-12-17: the API refuses a new address once the account
+  # holds the maximum ("Sorry, the maximum allowed number of addresses has
+  # been reached.", 422 from POST /addresses), and the storefront swallows
+  # that message (in 2026-09 it showed a generic "An error has occurred",
+  # now nothing at all). The shared test account sat at 49 addresses; our
+  # own 5 leftover "Velstar Qa/Debug" addresses were deleted to make room.
+  # This scenario deletes what it adds, so the count doesn't creep back up.
+  # The postcode is no longer mangled ("SW1A 2AA" sent as typed).
+  Scenario: A new address can be added to the address book and deleted again
+    Given I am navigating the page as a "logged in" user
+    When I am on the "account-address-book" page
+    And I dismiss the newsletter popup if present
+    And I wait for the page to settle
+    And I click on the "1st" "Add new address" element via JavaScript
+    And I wait for the page to settle
+    And I fill in the "Address First Name" input field with "Velstar"
+    And I fill in the "Address Last Name" input field with a unique value starting with "Test", remembering it as "last name"
+    And I fill in the "Address Line 1" input field with "Velstar Test - automated QA address"
+    And I fill in the "Address City" input field with "London"
+    And I fill in the "Address County" input field with "Greater London"
+    And I fill in the "Address Postcode" input field with "SW1A 2AA"
+    And I click on the "1st" "Save Address" element via JavaScript
+    And I wait for the page to settle
+    Then the "main content" should contain the remembered "last name"
+    When I click on the "Delete Address" inside the "address cards" containing the remembered "last name"
+    And I click on the "Confirm delete" button
+    And I wait for the page to settle
+    Then the "main content" should not contain the remembered "last name"

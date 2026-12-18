@@ -5,5 +5,7 @@
   "new password field": "input#newPassword",
   "repeat new password field": "input#repeatNewPassword",
   "Save Changes button": "[data-testid='save-changes-button']",
-  "password mismatch error": ":text('Passwords must match')"
+  "password mismatch error": ":text('Passwords must match')",
+  "Contact number": "input[name='telephone']",
+  "profile saved message": ":text('Details Successfully Updated')"
 }

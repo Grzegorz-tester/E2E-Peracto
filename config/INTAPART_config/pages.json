@@ -39,6 +39,10 @@
     "route": "/products/r-door-mirror-103535",
     "regex": "^/products/[^/]+$"
   },
+  "checkout-product": {
+    "route": "/products/l-taillight-55329",
+    "regex": "^/products/l-taillight-55329$"
+  },
   "parts-finder": {
     "route": "/parts-finder",
     "regex": "^/parts-finder$"
@@ -98,5 +102,9 @@
   "opayo": {
     "route": "/gateway/service/cardselection",
     "regex": "^/gateway/service/"
+  },
+  "content-page": {
+    "route": "/about",
+    "regex": "^/velstar-test-page-[0-9]+$"
   }
 }

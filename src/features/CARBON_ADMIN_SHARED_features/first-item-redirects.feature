@@ -61,6 +61,7 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
     Then the current URL should contain "<url fragment>" or the "no results message" should be displayed
     And the "page heading" should be displayed or the "no results message" should be displayed
 
+    @requires-commerce
     Examples:
       | nav item   | url fragment  |
       | Promotions | /promotions/  |
@@ -76,8 +77,6 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
 
     Examples:
       | parent        | nav item           | url fragment           | heading key           |
-      | Products      | All Products       | /products/             | page heading          |
-      | Products      | Categories         | /categories/           | page heading          |
       | Content       | Pages              | /content/edit/page/    | content edit heading  |
       | Content       | Articles           | /content/edit/article/ | content edit heading  |
       | Content       | Article Categories | /article-categories/   | page heading          |
@@ -86,8 +85,17 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
       | Content       | Element Areas      | /element-areas/        | page heading          |
       | Users         | All Users          | /users/                | page heading          |
       | Configuration | Redirects          | /redirects/            | page heading          |
-      | Configuration | Shipping Services  | /shipping-services/    | page heading          |
       | Configuration | Tasks              | /tasks/                | page heading          |
+
+    # Commerce-only rows split into their own @requires-commerce block (2026-12-08):
+    # content-only tenants (Jigsaw24 Services/Media) have no Products, Orders,
+    # Promotions, Locations, Shipping Services or Countries sections at all.
+    @requires-commerce
+    Examples:
+      | parent        | nav item           | url fragment           | heading key           |
+      | Products      | All Products       | /products/             | page heading          |
+      | Products      | Categories         | /categories/           | page heading          |
+      | Configuration | Shipping Services  | /shipping-services/    | page heading          |
 
     # Split into its own tagged Examples block (2026-09-10) - confirmed live
     # Andy Thornton's admin genuinely has no "User Groups" tab under Users
@@ -111,7 +119,7 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
     # removed outright - see src/index.ts's EXCLUDE_TAGS mechanism and
     # CLAUDE.md's "a tenant is missing a tab the shared suite expects"
     # guidance.
-    @product-variants
+    @product-variants @requires-commerce
     Examples:
       | parent   | nav item         | url fragment | heading key  |
       | Products | Product Variants | /variants/   | page heading |
@@ -127,12 +135,19 @@ Feature: Clicking The First Item In Each Tab Redirects Correctly
 
     Examples:
       | grandparent | parent     | nav item         | url fragment        |
-      | Products    | Attributes | All Attributes   | /attributes/        |
-      | Products    | Attributes | Attribute Groups | /attribute-groups/  |
-      | Products    | Attributes | Attribute Sets   | /attribute-sets/    |
       | Content     | Forms      | All Forms        | /forms/             |
       | Content     | Forms      | Form Fields      | /form-fields/       |
       | Content     | Forms      | Form Submissions | /form-submissions/  |
+
+    # Commerce-only rows split into their own @requires-commerce block (2026-12-08):
+    # content-only tenants (Jigsaw24 Services/Media) have no Products, Orders,
+    # Promotions, Locations, Shipping Services or Countries sections at all.
+    @requires-commerce
+    Examples:
+      | grandparent | parent     | nav item         | url fragment        |
+      | Products    | Attributes | All Attributes   | /attributes/        |
+      | Products    | Attributes | Attribute Groups | /attribute-groups/  |
+      | Products    | Attributes | Attribute Sets   | /attribute-sets/    |
 
   # Navigation's list holds fixed, named menus (Orphaned pages/Main menu/
   # Footer) rather than arbitrary rows, so its own specific link is used

@@ -33,6 +33,11 @@ Feature: Purchase journey (Logged-in)
     When I click on the "Checkout" button
 
     Then I should be redirected to the "checkout-sign-in" page
+    # Wait for hydration: a Continue clicked before it is submitted as a native
+    # form POST, which the site answers with a 303 that swaps the user's basket
+    # for a guest basket and shows the guest sign-in form (site defect, confirmed
+    # 2026-12-13 by blocking JS: 2/2). A retry can't recover from that.
+    And I wait for the page to settle
     When I click on the "Continue" button, retrying until redirected to the "checkout-delivery-method" page
     When I click on the "Delivery option" button
     And I click on the "Delivery method continue" button
@@ -50,12 +55,16 @@ Feature: Purchase journey (Logged-in)
     When I click on the "Pay with Card" button
 
     Then I should be redirected to the "checkout-billing" page
+    # Same pre-hydration lost click as sign-in (2026-12-13: billing address
+    # selected, Continue did nothing, page stayed on /checkout/billing).
+    And I wait for the page to settle
     When I click on the "1st" "saved address option" element
-    And I click on the "delivery continue" button
+    And I click on the "delivery continue" button, retrying until redirected to the "checkout-review" page
 
     Then I should be redirected to the "checkout-review" page
     And I remember the text of "review shipping cost" as "shipping cost"
     Then the "review terms and conditions" should contain the text "Terms & Conditions"
+    And I wait for the page to settle
     When I click on the "Continue to Payment" button
     And I pay with the "default" GlobalPayments test card
 
@@ -77,7 +86,10 @@ Feature: Purchase journey (Logged-in)
     When I remember the text of "Order reference" with the prefix "Order No." stripped, as "order reference"
     And I am on the "account-orders" page
     And I fill in the "Order reference filter" input field with the remembered "order reference"
-    And I click on the "first order row" element
+    # The row is a JS-clickable <tr>, visible before hydration attaches its
+    # handler, so a straight click can be lost (2026-12-11: the filter fill
+    # and the row click both landed pre-hydration, page stayed on /account/orders).
+    And I click on the "first order row" element, retrying until redirected to the "account-order-detail" page
     Then I should be redirected to the "account-order-detail" page
     And the "Order line name" text should equal the remembered "product name"
     And the "Order summary subtotal" text should equal the remembered "product price"

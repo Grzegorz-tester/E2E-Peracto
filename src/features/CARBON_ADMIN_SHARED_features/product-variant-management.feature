@@ -1,4 +1,7 @@
-@regression @mutates-admin-data @product-variants
+# @creates-products (2026-12-10): opt-out for tenants whose product and variant
+# data is synced from another system and only viewed in Peracto Admin
+# (PizzaExpress Live: Spektrix).
+@regression @mutates-admin-data @product-variants @requires-commerce @creates-products
 Feature: Product Variant Creation and Deletion
 
   # New coverage (2026-09-10) - Peracto Admin has no standalone "Add

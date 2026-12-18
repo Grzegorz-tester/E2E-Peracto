@@ -1,5 +1,10 @@
-@regression
+@regression @not-on-production
 Feature: Quote Tool - Products Tab
+
+  # Staging and release only (2026-12-17): every scenario duplicates and edits
+  # a quote, which is a write beyond the test user's own account data, and the
+  # fixture quote id below is staging's. It had been running on production,
+  # where the duplicate step timed out.
 
   # From KOOL-2026-08-17.json, "Quote Tool > Single Quote View > Products
   # Tab" (cases 489-504, 513) and "Details Tab" (505-510). Each scenario
@@ -53,14 +58,17 @@ Feature: Quote Tool - Products Tab
     And I apply an additional discount of "2" to the whole quote
     Then the "quote total" text should not equal the remembered "total before quote discount"
 
-  # CONFIRMED SITE BUG (live, 2026-08-18): unlike the identical-looking
-  # product-level and whole-quote discount modals above (both apply
-  # instantly), a SECTION's own "Discount" button silently does nothing -
-  # the value doesn't affect the Total, and even resets back to 0 after a
-  # save/reload instead of being retained. Asserted here on that actual
-  # (broken) behaviour rather than the behaviour a user would expect, so a
-  # real fix will be caught the moment this starts failing.
-  Scenario: A section's own discount does not affect the Total or persist (confirmed site bug)
+  # 2026-12-16 re-check: the section discount DOES apply (5% on a GBP 401.72
+  # item took GBP 20.09 off the Total) and the discounted Total survives a
+  # save and reload. The 2026-08-18 "does nothing" finding was most likely
+  # our own race: the catalogue item had not been added when the quote was
+  # saved, so the section was empty (save payload "items":[]). The add step
+  # now waits for the item row.
+  # STILL A SITE BUG: after save and reload, the section's Discount field
+  # reads 0 again, so staff can't see that a discount was applied, and
+  # entering it again risks discounting twice. Asserted on that behaviour,
+  # so a fix will show up as this scenario failing.
+  Scenario: A section's own discount updates the Total and persists, but its Discount field resets to 0 (confirmed site bug)
     When I create a new section named "Discount Section"
     And I add the catalogue item matching "MSZ" to the section I just created
     And I save the quote and wait for it to persist
@@ -69,16 +77,20 @@ Feature: Quote Tool - Products Tab
 
     When I remember the text of "quote total" as "total before section discount"
     And I apply a discount of "5" to the "Discount Section" section
-    Then the "quote total" text should equal the remembered "total before section discount"
+    Then the "quote total" text should not equal the remembered "total before section discount"
 
-    When I save the quote and wait for it to persist
+    When I remember the text of "quote total" as "total after section discount"
+    And I save the quote and wait for it to persist
     And I reload the page
     And I switch to the "products tab" quote tab
-    Then the "Discount Section" discount value should still read "0"
+    Then the "quote total" text should equal the remembered "total after section discount"
+    And the "Discount Section" discount value should still read "0"
 
-  # CONFIRMED SITE BUG (live, 2026-08-18): duplicating a section also zeroes
-  # out every OTHER section's subtotal and hides their product tables on
-  # screen (confirmed via direct inspection, not just a rendering delay).
+  # The 2026-08-18 finding that duplicating a section zeroes every other
+  # section's subtotal did not reproduce on 2026-12-16: three quotes, all
+  # subtotals and totals correct, and still correct after save and reload in
+  # the one checked. Another section may collapse on screen; its rows are back
+  # after a reload.
   Scenario: A section can be duplicated and deleted
     When I create a new section named "Duplicate Test Section"
     And I add the catalogue item matching "MSZ" to the section I just created

@@ -54,21 +54,84 @@ async function ensureStandardResourceType(fl: FrameLocator): Promise<void> {
 
     await fl.getByText("/", { exact: true }).first().click();
     const filesEntry = fl.getByText("Files", { exact: true }).first();
-    if (!(await filesEntry.waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false))) return;
-    await filesEntry.dblclick();
-    await fl.locator("a.ui-btn-active[data-ckf-path^='Files:']").first()
+    const target = (await filesEntry.waitFor({ state: "visible", timeout: 15000 }).then(() => true).catch(() => false))
+        ? "Files"
+        : resourceType;
+    // No "Files" type at all: the tenant names its general-purpose type
+    // differently. CONFIRMED live (ANDY_THORNTON_ADMIN staging, 2026-12-15):
+    // the types are "Content" (txt, png, pdf, ...) and "Products" (images
+    // only), and leaving the widget on the root listing removed the Upload
+    // button, so all three upload scenarios timed out. Go back into the type
+    // it opened on rather than stranding it at the root.
+    await fl.getByText(target, { exact: true }).first().dblclick();
+    await fl.locator(`a.ui-btn-active[data-ckf-path^='${target}:']`).first()
         .waitFor({ state: "visible", timeout: 15000 });
+}
+
+// CKFinder never overwrites on upload: a second "x.png" lands as "x(1).png",
+// then "x(2).png". Confirmed live on Insinkerator staging 2026-12-09: one
+// failed run left "velstar-test-file-manager-upload.png" behind, every later
+// upload became "(1)", "(2)", "(3)", and the upload/"should list" checks
+// quietly matched the STALE file, so they passed without the new upload being
+// tested at all. These helpers match a fixture's file and all its numbered
+// copies so leftovers can be cleared before uploading.
+function fixtureCopiesPattern(fileName: string): RegExp {
+    const ext = path.extname(fileName);
+    const base = fileName.slice(0, fileName.length - ext.length);
+    const esc = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`^\\s*${esc(base)}(\\(\\d+\\))?${esc(ext)}`);
+}
+
+// Selects one file and deletes it through the confirm dialog. The toolbar
+// only grows its DeleteFiles button once a file is selected, and a click on
+// the file right after the listing re-renders (e.g. just after an upload)
+// can be dropped, which used to leave the step waiting for DeleteFiles until
+// the 20s step timeout (Insinkerator staging 2026-12-09). Re-click the file
+// until DeleteFiles shows instead of clicking once.
+async function deleteFileItem(fl: FrameLocator, item: ReturnType<FrameLocator["locator"]>, label: string): Promise<void> {
+    const deleteButton = fl.locator("[data-ckf-name='DeleteFiles']");
+    await waitFor(async () => {
+        await item.click({ timeout: 3000 }).catch(() => {});
+        return deleteButton.isVisible({ timeout: 1000 }).catch(() => false);
+    }, { expected: `File Manager to offer Delete after selecting "${label}"`, timeout: 15000 });
+    await deleteButton.click();
+
+    const dialog = fl.locator("[role='dialog']");
+    await dialog.waitFor({ state: "visible", timeout: 10000 });
+    await dialog.locator("button", { hasText: "OK" }).click();
 }
 
 // Fixture files live once under src/features/fixtures/, same convention as
 // the page-level "I upload the ... file to the ... input" step
 // (file-upload.ts) - reusable test data rather than duplicated per project.
-When(/^I upload the "([^"]*)" file to the File Manager$/, async function (this: ScenarioWorld, fixtureFile: string) {
+// Longer than the default step timeout: clearing a backlog of leftovers
+// deletes several files before the upload itself.
+When(/^I upload the "([^"]*)" file to the File Manager$/, { timeout: 90000 }, async function (this: ScenarioWorld, fixtureFile: string) {
     const { screen: { page } } = this;
     const filePath = path.join(process.cwd(), "src/features/fixtures", fixtureFile);
     const fl = page.frameLocator("iframe");
 
     await ensureStandardResourceType(fl);
+
+    // Clear leftovers of this fixture (from an earlier run that failed
+    // before its delete step) so the upload keeps its exact name and the
+    // checks below can only match the file uploaded now. Staging-only:
+    // every scenario using this step requires a staging admin.
+    // The listing renders asynchronously after the widget (or a resource
+    // type switch) opens: counting straight away saw an empty folder
+    // (confirmed live 2026-12-09). Best-effort, since a genuinely empty
+    // folder never shows an item.
+    await fl.locator(".ckf-file-item").first().waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+    const leftovers = fl.locator(".ckf-file-item").filter({ hasText: fixtureCopiesPattern(path.basename(fixtureFile)) });
+    while (await leftovers.count() > 0) {
+        const leftover = leftovers.first();
+        const label = ((await leftover.textContent()) ?? "").trim();
+        console.log(`File Manager: deleting leftover test file before upload: ${label}`);
+        const before = await leftovers.count();
+        await deleteFileItem(fl, leftover, label);
+        await waitFor(async () => (await leftovers.count()) < before, { expected: `leftover "${label}" to be removed from the File Manager`, timeout: 10000 });
+    }
+
     await fl.locator("[data-ckf-name='Upload']").click();
 
     const fileInput = fl.locator("input[type='file']");
@@ -153,10 +216,14 @@ When(/^I delete the "([^"]*)" file from the File Manager$/, async function (this
     const { screen: { page } } = this;
     const fl = page.frameLocator("iframe");
 
-    await fl.getByText(fileName, { exact: true }).first().click();
-    await fl.locator("[data-ckf-name='DeleteFiles']").click();
+    const item = fl.locator(".ckf-file-item").filter({ has: fl.getByText(fileName, { exact: true }) }).first();
+    await deleteFileItem(fl, item, fileName);
 
-    const dialog = fl.locator("[role='dialog']");
-    await dialog.waitFor({ state: "visible", timeout: 10000 });
-    await dialog.locator("button", { hasText: "OK" }).click();
+    // Wait for the file to actually leave the listing: image-picker.feature
+    // ends on this step with no follow-up assertion, and the browser closed
+    // before the delete landed, leaving the file behind every run
+    // (confirmed live 2026-12-09).
+    await waitFor(async () => (await fl.getByText(fileName, { exact: true }).count()) === 0, {
+        expected: `File Manager to no longer list "${fileName}" after deleting it`,
+    });
 });

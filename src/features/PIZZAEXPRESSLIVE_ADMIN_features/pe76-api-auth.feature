@@ -1,8 +1,9 @@
 @regression @PE-76
 Feature: PE-76 API authentication and refresh tokens
 
-  PE-76 moves the JWT refresh token config to cookie-based and single_use
-  (gesdinet/jwt-refresh-token-bundle on Symfony 7.4). These call the API
+  PE-76 moves the JWT refresh token config to cookie-based, rotating tokens
+  with a ~20s grace period for a used one (gesdinet/jwt-refresh-token-bundle
+  on Symfony 7.4). These call the API
   directly with the admin test account (API_BASE_URL in the env file), so
   they hold whatever the admin frontend ends up doing with the tokens.
 
@@ -36,16 +37,30 @@ Feature: PE-76 API authentication and refresh tokens
     And the response JSON at "refresh_token" should not equal the remembered "first refresh token"
     And the response should set the "refresh_token" cookie with "HttpOnly, Secure, SameSite=None"
 
-  # PE-76 AUTH-04. single_use: once a refresh token has been used it must be
-  # rejected, whether it is replayed by the original client or by someone
-  # who captured it. Cookies are cleared first so only the replayed token is
-  # sent, not the newer rotated cookie.
-  Scenario: A used refresh token cannot be replayed
+  # PE-76 AUTH-04. Rotation with a short grace period, by design: a used
+  # refresh token keeps working for about 20 seconds after its first use, so
+  # concurrent refreshes (two tabs, a retried request) don't log the user out,
+  # and is rejected after that. Confirmed as intentional by the devs
+  # (2026-12-10), replacing the original single_use expectation of an
+  # immediate 401 (true on Peracto 72, 2026-11-14). Measured on staging
+  # 2026-12-10: immediate replay 200, replay at +30s 401. Cookies are cleared
+  # before each replay so only the old token is sent, not the newer rotated
+  # cookie. If the devs change the window, change the wait here to match.
+  Scenario: A used refresh token still works during its grace period
     When I POST the API path "/auth" with the "admin" user's credentials
     And I remember the response JSON at "refresh_token" as "first refresh token"
     And I POST the API path "/token/refresh" with the remembered "first refresh token" as the JSON field "refresh_token"
     Then the response status should be 200
     When I clear the browser's cookies
     And I POST the API path "/token/refresh" with the remembered "first refresh token" as the JSON field "refresh_token"
-    Then the response status should be 401
+    Then the response status should be 200
 
+  Scenario: A used refresh token is rejected once its grace period has passed
+    When I POST the API path "/auth" with the "admin" user's credentials
+    And I remember the response JSON at "refresh_token" as "first refresh token"
+    And I POST the API path "/token/refresh" with the remembered "first refresh token" as the JSON field "refresh_token"
+    Then the response status should be 200
+    When I wait 30 seconds for a server-side time window to pass
+    And I clear the browser's cookies
+    And I POST the API path "/token/refresh" with the remembered "first refresh token" as the JSON field "refresh_token"
+    Then the response status should be 401

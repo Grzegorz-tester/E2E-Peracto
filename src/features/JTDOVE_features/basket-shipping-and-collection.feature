@@ -17,6 +17,8 @@ Feature: Basket shipping and Click & Collect rules
   # runs out at every branch, swap in another narrowly-stocked product.
 
 
+  # Not on production: staging-only fixture products (narrow-stock, courier).
+  @not-on-production
   Scenario: Each basket line shows its own delivery service
     Given I am on the "test-product" page
     And I wait for the page to settle
@@ -44,6 +46,8 @@ Feature: Basket shipping and Click & Collect rules
     And the "collect at branch section" should not contain the text "Delivered by Courier"
 
 
+  # Not on production: staging-only fixture product (narrow-stock).
+  @not-on-production
   Scenario: Every collection item must come from the one selected branch
     Given I am on the "narrow-stock-product" page
     And I wait for the page to settle
@@ -67,6 +71,8 @@ Feature: Basket shipping and Click & Collect rules
     And the "collect at branch section" should contain the text "Yellow Building Sand"
 
 
+  # Not on production: staging-only fixture product (narrow-stock).
+  @not-on-production
   Scenario: Change Branch only offers branches that stock the whole basket
     Given I am on the "narrow-stock-product" page
     And I wait for the page to settle

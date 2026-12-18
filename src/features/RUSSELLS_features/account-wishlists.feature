@@ -34,7 +34,7 @@ Feature: Account wishlists
     And I am on the "account-wishlists" page
     And I clean up any leftover "qa-" wishlists
 
-    When I click on the "Create Wishlist" button
+    When I click on the "Create Wishlist" button, retrying until the "Wishlist name input" is displayed
     Then the "Create Wishlist submit" should not be enabled
     When I fill in the "Wishlist name input" input field with a unique value, remembering it as "wishlist name a"
     Then the "Create Wishlist submit" should be enabled
@@ -42,8 +42,11 @@ Feature: Account wishlists
     Then I should be redirected to the "account-wishlist-detail" page
     And the "Wishlist name" should contain the remembered "wishlist name a"
 
+    # The list page re-renders after navigation and the first click is
+    # sometimes lost to hydration (2026-12-11 run: no dialog opened), so the
+    # Create clicks retry until the name input appears.
     When I am on the "account-wishlists" page
-    And I click on the "Create Wishlist" button
+    And I click on the "Create Wishlist" button, retrying until the "Wishlist name input" is displayed
     And I fill in the "Wishlist name input" input field with a unique value, remembering it as "wishlist name b"
     And I click on the "Create Wishlist submit" button
     Then I should be redirected to the "account-wishlist-detail" page
@@ -67,7 +70,7 @@ Feature: Account wishlists
     And I am on the "account-wishlists" page
     And I clean up any leftover "qa-" wishlists
 
-    When I click on the "Create Wishlist" button
+    When I click on the "Create Wishlist" button, retrying until the "Wishlist name input" is displayed
     And I fill in the "Wishlist name input" input field with a unique value, remembering it as "wishlist name"
     And I click on the "Create Wishlist submit" button
     Then I should be redirected to the "account-wishlist-detail" page

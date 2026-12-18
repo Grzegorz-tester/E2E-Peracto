@@ -30,6 +30,9 @@ Carbon Admin: the Peracto 3 "Carbon" boilerplate admin. It is the reference tena
 ## Shared Peracto Admin suite (CARBON_ADMIN_SHARED_features)
 Applies to every tenant whose `FEATURE_PATH` includes the shared folder (Carbon, KOOLTECH, Indespension, MIPA, HIB, Insinkerator (+EU), Russells, JTDove, Andy Thornton, Keylite, Lamona, PizzaExpressLive, ...). Tenant notes link here.
 
+**Content-only tenants (`@requires-commerce`, 2026-12-08)**
+- Jigsaw24 Services and Jigsaw24 Media admins have no commerce sections at all (no Products, Orders, Promotions, Locations, Shipping Services or Countries). Every shared scenario and Examples row that needs one carries `@requires-commerce` (whole files: product-filtering, product-management, product-variant-management, products-export, order-filtering, image-picker (Category-only), address-book-management (addresses only serve checkout; Media 422s every new user's first address)). Content-only tenants add it to `EXCLUDE_TAGS`; nobody else excludes it, so their runs are unchanged (dry-run counts identical before and after for Carbon, Benchmarx and KOOLTECH). Tag any new commerce-only shared scenario the same way.
+
 **Before calling it a site bug or a race**
 - Required fields silently block Save: one unfilled required field = no toast, no error banner, often no request, just inline "is a required field" text. Tenants add their own custom required fields (MIPA Add User "Account Number"; Keylite variant Nav SKU/Nav Product Name; KOOLTECH's three Yes/No attributes on products). Dump the form's input/select testids and diff against what the scenario fills, or read the console "Form Error: {...}" warning. Fix with `... input field with a unique value if present` / `I select the "X" option from the "Y" react-select if present`, mapped in that tenant's config only.
 - A 422 naming an attribute/option is usually such an unfilled field (KOOLTECH "site bug" RETRACTED 2026-09-15); only call it tenant data corruption after checking (MIPA's "Default" Attribute Set 422 was genuinely broken data).
@@ -61,7 +64,7 @@ Applies to every tenant whose `FEATURE_PATH` includes the shared folder (Carbon,
 
 **Tags and per-tenant opt-outs**
 - Every write scenario: `@mutates-admin-data` + `Given I require a staging admin for this scenario` (excluded and refused on `_PROD`). Don't promote real-write scenarios lacking both.
-- `EXCLUDE_TAGS` in the tenant env (space-separated, `src/index.ts`) opts out of whole tagged Examples blocks/features. As of 2026-10-24: `@user-groups` (Andy Thornton, Lamona), `@product-variants` + `@requires-product-export` (Lamona), `@requires-redirects` (Indespension), `@requires-shipping-services` (HIB), `@requires-active-promotions` (AT and HIB prod). Use only when SOME tenants lack it, and verify absence live (nav testid dump) first.
+- `EXCLUDE_TAGS` in the tenant env (space-separated, `src/index.ts`) opts out of whole tagged Examples blocks/features. As of 2026-10-24: `@user-groups` (Andy Thornton, Lamona), `@product-variants` + `@requires-product-export` (Lamona), `@requires-redirects` (Indespension), `@requires-shipping-services` (HIB), `@requires-active-promotions` (AT and HIB prod). 2026-12-10: `@requires-locations`, `@requires-categories`, `@requires-elements` added for tenants whose lists are empty (PizzaExpress Live admin excludes them plus orders/promotions/shipping services). `@creates-products` (product-management + product-variant-management features) is for tenants whose catalogue is synced from elsewhere and only viewed in Peracto (PizzaExpress Live, Spektrix). Use only when SOME tenants lack it, and verify absence live (nav testid dump) first.
 - Tenant-only extras go in `src/features/<PROJECT>_ADMIN_features/`, never the shared folder.
 
 **Promoting to the shared suite**
@@ -93,3 +96,7 @@ Coverage: `src/features/CARBON_ADMIN_features/peracto-upgrade.feature` (73 scena
 - New tenant: copy `pages.json` + all `mappings/*.json` from this folder (not a customised tenant), then fix gaps found on the first live run.
 
 _Last reviewed: 2026-11-25. Sources: memory notes + feature file comments._
+
+## File Manager leftovers (2026-12-09)
+- CKFinder never overwrites on upload: a second `x.png` becomes `x(1).png`. One leftover fixture made every later upload a numbered copy, and the upload/"should list"/delete steps matched the STALE file (false passes, then a 20s delete timeout on Insinkerator staging). image-picker.feature also leaked its upload every run, because the browser closed before its final delete landed.
+- `file-manager.ts` now deletes every copy of the fixture before uploading (logged as "deleting leftover test file"), waits for the listing to render first (it loads asynchronously), retries the file selection until Delete appears, and waits until a deleted file has left the listing. Verified on Insinkerator and Carbon staging (Carbon had leftovers from 2026-09-18 and 2026-11-25).

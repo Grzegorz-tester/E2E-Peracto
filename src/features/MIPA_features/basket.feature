@@ -36,8 +36,8 @@ Feature: Basket page
     And I wait for the page to settle
     When I fill in the "Quantity selector" input field with "3"
     And I click on the "Update" button
-    Then the "product's total price" should contain the text "36.69"
-    And the "order total price" should contain the text "36.69"
+    Then the "product's total price" should contain the text "38.49"
+    And the "order total price" should contain the text "38.49"
 
 
   # 2026-11-22: "Removing a product empties the basket" removed, both promo code scenarios below end with Remove items -> no items message.
@@ -52,8 +52,8 @@ Feature: Basket page
   # velstar-test-1-percent), code VELSTARTEST1, 1% off everything, no
   # conditions, 999999 uses (per email too) so repeated runs never exhaust
   # it. The scenario only applies it in the basket - no order is placed.
-  # Confirmed live: 1% of £12.23 shows as a £0.13 discount (the site rounds
-  # the discount UP), total £12.10.
+  # Confirmed live: 1% of £12.83 (was £12.23 until 2026-12-09) shows as a £0.13 discount (the site rounds
+  # the discount UP), total £12.70.
   # If this starts failing with "not a valid promo code", check promotion 17
   # still exists and is Active in the staging admin before suspecting the
   # storefront - it's shared staging data anyone could edit.
@@ -86,6 +86,6 @@ Feature: Basket page
     And I click on the "Apply promo code" button
     Then the "applied promo code tag" should contain the text "VELSTARTEST1"
     And the "total discount" should contain the text "0.13"
-    And the "basket summary total" should contain the text "12.10"
+    And the "basket summary total" should contain the text "12.70"
     When I click on the "Remove items" element
     Then the "no items message" should be displayed

@@ -1,0 +1,4 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues).",
+  "Exporting Products downloads a real product CSV": "Products export never downloads (GET /export/product.csv returns 500) on staging, release and live. The Project Manager decided on 2026-12-14 not to fix it, so this failure is expected and not a regression."
+}

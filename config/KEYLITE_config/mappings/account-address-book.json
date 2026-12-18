@@ -11,5 +11,7 @@
   "Address City": "[data-testid='checkout-address-form__city']",
   "Address County": "[data-testid='checkout-address-form__county']",
   "Address Postcode": "[data-testid='checkout-address-form__postcode']",
-  "Save Address": "text=Save Address"
+  "Save Address": "text=Save Address",
+  "address cards": "div:has(> div > [data-testid='address-book-address__name'])",
+  "Confirm delete": "[data-testid='address-book-address-delete-address__yes-button']"
 }

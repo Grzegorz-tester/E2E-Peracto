@@ -6,7 +6,8 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 
 ## Environments
 - `env/INSINKERATOR_ADMIN_STAGING.env` -> `https://staging-peracto.insinkerator.work` (staging, free rein, `@mutates-admin-data` runs). Host live-verified when scaffolded (2026-08-25).
-- `env/INSINKERATOR_ADMIN_PROD.env` -> `https://peracto.insinkerator.co.uk/` (production: strictly read-only, write scenarios excluded and guarded).
+- `env/INSINKERATOR_ADMIN_PROD.env` -> `https://peracto.insinkerator.co.uk/` (production: strictly read-only, write scenarios excluded and guarded). Excludes `@requires-product-variants`: production has 0 product variants (169 products; API checked 2026-12-10) and nothing can be seeded, same as EU production. 2026-12-10 prod run: 63/64, the only red was that SKU filter; Form Fields first-item passed only on retry.
+- `env/INSINKERATOR_ADMIN_RELEASE.env` -> `https://2-1-0-peracto.insinkerator.work` (release branch, treated as staging; API `2-1-0-api`). Same `insinkerator_admin` slug as staging: the release account was moved to the rotated password 2026-12-08 (before that every login timed out). First full run 2026-12-08 16:49: 94/96.
 - Staging `FEATURE_PATH` also globs `src/features/INSINKERATOR_ADMIN_features/**`, which is an empty folder (its duplicate bespoke copies were deleted in the 2026-09-10 cleanup). Harmless; add tenant-only scenarios there if ever needed.
 
 ## Test accounts and data
@@ -21,15 +22,20 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
   - The edit scenarios rename and then restore these, so a mid-scenario failure can leave a fixture renamed; check names if one goes missing.
 
 ## Known site defects (expected red)
-- Attribute Group and Attribute Set saves are rejected (confirmed live 2026-11-10 via the network response): `PUT staging-api.insinkerator.work/attribute-groups/1` (and `/attribute-sets/1`) returns 400 "The type of the "id" attribute must be "int", "string" given." The admin sends `"id": "/attribute-groups/1"` (an IRI string). No error toast is shown, so the test only sees the success toast missing. Same defect as Keylite admin 2-0-1. Both "Editing an Attribute Group/Set's name" scenarios are expected red until a dev fix.
+- Attribute Group and Attribute Set saves are rejected (confirmed live 2026-11-10 via the network response): `PUT staging-api.insinkerator.work/attribute-groups/1` (and `/attribute-sets/1`) returns 400 "The type of the "id" attribute must be "int", "string" given." The admin sends `"id": "/attribute-groups/1"` (an IRI string). No error toast is shown, so the test only sees the success toast missing. Same defect as Keylite admin 2-0-1. Both "Editing an Attribute Group/Set's name" scenarios are expected red until a dev fix. UPDATE 2026-12-09: both passed on staging (95/96 run), so it looks fixed there too; drop this entry if it stays green.
+
+- Release 2-1-0 only: running any task fails. `GET 2-1-0-api.insinkerator.work/tasks/<name>/run` returns 500 "Internal Server Error" and the admin shows "There was a problem when attempting to run the product_indexer task." Staging returns 200 for the same call (confirmed live 2026-12-08). The EU release 1-2-0 has the same defect. "Every task's play button ..." in tasks.feature is expected red on release until a dev fix.
+- The Attribute Group/Set save 400 above did not reproduce on release 2-1-0 (both edit scenarios passed 2026-12-08).
 
 ## Quirks and gotchas (tenant-specific)
+- 2026-12-08 release run: "Editing an Attribute's label" failed once because All Attributes rendered "No results found" with no filters set, while the API had 94 attributes. It passed on two reruns, so treat it as transient; if it recurs, check the `/attributes` response in the network log.
 - Tasks: every task triggers successfully regardless of Active/Inactive status (confirmed 2026-08-31), unlike MIPA.
 - Direct deep-link to `/tasks` renders an empty list (SPA not hydrating on fresh load; Insinkerator and Carbon, 2026-08-31). Always reach it via the sidebar.
 - The "trigger every task" step needed a 120000ms step timeout; first seen here (12 rows exceeded the 20000ms `SCRIPT_TIMEOUT`, 2026-08-31).
 - The storefront's WAF also blocks the runner on staging and prod; if an admin run starts showing "BLOCKED BY SITE FIREWALL", the same allowlisting-via-AM fix applies (not yet seen on admin in the sources).
 
 - Staging is very slow at times (2026-11-10): login page timing out at 60s, lists such as Locations and Variants showing the spinner for 30s+ before "No results". A batch of login timeouts or retried passes in one run is the server, not the tests.
+- 2026-12-09 staging run 95/96: the only red was the File Manager image delete timing out, a test-side bug fixed the same day (see `config/CARBON_ADMIN_config/NOTES.md`).
 - File Manager (CKFinder) opens on a tenant-specific "3D Models" resource type that only accepts `.glb`, so `.txt`/`.png` uploads failed "0 of 1" (confirmed live 2026-11-11; looked like slowness for two runs). `file-manager.ts` now switches to "Files" when the File Manager opens on anything other than Files/Images.
 - The new-Element editor route `/content/edit/element/` needed its own `content-element-new` entry in pages.json (added 2026-11-10); `elements.json` now maps "Create New Element".
 

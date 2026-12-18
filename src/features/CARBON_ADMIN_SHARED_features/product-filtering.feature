@@ -1,4 +1,4 @@
-@regression
+@regression @requires-commerce
 Feature: Filtering Products By Name Or SKU
 
   # Shared Peracto Admin boilerplate (per CLAUDE.md: KOOL, Indespension,

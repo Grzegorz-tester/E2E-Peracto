@@ -47,4 +47,4 @@ Feature: Payment on Account purchase flow
     And the "basket header title" should contain the text "Thank you for your order"
     And the "order reference" should be displayed
     And the "order confirmation email" should contain the "logged in" user's email
-    And the "order total price" should contain the text "30.76"
+    And the "order total price" should contain the text "31.36"

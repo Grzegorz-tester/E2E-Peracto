@@ -1,3 +1,5 @@
+# Not on production: its VELSTAR* promotion fixtures exist on staging only.
+@not-on-production
 @regression
 Feature: Promotions
 
@@ -131,11 +133,12 @@ Feature: Promotions
 
 
   # Entered percentage first, fixed second, yet the fixed (priority 1)
-  # applies first: £56.98 - £10 = £46.98, then 10% = £4.70, so £14.70 off.
-  # Applying in entry order would give £15.70. Tied to the plywood's £56.98
-  # staging price.
+  # applies first: £10 off, then 10% of what's left. Applying in entry order
+  # would discount exactly £1 more. The plywood's price is read live, e.g.
+  # £56.98 -> £10 + £4.70 = £14.70 off (not £15.70).
   Scenario: Promotion priority decides the order discounts are applied in
-    When I click on the "DELIVERY" button
+    When I remember the price in "product price" as "unit price"
+    And I click on the "DELIVERY" button
     Then the "added to basket drawer" should be displayed within "15" seconds
     When I am on the "basket" page
     And I wait for the page to settle
@@ -147,8 +150,8 @@ Feature: Promotions
     And I fill in the "Promo code input" input field with "VELSTARPRIOFIXED"
     And I click on the "Apply promo code" button
     Then the "applied promotions" should contain the text "Velstar priority fixed applied"
-    And the "basket sub total" should contain the text "£56.98"
-    And the "basket discount" should contain the text "£14.70"
+    And the price in "basket sub total" should equal the remembered "unit price"
+    And the discount in "basket discount" should equal £10 off the remembered "unit price" and then 10% off the rest
 
 
   Scenario: A per-email limited promotion still works for a new customer

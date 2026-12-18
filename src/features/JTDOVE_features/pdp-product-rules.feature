@@ -7,6 +7,8 @@ Feature: Product page quantity rules, timber lengths, multibuy and branch stock
   # multibuy-product, narrow-stock-product).
 
 
+  # Not on production: this product is enquiry-only there (ENQUIRE NOW, no quantity or basket), 2026-12-17.
+  @not-on-production
   Scenario: A minimum order quantity is shown, pre-filled and enforced
     Given I am on the "min-qty-product" page
     And I wait for the page to settle
@@ -17,6 +19,8 @@ Feature: Product page quantity rules, timber lengths, multibuy and branch stock
     And the price in "PDP total price" should equal the remembered "unit price" times 12
 
 
+  # Not on production: this product is enquiry-only there (ENQUIRE NOW, no quantity or basket), 2026-12-17.
+  @not-on-production
   Scenario: A pack-size product only steps in its multiples
     Given I am on the "multiples-product" page
     And I wait for the page to settle
@@ -38,6 +42,8 @@ Feature: Product page quantity rules, timber lengths, multibuy and branch stock
     Then the "PDP add to basket panel" should contain the text "You are ordering a total of: 9.00m"
 
 
+  # Not on production: staging-only fixture product (multibuy).
+  @not-on-production
   Scenario: Multibuy deals show on eligible products only
     Given I am on the "multibuy-product" page
     And I wait for the page to settle
@@ -49,6 +55,8 @@ Feature: Product page quantity rules, timber lengths, multibuy and branch stock
     Then the "PDP add to basket panel" should not contain the text "Multibuy deals"
 
 
+  # Not on production: staging-only fixture product (narrow-stock).
+  @not-on-production
   Scenario: Branches without stock can't be picked for Click & Collect
     Given I am on the "narrow-stock-product" page
     And I wait for the page to settle

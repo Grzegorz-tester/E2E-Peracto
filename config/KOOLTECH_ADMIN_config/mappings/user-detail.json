@@ -4,5 +4,6 @@
   "User Email": "[data-testid='email']",
   "Save": "[data-testid='save-form']",
   "Delete User": "//*[(self::a or self::button) and text()='Delete User' and not(@data-testid)]",
-  "Confirm Delete User": "[data-testid='button-action_delete-user']"
+  "Confirm Delete User": "[data-testid='button-action_delete-user']",
+  "F Gas Certificate Approved": "[data-testid='checkbox-user.fgascertificateapproved']"
 }

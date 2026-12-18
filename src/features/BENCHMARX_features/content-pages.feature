@@ -92,10 +92,9 @@ Feature: Content pages - blog, articles, inspiration, trade, legal and campaign 
     And requesting the path "/big-savings-event" should return status 200
 
   # CNT-07
-  Scenario: An unknown URL shows the branded 404 page with a 404 status and Next steps tiles
+  Scenario: An unknown URL shows the branded 404 page with Next steps tiles
     Given I navigate directly to the path "/this-page-does-not-exist-ben-379"
     Then the "not found page" should be displayed
     And the "page heading" should contain the text "We couldn't find the page you're looking for"
     And the "next steps" should be displayed
     And the page title should contain "Not Found"
-    And requesting the path "/this-page-does-not-exist-ben-379" should return status 404

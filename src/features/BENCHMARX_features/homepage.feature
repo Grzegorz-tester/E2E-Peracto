@@ -8,10 +8,12 @@ Feature: Homepage
   # hardcoded absolute links to www.benchmarxkitchens.co.uk (live) in the
   # CMS on staging too, so only first-party relative links are clicked.
 
-  # HP-01
+  # HP-01. The hero copy is CMS content that differs per environment (live on
+  # 2026-12-10: "Your kitchen starts with a conversation"), so only its
+  # presence is asserted.
   Scenario: The homepage hero renders and its content links resolve
     Given I am on the "home" page
-    Then the "page heading" should contain the text "A kitchen for every style and budget"
+    Then the "page heading" should be displayed
     And the "content page" should be displayed
     And the "first content image" should be displayed
     And the "first content image" image should return a 200 OK response with content-type "image/"
@@ -20,7 +22,9 @@ Feature: Homepage
   # HP-02 and PLP-07. One "Browse" button: the other three are the same
   # component, and their hrefs are already resolved by HP-01's content links
   # check. Also covers the range landing page (was a separate six-range
-  # outline in shop-plp.feature until 2026-11-22).
+  # outline in shop-plp.feature until 2026-11-22). Not on production: live's
+  # homepage has no "Browse by type" buttons (checked 2026-12-10).
+  @not-on-production
   Scenario: The "Browse Shaker" button opens the Shaker range listing
     Given I am on the "home" page
     And I wait for the page to settle

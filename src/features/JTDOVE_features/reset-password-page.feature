@@ -25,7 +25,8 @@ Feature: Resetting the password
   # should receive an email shortly...", in reset-password-form__success
   # (the mapping had reset-password-form__success-text, which JT Dove doesn't
   # render). Uses a Velstar-owned address so no real customer is emailed.
-  @smoke
+  # Not on production: sends a real reset email from production.
+  @smoke @not-on-production
   Scenario: Requesting a reset link confirms the request was sent
     Given I am on the "reset-password" page
     And I wait for the page to settle

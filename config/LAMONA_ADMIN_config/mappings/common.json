@@ -65,5 +65,14 @@
   "Redirects": "[data-testid='nav-configuration-redirects']",
   "Shipping Services": "[data-testid='nav-configuration-shipping-services']",
   "Tasks": "[data-testid='nav-configuration-tasks']",
-  "Countries": "[data-testid='nav-configuration-countries']"
+  "Countries": "[data-testid='nav-configuration-countries']",
+  "Filters toggle": "[data-testid='filter-button']",
+  "Name filter option": "[data-testid='filter-option-name']",
+  "Email filter option": "[data-testid='filter-option-email']",
+  "Heading filter option": "[data-testid='filter-option-heading']",
+  "SKU filter option": "[data-testid='filter-option-sku']",
+  "Code filter option": "[data-testid='filter-option-code']",
+  "Label filter option": "[data-testid='filter-option-label']",
+  "From Path filter option": "[data-testid='filter-option-from-path']",
+  "Service Name filter option": "[data-testid='filter-option-service-name']"
 }

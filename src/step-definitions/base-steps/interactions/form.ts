@@ -393,14 +393,29 @@ When(/^I select the "([^"]*)" option from the "([^"]*)" listbox$/, { timeout: 45
     // signal (the listbox actually opening) rather than a fixed sleep.
     const listbox = page.locator("[role='listbox']:visible").last();
     const listOptions = listbox.locator("[role='option']");
-    await trigger.click();
+    // A covered trigger (see the keyboard fallback below) makes click() wait
+    // out its whole actionability timeout, so the clicks are capped and
+    // their failure left to the "did the listbox open" checks.
+    await trigger.click({ timeout: 8000 }).catch(() => undefined);
     const openedFirstTry = await listOptions.first()
         .waitFor({ state: "visible", timeout: 5000 })
         .then(() => true)
         .catch(() => false);
     if (!openedFirstTry) {
-        await trigger.click();
-        await listOptions.first().waitFor({ state: "visible", timeout: 15000 });
+        await trigger.click({ timeout: 8000 }).catch(() => undefined);
+        const openedSecondTry = await listOptions.first()
+            .waitFor({ state: "visible", timeout: 7000 })
+            .then(() => true)
+            .catch(() => false);
+        // Keylite's blinds configurator: the "Product Size" combobox sits
+        // under the PDP's sticky gallery panel, so every real mouse click
+        // lands on the gallery instead (confirmed live 2026-12-17). Radix
+        // opens the same listbox from the keyboard, which needs no hit-test.
+        if (!openedSecondTry) {
+            await trigger.focus();
+            await page.keyboard.press("Enter");
+            await listOptions.first().waitFor({ state: "visible", timeout: 8000 });
+        }
     }
 
     if (option === "last") {
@@ -892,3 +907,30 @@ When(/^I fill in the "([^"]*)" date input field with the date (\d+) days from to
     await page.waitForSelector(elementIdentifier, {state: "visible", timeout: 15000});
     await page.fill(elementIdentifier, date);
 });
+
+// For a list whose filter fields can each be hidden behind a column picker
+// (Peracto Admin's "Filters" button, a checkbox per field). CONFIRMED live on
+// KOOLTECH admin staging and production (2026-12-17): Pages' Name and
+// Articles' Heading filters start hidden there, while other tenants and other
+// lists show them by default. Does nothing when the field is already shown.
+// The picker's choice is kept only in the browser's localStorage (no request
+// is sent, and a fresh browser starts hidden again), so it's safe on a
+// read-only production admin.
+When(
+    /^I make sure the "([^"]*)" is shown, ticking the "([^"]*)" in the "([^"]*)" if needed$/,
+    async function (this: ScenarioWorld, fieldKey: ElementKey, optionKey: ElementKey, toggleKey: ElementKey) {
+        const { screen: { page }, globalConfig } = this;
+        const field = page.locator(getElementLocator(page, fieldKey, globalConfig)).first();
+        // A shown field renders with the list itself, so a short wait is enough.
+        if (await field.waitFor({ state: "visible", timeout: 5000 }).then(() => true, () => false)) return;
+
+        const toggle = page.locator(getElementLocator(page, toggleKey, globalConfig)).first();
+        const option = page.locator(getElementLocator(page, optionKey, globalConfig)).first();
+        await toggle.click();
+        await option.check({ timeout: 10000 });
+        await toggle.click();
+        await field.waitFor({ state: "visible", timeout: 10000 }).catch(() => {
+            throw new Error(`"${fieldKey}" still isn't shown after ticking "${optionKey}" in "${toggleKey}".`);
+        });
+    }
+);

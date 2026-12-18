@@ -9,6 +9,7 @@ import { env } from '../../env/parseEnv';
 import { World, IWorldOptions, setWorldConstructor } from "@cucumber/cucumber";
 import { GlobalConfig, GlobalVariables } from '../../env/global';
 import { loadGlobalConfig } from '../../env/loadGlobalConfig';
+import { NetworkLog, networkLogPattern } from '../support-functions/network-log';
 
 export type Screen = {
     browser: Browser;
@@ -20,6 +21,10 @@ export class ScenarioWorld extends World {
     globalConfig: GlobalConfig;
     globalVariables: GlobalVariables;
     screen!: Screen;
+    // Set when NETWORK_LOG_URL_PATTERN is (see network-log.ts); the After hook
+    // attaches it on failure. currentStep is kept up to date by BeforeStep.
+    networkLog?: NetworkLog;
+    currentStep = '';
 
     constructor(options: IWorldOptions) {
         super(options);
@@ -59,6 +64,12 @@ export class ScenarioWorld extends World {
                 (url) => blockedHosts.some((host) => url.hostname.includes(host)),
                 (route) => route.abort()
             );
+        }
+
+        const logPattern = networkLogPattern(env('NETWORK_LOG_URL_PATTERN', ''));
+        if (logPattern) {
+            this.networkLog = new NetworkLog(logPattern, () => this.currentStep);
+            this.networkLog.attachTo(context);
         }
 
         const page = await context.newPage();

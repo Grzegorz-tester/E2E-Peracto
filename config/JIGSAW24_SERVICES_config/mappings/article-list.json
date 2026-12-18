@@ -1,0 +1,10 @@
+{
+  "page heading": "h1 >> visible=true",
+  "article cards": "[data-testid='article-list'] [data-testid='Article']",
+  "article card titles": "[data-testid='article-list']",
+  "first article card title": "[data-testid='Article__title-link'] >> nth=0",
+  "pagination": "[data-testid='pagination']",
+  "pagination text": "[data-testid='pagination__text']",
+  "pagination next": "[data-testid='pagination__next']",
+  "pagination previous": "[data-testid='pagination__previous']"
+}

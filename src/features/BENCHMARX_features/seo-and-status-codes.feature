@@ -10,8 +10,8 @@ Feature: SEO output and HTTP status codes
   # a meta description, a canonical pointing at the page itself on the host
   # under test, og:title and parseable JSON-LD.
   #
-  # CONFIRMED 2026-11-11: next-15 returns HTTP 200 for /kitchens/does-not-exist
-  # (staging: 404). A soft 404 gets indexed by search engines.
+  # 404 status codes (soft 404s) are deliberately not asserted: out of scope
+  # for this suite (user decision 2026-12-09).
   #
   # Staging's robots.txt is "Disallow: /" (correct for a non-production
   # host), so SEO-03 checks it isn't accidentally opened up on the feature
@@ -56,8 +56,6 @@ Feature: SEO output and HTTP status codes
       | A branch page            | /branches/leeds                        | 200    |
       | A blog page 2            | /articles/blog?page=2                  | 200    |
       | A search                 | /search?q=oak                          | 200    |
-      | An unknown article       | /article/does-not-exist-ben-379        | 404    |
-      | An unknown kitchen range | /kitchen-ranges/does-not-exist-ben-379 | 404    |
 
   # SEO-01: the 404 page is noindex.
   Scenario: The 404 page is marked noindex

@@ -1,3 +1,5 @@
+# Not on production: relies on the staging credit account's 15+ fixture lists.
+@not-on-production
 @regression
 Feature: Wishlists (My Lists) pagination and limits
 

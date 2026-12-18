@@ -116,13 +116,24 @@ When(
     } = this;
 
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    // 15s, not 8s: on a slow staging admin a non-empty list can take longer
+    // than 8s to render its first row, and the click was then silently
+    // skipped (IE EU admin staging 2026-12-07, attribute group edit).
     const appeared = await page
-      .waitForSelector(elementIdentifier, { state: "visible", timeout: 8000 })
+      .waitForSelector(elementIdentifier, { state: "visible", timeout: 15000 })
       .then(() => true)
       .catch(() => false);
 
     if (appeared) {
+      const urlBefore = page.url();
       await clickElement(page, elementIdentifier, { timeout: 15000 });
+      // Most uses click a list row that opens a detail page. The next step
+      // resolves its selector from the CURRENT URL, so give a client-side
+      // route change a moment to land first; a click that doesn't navigate
+      // just costs this short wait.
+      await page
+        .waitForURL((url) => url.toString() !== urlBefore, { timeout: 5000 })
+        .catch(() => undefined);
     }
   }
 );
@@ -651,5 +662,19 @@ When(
       throw new Error(`Expected exactly one "${rowKey}" containing "${remembered}", found ${count} - refusing to guess which to act on.`);
     }
     await row.locator(getElementLocator(page, elementKey, globalConfig)).first().click();
+  }
+);
+
+// For content that only renders once it enters the viewport (lazy-loaded
+// carousels, recommendation blocks). CONFIRMED live on JT Dove production
+// (2026-12-17): the PDP's related-products wrapper is in the DOM at once,
+// but its cards only load after it is scrolled into view, so a test that
+// never scrolls waits on cards that will never appear.
+When(
+  /^I scroll the "([^"]*)" into view$/,
+  async function (this: ScenarioWorld, elementKey: ElementKey) {
+    const { screen: { page }, globalConfig } = this;
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    await page.locator(elementIdentifier).first().scrollIntoViewIfNeeded({ timeout: 15000 });
   }
 );

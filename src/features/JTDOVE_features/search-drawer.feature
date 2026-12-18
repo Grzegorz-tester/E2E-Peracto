@@ -108,10 +108,13 @@ Feature: Header search
     Given I navigate directly to the path "/search?q=plywood"
     And I wait for the page to settle
     And I remember the text of "PLP first product card title" as "first page product"
+    # Compared with page 1 rather than a fixed total: staging had 38 plywood
+    # results and production 40 (2026-12-17).
+    And I remember the text of "PLP hit count" as "page 1 hit count"
     When I navigate directly to the path "/search?q=plywood&page=2"
     And I wait for the page to settle
     Then the "category page title" should contain the text "plywood"
-    And the "PLP hit count" should contain the text "of 38 products"
+    And the "PLP hit count" text should equal the remembered "page 1 hit count"
     And the "PLP first product card title" text should not equal the remembered "first page product"
 
 

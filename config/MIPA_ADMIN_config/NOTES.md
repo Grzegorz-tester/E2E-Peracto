@@ -15,7 +15,7 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 ## Test accounts and data
 - `users.json`: `admin`. `.env`: `MIPA_ADMIN_ADMIN_EMAIL/_PASSWORD` (`PROJECT=mipa_admin`). Restored after the 2026-09-16 `.env` wipe and login-checked 2026-10-22.
 - The admin login maps to real Business Central customer number `AAA01` (used by the Get Prices harness).
-- Test Harness Send Order uses Order ID 1 (generic seed order present on staging and release). Order 175 exists only on staging.
+- Test Harness Send Order uses Order ID 216 on staging (since 2026-12-09; Order ID 1 now 500s). A release env would need its own order ID.
 - **Fixture, do not delete:** promotion id 17 "Velstar Test 1% Off" (code `VELSTARTEST1`), created 2026-09-25 for the storefront basket scenario. See `config/MIPA_config/NOTES.md`.
 - "Peracto Support" is a protected system UserAdmin: the API refuses to add addresses to it.
 - Every order in staging shares the same test email, so email filtering never narrows the row count (expected).
@@ -37,6 +37,8 @@ Shared Peracto Admin quirks: see config/CARBON_ADMIN_config/NOTES.md
 - Bespoke tabs (only here): Product Restrictions (per-SKU/per-account table, rows have no detail link; export covered, Import deliberately not), and Test Harnesses (live calls to MIPA's Business Central ERP).
 - Test Harnesses: Get Product/Prices/Invoices/Customer/Account Balance/Sales Orders are read-only. Send Order WRITES a real order to BC (unique `qa-<timestamp>` reference each time; BC's "No." field max 20 chars; duplicate reference correctly rejected). Import Payment covers only the rejection path (invalid Payment Type "CARD"), because a successful import writes an unreversible ledger record.
 - Get Customer, Get Invoices, Get Account Balance and Get Sales Orders look the customer up by the admin login's email.
+- 2026-12-07 staging: every Test Harness call returns `{"error":{"code":"NoEnvironment","message":"Environment does not exist."}}` from Business Central (some runs show "(could not read text)" for the same calls). The BC environment the staging backend points at no longer exists or was renamed: server config, not test-fixable. All 8 harness scenarios stay red until a MIPA dev repoints it. Reconfirmed on a single read-only rerun the same evening.
+- 2026-12-09 staging regression (105/108, 1 passed only on retry): the 6 read-only harnesses and Import Payment rejection pass again (BC environment back). Send Order was red because Order ID 1 (old seed order) now gets an instant 500 from `POST /test-harness/send-ecommerce-order`, even with a fresh reference and although order 1 still exists. The user's manual send with Order ID 216 (a Velstar Test order by the test account) worked; the feature now uses 216 and both scenarios pass (verified same day). Not a site defect worth raising.
 
 ## Coverage and gaps
 - Shared suite plus Product Restrictions, the 8 Test Harness pages and content known issues.

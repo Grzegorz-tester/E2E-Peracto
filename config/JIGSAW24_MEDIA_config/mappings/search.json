@@ -1,0 +1,8 @@
+{
+  "search results page": "[data-testid='search-page']",
+  "search results heading": "[data-testid='search-page'] h2",
+  "search result titles": "[data-testid='search-page'] [data-testid='search__hits'] h3",
+  "first search result": "[data-testid='search-page'] [data-testid='search__hits'] a:has(h3) >> nth=0",
+  "first search result title": "[data-testid='search-page'] [data-testid='search__hits'] h3 >> nth=0",
+  "no results message": "[data-testid='search-page'] p:has-text('Sorry, no results')"
+}

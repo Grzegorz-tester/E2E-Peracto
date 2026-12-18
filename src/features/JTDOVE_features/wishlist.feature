@@ -138,6 +138,8 @@ Feature: Wishlists (My Lists)
     Then the "Wishlist names" should not contain the remembered "new list name"
 
 
+  # Not on production: opens staging wishlist id 26.
+  @not-on-production
   Scenario: A wishlist can be added to the basket
     Given I navigate directly to the path "/account/wishlists/26"
     And I wait for the page to settle
@@ -161,6 +163,8 @@ Feature: Wishlists (My Lists)
   # confirmation, so the customer can't tell it worked. Its footer CLOSE
   # button is also a submit button and doesn't close the dialog (only the X
   # does). Expected to stay red until the dialog confirms and closes.
+  # Not on production: sends a real share email from production.
+  @not-on-production
   Scenario: A wishlist can be shared with a valid email address
     Given I am on the "account-wishlist" page
     And I wait for the page to settle

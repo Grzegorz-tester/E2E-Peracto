@@ -32,7 +32,7 @@ Feature: Quick Order - CSV Upload
     When I upload the "mipa-quick-order-valid-and-invalid-skus.csv" file to the "CSV file input" input
     Then the "CSV upload error banner" should contain the text "INVALID-SKU-999999"
     And the "basket item" should be displayed
-    And the "order total price" should contain the text "24.46"
+    And the "order total price" should contain the text "25.66"
 
 
   Scenario: Upload a CSV with multiple valid SKUs loads them all into the basket

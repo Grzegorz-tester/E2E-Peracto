@@ -76,6 +76,19 @@ Feature: User Group Business Rules
       | gas page     |
       | gas-pdp-prod |
 
+  # "quotes user 2" moved to the Credit With F Gas group (found 2026-12-16),
+  # which is allowed to buy F-Gas products, so it shows the unlocked path that
+  # no test account could reach before. Staging only: the production account
+  # hasn't been checked.
+  @not-on-production
+  Scenario: An F-Gas registered account sees no warning and can add a gas product to basket
+    Given I am navigating the page as a "quotes user 2" user
+    And I am on the "gas-pdp" page
+    And I click on the "Accept cookies" button if present
+    Then the "F-Gas registration warning" should not be displayed
+    And the "PDP add to basket" should be enabled
+    And the "product price" should be displayed
+
   # Confirmed live: this project's two test accounts differ in exactly this
   # way - "logged in" (a staff/quote-builder-capable account) sees an
   # Invoices link in its account menu, "quotes user 2" (a plain trade
@@ -91,12 +104,26 @@ Feature: User Group Business Rules
     And I click on the "Accept cookies" button if present
     Then the "Invoices menu item" should be displayed
 
-  # NEEDS CONFIRMATION (2026-10-24): the "quotes user 2" account now sees
-  # Invoices on BOTH staging and production, so either the site rule changed
-  # or the account's type did. Expected red until QA confirms which.
-  @smoke
+  # "plain trade" is a staging account in the Cash Without F Gas group (no
+  # invoice permission), created 2026-12-16. "quotes user 2" was used before,
+  # but it moved to Credit With F Gas, which correctly shows Invoices. There
+  # is no plain trade account on production yet, so this runs off prod only.
+  @smoke @not-on-production
   Scenario: The Invoices account menu link is not visible for a plain trade account
-    Given I am navigating the page as a "quotes user 2" user
+    Given I am navigating the page as a "plain trade" user
     And I am on the "account" page
     And I click on the "Accept cookies" button if present
     Then the "Invoices menu item" should not be displayed
+
+
+  # The plain trade account (Cash Without F Gas) has no Quote Builder or
+  # Invoices menu items. Typing their addresses directly doesn't get round
+  # that: staff quotes sends it back to the dashboard, and Invoices shows a
+  # no-permission message instead of any invoices.
+  @not-on-production
+  Scenario: A plain trade account can't reach staff quotes or invoices by typing their address
+    Given I am navigating the page as a "plain trade" user
+    When I navigate directly to the path "/account/staff-quotes"
+    Then I should eventually be redirected to the "account" page
+    When I navigate directly to the path "/account/invoices"
+    Then the "invoices section" should contain the text "You don't have permission to view invoices"

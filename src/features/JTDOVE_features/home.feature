@@ -11,8 +11,17 @@ Feature: Home page
     And I wait for the page to settle
     Then the "USP bar" should be displayed
     And the "Popular Categories heading" should be displayed
-    And the "Shop Categories heading" should be displayed
     And the "newsletter form" should be displayed
+
+
+  # Production's home page has no Shop Categories block, no Special Offers
+  # tile and no Bathroom/Kitchen showroom links (it links to
+  # /our-premier-showrooms instead), checked 2026-12-17: CMS content, not a defect.
+  @not-on-production
+  Scenario: Home page shows the Shop Categories block
+    Given I am on the "home" page
+    And I wait for the page to settle
+    Then the "Shop Categories heading" should be displayed
 
 
   Scenario Outline: Home page "<tile>" tile leads to its page
@@ -23,9 +32,13 @@ Feature: Home page
     Examples:
       | tile                | page           | title          |
       | Plywood tile        | plywood        | Plywood        |
+    @not-on-production
+    Examples:
+      | tile                | page           | title          |
       | Special Offers tile | special-offers | Special Offers |
 
 
+  @not-on-production
   Scenario: Bathroom showrooms link opens the design appointment form
     Given I am on the "home" page
     And I wait for the page to settle
@@ -33,6 +46,7 @@ Feature: Home page
     Then the "page heading" should contain the text "Book your FREE design appointment"
 
 
+  @not-on-production
   Scenario: Kitchen showrooms link lists the showrooms
     Given I am on the "home" page
     And I wait for the page to settle

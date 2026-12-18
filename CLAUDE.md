@@ -97,6 +97,13 @@ the last attempt, so `hooks.ts` attaches a `PASSED ON RETRY` note to a scenario 
 The PDF report counts these ("Passed only on retry"), badges them RETRIED, and `postcucumber`
 lists them in the console. Treat a retried pass as an unstable test or site, not a clean pass.
 
+**Known issues are labelled.** `config/<PROJECT>_config/known-issues.json` (optional) maps an
+exact scenario name to a short note, for a defect the client or PM has accepted (e.g. won't fix).
+The scenario still runs and still counts as FAILED, but the PDF report badges it KNOWN ISSUE,
+shows the note on its page and counts it on the summary; `postcucumber` lists it in the console.
+If a listed scenario passes, the report says so, so a stale entry gets removed. It applies to
+every env sharing that config folder (staging, release and prod). Keys starting with `_` are comments.
+
 ## Architecture
 
 **Everything is data-driven per project.** A project = one `env/<PROJECT>_<ENV>.env` file + one
@@ -329,4 +336,9 @@ tried turned out to have 85%+ real availability once fixed.
 - Cookie/preference-centre overlays can reappear after being dismissed once. The
   `..., dismissing the "X" if it interferes` click steps re-check and re-dismiss before every
   retry attempt, not just the first.
+- `NETWORK_LOG_URL_PATTERN` (optional regex in `env/<PROJECT>_<ENV>.env`) records every matching
+  request a scenario sends (method, status, bodies with secrets redacted, and the step it was sent
+  during) and attaches the log to a FAILED scenario (`src/step-definitions/support-functions/network-log.ts`).
+  It shows in cucumber's HTML report and report.json, not the PDF. Use it for intermittent failures a
+  screenshot can't explain (did the click send a request, what did the API answer).
 - HIB's staging site has known intermittent flakiness - don't over-invest chasing it.

@@ -61,7 +61,7 @@ Feature: Logged-in purchase journey
     And I click on the "saved address continue" button if present
     And I wait for the page to settle
     And I fill in the "Phone number" input field with "07911123456"
-    And I fill in the "delivery notes" input field with "Velstar Test - automated QA order, please ignore"
+    And I fill in the "delivery notes" input field with "Velstar Test - please ignore"
     And I click on the "1st" "delivery method option" element
     And I click on the "Delivery method continue" button
     Then I should be redirected to the "checkout-billing" page

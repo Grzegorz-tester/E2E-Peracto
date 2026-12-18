@@ -22,9 +22,11 @@ Feature: Product detail page
   # Confirmed live: picking a thumbnail swaps the main image to that
   # thumbnail's picture (main image alt = the thumbnail's alt). The
   # highlighted border does NOT move with it, so it isn't asserted. Waits for
-  # hydration first: a click before React attaches does nothing.
+  # hydration first: a click before React attaches does nothing. Uses Nordica
+  # White: live's Nordica Blue True Handleless has no thumbnails (only the
+  # main image, checked 2026-12-10), Nordica White has 6.
   Scenario: Additional product images can be viewed from the thumbnails
-    Given I am on the "pdp" page
+    Given I navigate directly to the path "/kitchens/nordica-white-true-handleless"
     And I wait for the page to settle
     When I remember the "alt" attribute of the "second thumbnail image" as "second image"
     Then the "main product image" should not have attribute "alt" equal to the remembered "second image"
@@ -88,11 +90,9 @@ Feature: Product detail page
     Then I should be redirected to the "pdp" page
     And the "product title" should contain the remembered "related"
 
-  # PDP-08: an unknown kitchen slug must be a real 404 (status AND page).
-  # CONFIRMED 2026-11-11: next-15 serves the branded 404 page with HTTP 200
-  # (a "soft 404"); staging returns 404.
-  Scenario: An unknown kitchen URL shows the branded 404 page with a 404 status
+  # PDP-08: an unknown kitchen slug shows the branded 404 page. The HTTP
+  # status is deliberately not asserted (soft 404, out of scope 2026-12-09).
+  Scenario: An unknown kitchen URL shows the branded 404 page
     Given I navigate directly to the path "/kitchens/does-not-exist"
     Then the "not found page" should be displayed
     And the "page heading" should contain the text "We couldn't find the page you're looking for"
-    And requesting the path "/kitchens/does-not-exist" should return status 404

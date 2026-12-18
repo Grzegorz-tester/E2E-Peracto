@@ -63,3 +63,68 @@ Feature: Platform upgrade health (Next.js, Peracto, API)
     And I wait for the page to settle
     Then there should be no failed network responses
     And there should be no unexpected console errors
+
+
+  # The four checks below were added 2026-12-16 for the 4-4-0 release
+  # (Next 15.5.28 / React 19; staging was still on 14.2.35), to match the
+  # Andy Thornton (AT-201), Keylite and Indespension upgrade suites. The other
+  # two are in products.feature.
+  #
+  # One row per page template the core-pages scenario above doesn't open.
+  Scenario Outline: The <template> template loads without failed data calls
+    Given I start monitoring failed network responses from hosts matching "jtdove\.pub$"
+    When I am on the "<page>" page
+    And I wait for the page to settle
+    Then there should be no failed network responses
+    Examples:
+      | template            | page                    |
+      | login               | login                   |
+      | reset password      | reset-password          |
+      | register            | register                |
+      | account application | register-credit-account |
+      | contact form        | contact-us              |
+      | category landing    | category-landing        |
+      | content page        | about-us                |
+
+
+  # Checkout sign-in sends an empty basket back to /basket, so it needs a line.
+  Scenario: The checkout sign-in template loads without failed data calls
+    Given I am on the "test-product" page
+    And I wait for the page to settle
+    And I click on the "DELIVERY" button
+    And the "added to basket drawer" should be displayed within "15" seconds
+    And I start monitoring failed network responses from hosts matching "jtdove\.pub$"
+    When I am on the "checkout-sign-in" page
+    And I wait for the page to settle
+    Then I should be redirected to the "checkout-sign-in" page
+    And there should be no failed network responses
+
+
+  Scenario: The signed-in account templates load without failed data calls
+    Given I am navigating the page as a "logged in" user
+    And I start monitoring failed network responses from hosts matching "jtdove\.pub$"
+    When I am on the "account" page
+    And I wait for the page to settle
+    And I am on the "account-profile" page
+    And I wait for the page to settle
+    And I am on the "account-address-book" page
+    And I wait for the page to settle
+    And I am on the "account-invoices" page
+    And I wait for the page to settle
+    And I am on the "account-make-a-payment" page
+    And I wait for the page to settle
+    And I am on the "account-wishlist" page
+    And I wait for the page to settle
+    Then there should be no failed network responses
+
+
+  Scenario: A signed-in session survives reloads across the account pages
+    Given I am navigating the page as a "logged in" user
+    When I am on the "account-profile" page
+    And I reload the page
+    And I wait for the page to settle
+    Then I should be redirected to the "account-profile" page
+    When I am on the "account-address-book" page
+    And I reload the page
+    And I wait for the page to settle
+    Then I should be redirected to the "account-address-book" page

@@ -102,5 +102,13 @@
   "reset-password": {
     "route": "/reset-password",
     "regex": "^/reset-password$"
+  },
+  "velstar-test-content-page": {
+    "route": "/",
+    "regex": "^/velstar-test-page-\\d+$"
+  },
+  "not-found": {
+    "route": "/velstar-page-does-not-exist",
+    "regex": "^/velstar-page-does-not-exist$"
   }
 }

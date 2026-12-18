@@ -1,6 +1,6 @@
 {
   "step heading": "[data-testid='multi-step-form__subtitle']",
-  "location input": "#react-google-places-autocomplete-input",
+  "location input": "input[placeholder^='Enter Location']",
   "SHOW BRANCHES": "button:has-text('Show branches')",
   "branch options": "[data-testid='radio-select_options'] > *",
   "first branch option": "[data-testid^='radio-select_option-'] >> nth=0",
