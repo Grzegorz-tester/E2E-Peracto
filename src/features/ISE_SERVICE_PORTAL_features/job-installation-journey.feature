@@ -24,7 +24,7 @@ Feature: Installation job journey
     Then I should be redirected to the "job-new" page
     When I fill in the "First name" input field with "Velstar"
     And I fill in the "Last name" input field with "Test"
-    And I fill in the "Email" input field with "grzegorz.hajduk+ise-sp-customer@velstar.co.uk"
+    And I fill in the "Email" input field with "{env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL}"
     And I fill in the "Phone" input field with "07000000000"
     And I click on the "Enter manually" button
     And I fill in the "Address line 1" input field with "1 Velstar Test Street"

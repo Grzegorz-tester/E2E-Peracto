@@ -120,7 +120,7 @@ export const enterValueClearingAutoPopulatedFirst = async (
         const locator = page.locator(elementIdentifier);
         await locator.click({ clickCount: 3 });
         await locator.press("Backspace");
-        await locator.type(inputText, { delay: 20 });
+        await locator.pressSequentially(inputText, { delay: 20 });
     });
 }
 

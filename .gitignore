@@ -3,6 +3,9 @@ node_modules
 .DS_Store
 
 # Regenerated on every test run - not worth tracking
+# (2026-12-19) the whole folder: reruns, ad hoc reports, screenshots and per-env
+# cucumber output all land here and none of it is tracked.
+reports/
 reports/screenshots/
 reports/videos/
 reports/cucumber-html-report.html

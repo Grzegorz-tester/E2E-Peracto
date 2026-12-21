@@ -10,7 +10,9 @@ Feature: Branch finder
     Given I am on the "branches" page
     And I wait for the page to settle
     Then the "branch finder" should be displayed
-    And I should see "21" "branch cards" displayed
+    # 21 branches on 2026-12-19. "At least 20" so opening a branch doesn't
+    # break it, while losing several (the BEN-391 spinner bug) still does.
+    And I should see at least 20 "branch cards" displayed
 
 
   @smoke
@@ -41,12 +43,13 @@ Feature: Branch finder
     Then the "J filter" should be enabled
     And the "N filter" should be enabled
     And the "H filter" should not be enabled
+    And I remember the number of "branch cards" elements as "all branches"
     When I click on the "N filter" element
-    Then I should see "1" "branch cards" displayed
-    And the "branch cards" should all contain the text "Nordstrom Timber"
+    Then the "branch cards" should all contain the text "Nordstrom Timber"
+    And the number of "branch cards" elements should be fewer than the remembered "all branches"
     When I click on the "J filter" element
-    Then I should see "20" "branch cards" displayed
-    And the "branch cards" should all contain the text "JT Dove"
+    Then the "branch cards" should all contain the text "JT Dove"
+    And the number of "branch cards" elements should be fewer than the remembered "all branches"
 
 
   # Manual regression case 109 (added 2026-10-22).

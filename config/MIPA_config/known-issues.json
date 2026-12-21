@@ -1,0 +1,4 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "Verify: - opening an order from the dashboard shows its order detail page": "Opening any /account/orders/MSO-x falls back to the Orders list (confirmed 2026-09-25, still red 2026-12-09)."
+}

@@ -6,6 +6,7 @@ import { expect } from "@playwright/test";
 import { waitFor } from "../../support-functions/wait-for-behaviour";
 import { getValue } from "../../support-functions/html-behaviour";
 import { scrollNearestScrollContainer } from "../../support-functions/virtual-scroll";
+import { resolveTestValue } from "../../support-functions/test-values";
 
 // Every page.textContent(elementIdentifier) call below inside a waitFor poll
 // (and its matching describeActual) passes an explicit short timeout - same
@@ -67,6 +68,7 @@ Then(
       screen: { page },
       globalConfig,
     } = this;
+    expectedElementText = resolveTestValue(expectedElementText, globalConfig);
 
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
 
@@ -125,6 +127,7 @@ Then(
       screen: { page },
       globalConfig,
     } = this;
+    elementValue = resolveTestValue(elementValue, globalConfig);
 
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
 

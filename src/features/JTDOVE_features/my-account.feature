@@ -33,7 +33,7 @@ Feature: My Dove account area
   Scenario: Profile shows the customer's details
     Given I am on the "account-profile" page
     And I wait for the page to settle
-    Then the "profile email" should equal the value "grzegorz.hajduk@velstar.co.uk"
+    Then the "profile email" should equal the value "{user:logged in:email}"
     And the "profile first name" should be displayed
     And the "profile last name" should be displayed
     And the "profile contact number" should be displayed

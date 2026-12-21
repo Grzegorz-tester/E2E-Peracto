@@ -55,3 +55,6 @@ All confirmed live 2026-10-06/07, all still open at the 2026-10-14 QA review (93
 - Ask the user before automating anything that emails real ISE/customer addresses beyond what is already approved.
 
 _Last reviewed: 2026-10-24. Sources: memory notes + feature file comments._
+
+- 2026-12-19: staging.insinkerator-ws.work now answers every request with nginx "401 Authorization Required" (HTTP basic auth in front of the whole site), so every scenario fails at login before any step runs (8/8 in a job-management + settings check). Nothing in the framework sends basic-auth credentials yet: needs the username/password from the ISE team, then an httpCredentials option in ScenarioWorld.init (e.g. from BASIC_AUTH_USERNAME/_PASSWORD in .env).
+- 2026-12-19: customer and Aquatherm recipient emails in the features are now {env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL} / {env:ISE_SERVICE_PORTAL_AQUATHERM_EMAIL} (set in .env); the admin override uses {user:admin:email}. Not yet run live because of the basic auth above.

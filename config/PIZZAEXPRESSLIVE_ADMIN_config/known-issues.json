@@ -1,0 +1,4 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "Every task's play button successfully triggers its own run": "Every task's play button gets HTTP 500 from the API (2026-12-09); bug ticket raised 2026-12-10."
+}

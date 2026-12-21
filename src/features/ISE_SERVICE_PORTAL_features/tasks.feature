@@ -28,7 +28,7 @@ Feature: Scheduled tasks - Aquatherm export and product sync
     Then I should be redirected to the "job-new" page
     When I fill in the "First name" input field with "Velstar"
     And I fill in the "Last name" input field with "Test"
-    And I fill in the "Email" input field with "grzegorz.hajduk+ise-sp-customer@velstar.co.uk"
+    And I fill in the "Email" input field with "{env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL}"
     And I click on the "Enter manually" button
     And I fill in the "Address line 1" input field with "1 Velstar Test Street"
     And I fill in the "Town" input field with "Leeds"
@@ -82,7 +82,7 @@ Feature: Scheduled tasks - Aquatherm export and product sync
     # SP.6: nominated users are told the file is ready. Adds a Velstar alias
     # to the (normally empty) recipient list for this run, then empties it.
     And I navigate directly to the path "/settings"
-    And I fill in the "Aquatherm export recipients" input field with "grzegorz.hajduk+ise-sp-aquatherm@velstar.co.uk"
+    And I fill in the "Aquatherm export recipients" input field with "{env:ISE_SERVICE_PORTAL_AQUATHERM_EMAIL}"
     And I click on the "Save notifications settings" button
     Then the "flash message" should contain the text "Notifications settings saved."
     When I navigate directly to the path "/admin/tasks"

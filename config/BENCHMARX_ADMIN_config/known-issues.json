@@ -1,0 +1,5 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "Pages loads all 355+ rows at 1000 per page without a failed API call": "Staging (confirmed 2026-11-19): at 1000 per page the admin requests itemsPerPage=1000, the API caps a page at 200 rows and Next is disabled, so pages past 200 can't be reached from that view.",
+  "Pages loads all 359+ rows at 1000 per page without a failed API call": "Live (confirmed 2026-12-10): at 1000 per page the admin requests itemsPerPage=1000, the API caps a page at 200 rows and Next is disabled, so pages past 200 can't be reached from that view."
+}

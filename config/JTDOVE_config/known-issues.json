@@ -1,4 +1,13 @@
 {
-  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to staging and release alike.",
-  "A content page created and edited in admin is served by the storefront": "Since the Next.js 15 upgrade (4-4-0), after an admin edit the storefront serves the old and new content alternately for about 5 minutes (per-server page cache, confirmed 2026-12-17; staging shows the edit within seconds). Known and accepted, so an intermittent failure here is expected and not a regression."
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "A content page created and edited in admin is served by the storefront": "Since the Next.js 15 upgrade (4-4-0), after an admin edit the storefront serves the old and new content alternately for about 5 minutes (per-server page cache, confirmed 2026-12-17; staging shows the edit within seconds). Known and accepted, so an intermittent failure here is expected and not a regression.",
+  "Newsletter privacy policy link resolves": "Staging and release: the newsletter privacy policy link is broken (known since 2026-11-23). Passes on production.",
+  "Home page links stay on the staging site": "Staging and release: a home page link points at the production login (known since 2026-11-23). Staging-only scenario.",
+  "Cancelling after a declined card takes the customer back to their checkout": "Staging and release: cancelling at Opayo after a declined card returns to a 404 (known since 2026-11-23).",
+  "Related products link to their own PDPs": "Staging and release: no related products are returned (Algolia Recommend not set up on staging). Production shows 12 and passes.",
+  "A missing branch returns a real 404, not a soft 404": "Staging, release and production since the Next 15 upgrade: /branches/velstar-no-such-branch returns 200 (soft 404). Unknown top-level paths still 404.",
+  "Sorting by price low to high orders every card's price": "Staging and release: price sort misorders cards (known since 2026-11-23).",
+  "Sorting by price high to low orders every card's price": "Staging and release: price sort misorders cards (known since 2026-11-23).",
+  "A wishlist can be shared with a valid email address": "Staging and release: sharing a wishlist by email fails (known since 2026-11-23). Not run on production (sends real email).",
+  "Browsing the core shopping pages raises no failed API calls or page errors": "Production only: React error #418 (hydration mismatch) raised as an uncaught page error on every production page since 2026-12-17; Rocket Loader and Cloudflare JSD ruled out, needs a developer. Staging passes, so a staging failure here is new."
 }

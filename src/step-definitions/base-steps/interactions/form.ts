@@ -6,6 +6,7 @@ import {clickElementAtIndex, enterValue, enterValueClearingAutoPopulatedFirst, g
 import {navigateToPage} from "../../support-functions/navigation-behaviour";
 import {waitFor} from "../../support-functions/wait-for-behaviour";
 import {ScenarioWorld} from "../../setup/world";
+import { resolveTestValue } from '../../support-functions/test-values';
 
 // Sources the value from users.json/env vars instead of literal Gherkin text,
 // so real credentials never need to be hardcoded in a .feature file (e.g. to
@@ -184,7 +185,7 @@ When(/^I fill in the "([^"]*)" input field with "([^"]*)"$/, async function (ele
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
 
     await page.waitForSelector(elementIdentifier, { timeout: 15000 });
-    await enterValue(page, elementIdentifier, inputText);
+    await enterValue(page, elementIdentifier, resolveTestValue(inputText, globalConfig));
 });
 
 // The literal-value counterpart to "... with a unique value if present"
@@ -208,7 +209,7 @@ When(/^I fill in the "([^"]*)" input field with "([^"]*)" if present$/, async fu
         .catch(() => false);
 
     if (appeared) {
-        await enterValue(page, elementIdentifier, inputText);
+        await enterValue(page, elementIdentifier, resolveTestValue(inputText, globalConfig));
     }
 });
 
@@ -225,7 +226,7 @@ When(/^I fill in the "([^"]*)" input field with "([^"]*)", clearing any auto-pop
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
 
     await page.waitForSelector(elementIdentifier, { timeout: 15000 });
-    await enterValueClearingAutoPopulatedFirst(page, elementIdentifier, inputText);
+    await enterValueClearingAutoPopulatedFirst(page, elementIdentifier, resolveTestValue(inputText, globalConfig));
 });
 
 // For editing a real, pre-existing entity (not a disposable created-and-
@@ -638,7 +639,7 @@ const selectReactSelectOptionTypingToSearch = async (page: Page, globalConfig: G
     const control = page.locator(elementIdentifier);
     await control.waitFor({ state: "visible", timeout: 15000 });
     await control.click();
-    await control.locator("input").first().type(option, { delay: 30 });
+    await control.locator("input").first().pressSequentially(option, { delay: 30 });
 
     // 20s, not 10s: CONFIRMED live on HIB_ADMIN_RELEASE (hib-170,
     // 2026-09-27) that the async search itself is occasionally very slow -

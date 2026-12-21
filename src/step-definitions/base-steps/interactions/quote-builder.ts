@@ -130,7 +130,7 @@ When(/^I add the catalogue item matching "([^"]*)" to the section I just created
 
     const searchInput = page.locator(':text-is("Add Catalogue Item") + input:visible').last();
     await searchInput.click();
-    await searchInput.type(skuFragment, { delay: 50 });
+    await searchInput.pressSequentially(skuFragment, { delay: 50 });
 
     const firstOption = page.locator(".shadow-lg [role=\"button\"]:visible").first();
     await firstOption.waitFor({ state: "visible", timeout: 10000 });
@@ -152,7 +152,7 @@ When(/^I add a custom item named "([^"]*)" to the section I just created$/, asyn
     const nameInputSelector = getElementLocator(page, "custom item name input", globalConfig);
     const nameInput = page.locator(nameInputSelector).last();
     await nameInput.click();
-    await nameInput.type(itemName, { delay: 30 });
+    await nameInput.pressSequentially(itemName, { delay: 30 });
     await nameInput.press("Enter");
 
     await waitFor(() => page.locator(`:visible:text("${itemName}")`).first().isVisible());

@@ -36,7 +36,7 @@ Feature: Login Page
     Then I should be presented with a "validation message" "<errorMessage>"
     Examples:
       | email                            | password      | errorMessage                 |
-      | grzegorz.hajduk@velstar.co.uk    | wrongPassword | Invalid credentials.         |
+      | {user:logged in:email}           | wrongPassword | Invalid credentials.         |
       | not_registered@user.com          | Password123!  | Username could not be found. |
 
   Scenario: Resetting password

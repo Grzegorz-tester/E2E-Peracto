@@ -1,0 +1,8 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "Branch Finder - Search returns closest branches": "Staging, release and production: 'Google script not loaded' (Maps loads after the autocomplete initialises) and the Maps key is refused for geocoding. Re-checked live 2026-12-19.",
+  "Footer links all resolve without a client or server error": "Staging and release: footer 'About us' (/about-us) returns 404 (since 2026-09-28).",
+  "Guest user - Card payment - Complete purchase from cart to confirmation": "Accepted failure since 2026-09-28: the guest sign-in step of this journey isn't built. Guest PDPs also call product-information with 'Bearer null' before /auth returns (2026-12-16).",
+  "Sorting a PLP by Price - Low to High orders the products by ascending price": "Staging only (2026-12-16): the HP2000R-DX air curtain ('From £463.74') sorts before 'From £291.60' on /category/air-conditioning, probably that product's staging data. Fine on production.",
+  "Browsing the core pages logged in raises no failed API calls": "Staging and production (2026-12-16): breadcrumb current-page link is /category/null and /products/null, so Next.js prefetches /category/null.json and gets 404."
+}

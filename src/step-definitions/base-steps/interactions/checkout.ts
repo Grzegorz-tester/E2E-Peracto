@@ -153,7 +153,7 @@ When(
         await page.click(searchInput);
         await page.fill(searchInput, "");
         await new Promise((resolve) => setTimeout(resolve, 600));
-        await page.type(searchInput, searchTerm, { delay: 30 });
+        await page.locator(searchInput).first().pressSequentially(searchTerm, { delay: 30 });
         return page.waitForSelector(listbox, { state: "visible", timeout: 5000 }).then(() => true).catch(() => false);
     }, {
         timeout: 25000,
@@ -207,7 +207,7 @@ When(
     await waitFor(async () => {
         await page.fill(searchInput, "");
         await page.click(searchInput);
-        await page.type(searchInput, postcode, { delay: 150 });
+        await page.locator(searchInput).first().pressSequentially(postcode, { delay: 150 });
         const deadline = Date.now() + 8000;
         while (Date.now() < deadline) {
             if (await options.count() > 0 && normalise(await options.first().innerText()).includes(target)) {
@@ -394,7 +394,7 @@ When(/^I pay with the "([^"]*)" Verifone test card$/, { timeout: 60000 }, async 
     await withActionDiagnostics(
         `to type the security code into Verifone "#inputnew-password"`,
         () => describeLocator(cvvInput, `Verifone "#inputnew-password"`),
-        () => cvvInput.type(card.securityCode, { delay: 120 })
+        () => cvvInput.pressSequentially(card.securityCode, { delay: 120 })
     );
 
     const submitButton = cardFrame.locator('[data-e2e="card-form-submit"]');
@@ -452,7 +452,7 @@ When(/^I attempt to pay with the "([^"]*)" Verifone test card$/, { timeout: 3000
     await withActionDiagnostics(
         `to type the security code into Verifone "#inputnew-password"`,
         () => describeLocator(cvvInput, `Verifone "#inputnew-password"`),
-        () => cvvInput.type(card.securityCode, { delay: 120 })
+        () => cvvInput.pressSequentially(card.securityCode, { delay: 120 })
     );
 
     const submitButton = cardFrame.locator('[data-e2e="card-form-submit"]');

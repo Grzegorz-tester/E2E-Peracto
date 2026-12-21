@@ -17,7 +17,7 @@ Feature: Job step validation
 
   Scenario: A job can't move past customer details without a first name
     When I fill in the "Last name" input field with "Test"
-    And I fill in the "Email" input field with "grzegorz.hajduk+ise-sp-customer@velstar.co.uk"
+    And I fill in the "Email" input field with "{env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL}"
     And I click on the "Next" button
     Then the "First name input" input should be rejected as empty
     And the "Step 2 heading" should not be visible
@@ -28,7 +28,7 @@ Feature: Job step validation
     # who doesn't switch it files an Installation as a Warranty job.
     When I fill in the "First name" input field with "Velstar"
     And I fill in the "Last name" input field with "Test"
-    And I fill in the "Email" input field with "grzegorz.hajduk+ise-sp-customer@velstar.co.uk"
+    And I fill in the "Email" input field with "{env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL}"
     And I click on the "Enter manually" button
     And I fill in the "Address line 1" input field with "1 Velstar Test Street"
     And I fill in the "Town" input field with "Leeds"
@@ -40,7 +40,7 @@ Feature: Job step validation
   Scenario: Booking a service date is required
     When I fill in the "First name" input field with "Velstar"
     And I fill in the "Last name" input field with "Test"
-    And I fill in the "Email" input field with "grzegorz.hajduk+ise-sp-customer@velstar.co.uk"
+    And I fill in the "Email" input field with "{env:ISE_SERVICE_PORTAL_CUSTOMER_EMAIL}"
     And I click on the "Enter manually" button
     And I fill in the "Address line 1" input field with "1 Velstar Test Street"
     And I fill in the "Town" input field with "Leeds"

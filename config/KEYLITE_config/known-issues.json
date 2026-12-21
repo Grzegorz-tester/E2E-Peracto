@@ -1,0 +1,5 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails. See src/reporter/pdf-report.ts (loadKnownIssues). Applies to every env sharing this config folder (staging, release, prod); each note says where the defect applies. Built from NOTES.md and the latest runs on 2026-12-19.",
+  "The content page template has a complete, self-referencing head": "Staging and production: About Us has the brand twice in its title (CMS SEO title already ends in the brand, the template appends it again).",
+  "The contact template has a complete, self-referencing head": "Staging only: Contact has the brand twice in its title (production is fine, so a production failure here is new)."
+}

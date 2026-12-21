@@ -67,7 +67,7 @@ When(/^I search for the stored content title in the "([^"]*)" react-select$/, as
     const control = page.locator(elementIdentifier);
     await control.waitFor({ state: "visible", timeout: 15000 });
     await control.click();
-    await control.locator("input").first().type(title, { delay: 30 });
+    await control.locator("input").first().pressSequentially(title, { delay: 30 });
 
     const menu = page.locator(".list__menu:visible").last();
     const option = menu.getByText(title, { exact: true });

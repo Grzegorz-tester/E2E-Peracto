@@ -98,7 +98,10 @@ The PDF report counts these ("Passed only on retry"), badges them RETRIED, and `
 lists them in the console. Treat a retried pass as an unstable test or site, not a clean pass.
 
 **Known issues are labelled.** `config/<PROJECT>_config/known-issues.json` (optional) maps an
-exact scenario name to a short note, for a defect the client or PM has accepted (e.g. won't fix).
+exact scenario name to a short note, for a confirmed site defect that is expected to stay red: one the client
+or PM has accepted (e.g. won't fix), or one already documented in that project's NOTES.md. Say in the note
+which environments it applies to, since the file is shared. Outline rows use the expanded name from the
+report (e.g. `Pages loads all 355+ rows ...`), not the `<placeholder>` template.
 The scenario still runs and still counts as FAILED, but the PDF report badges it KNOWN ISSUE,
 shows the note on its page and counts it on the summary; `postcucumber` lists it in the console.
 If a listed scenario passes, the report says so, so a stale entry gets removed. It applies to
@@ -128,7 +131,10 @@ generic step definitions parameterized by config.
   (see `.env.example`), never committed. `loadGlobalConfig` (`src/env/loadGlobalConfig.ts`)
   resolves `<PROJECT>_<USER_TYPE>_EMAIL`/`_PASSWORD` first, falling back to the generic
   `<USER_TYPE>_EMAIL`/`_PASSWORD`, since each storefront's real test account is usually a
-  distinct (often plus-aliased) address rather than one shared identity.
+  distinct (often plus-aliased) address rather than one shared identity. Never write a real
+  email into a feature file: use `{user:<user type>:email}` (that user type's resolved email for the
+  current env) or `{env:NAME}` (a variable in `.env`) in fill and text-assertion step values
+  (`src/step-definitions/support-functions/test-values.ts`).
 
 **Config loading flow:** `src/index.ts` loads `env/common.env` then `.env` (gitignored, real
 creds) via dotenv at cucumber-profile-build time. Per-scenario, `ScenarioWorld`
