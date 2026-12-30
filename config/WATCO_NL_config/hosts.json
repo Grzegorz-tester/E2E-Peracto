@@ -1,4 +1,5 @@
 {
   "staging": "https://staging-nl.watco.pub",
-  "production": "https://www.watco.nl"
+  "production": "https://www.watco.nl",
+  "release_branch": "https://wat-389.nl.watco.pub"
 }

@@ -1,0 +1,18 @@
+{
+  "_comment": "Scenario name -> note shown on the PDF report when that scenario fails (src/reporter/pdf-report.ts). Applies to every env sharing this config folder. WAT-389 entries come from the blueprint's known issues list (confirmed on the UK feature site 2026-12-22); the @WAT-389 feature runs only on the wat-389 feature sites.",
+  "REG-006 First invalid field is focused and visible on contact-us": "WAT-389 known issue 1: after a failed submit the focused first invalid field scrolls under the sticky header.",
+  "REG-006 First invalid field is focused and visible on request-a-quote": "WAT-389 known issue 1: after a failed submit the focused first invalid field scrolls under the sticky header.",
+  "REG-006 First invalid field is focused and visible on register": "WAT-389 known issue 1: after a failed submit the focused first invalid field scrolls under the sticky header.",
+  "REG-047 Unregistered email uses the shared error styling": "WAT-389 known issue 2: server errors still use the old banner, not the shared inline field error (forgotten password, promo code).",
+  "REG-070 Invalid promo code uses the shared error styling": "WAT-389 known issue 2: server errors still use the old banner, not the shared inline field error (forgotten password, promo code).",
+  "REG-060 Blank product quantity keeps the control intact": "WAT-389 known issue 3: the quantity error renders inside the stepper, between minus and plus, and squashes the input.",
+  "REG-067 Blank basket quantity keeps the control intact": "WAT-389 known issue 3: the quantity error renders inside the stepper, between minus and plus, and squashes the input.",
+  "REG-061 Blank quantity in the mobile bar is blocked": "WAT-389 known issue 4: the mobile sticky bar quantity isn't validated; a blank quantity still posts to added-to-basket.",
+  "REG-055 Quote quick add shows an inline error only": "WAT-389 known issue 5: quick add / quick buy show an error summary, and the input has no outline or icon.",
+  "REG-066 Basket quick buy shows an inline error only": "WAT-389 known issue 5: quick add / quick buy show an error summary, and the input has no outline or icon.",
+  "REG-072 Checkout sign-in shows the message by its own button": "WAT-389 known issue 6: checkout sign-in errors carry over to the guest option, and the sign-in button message is missing.",
+  "REG-073 Sign-in errors do not carry over to guest": "WAT-389 known issue 6: checkout sign-in errors carry over to the guest option, and the sign-in button message is missing.",
+  "REG-009 Dropdown errors have an outline, icon and text": "WAT-389 known issue 9: dropdowns have no error icon, and error text on the grey Lifting the Lid background is 4.23:1 (below AA 4.5:1).",
+  "REG-050 Empty new address flags required fields": "WAT-389 known issue 9: dropdowns have no error icon, and error text on the grey Lifting the Lid background is 4.23:1 (below AA 4.5:1).",
+  "REG-075 Manual delivery address flags required fields": "WAT-389 known issue 9: dropdowns have no error icon, and error text on the grey Lifting the Lid background is 4.23:1 (below AA 4.5:1)."
+}

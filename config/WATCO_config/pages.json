@@ -102,5 +102,53 @@
   "quote-where-to-add": {
     "route": "/quote/where-to-add",
     "regex": "^/quote/where-to-add/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/contact-us",
+    "regex": "^/contact-us$"
+  },
+  "contact-us-thanks": {
+    "route": "/contact-us/thanks",
+    "regex": "^/contact-us/thanks$"
+  },
+  "request-a-catalogue": {
+    "route": "/contact-us/request-a-catalogue",
+    "regex": "^/contact-us/request-a-catalogue$"
+  },
+  "request-a-catalogue-thanks": {
+    "route": "/contact-us/request-a-catalogue/thanks",
+    "regex": "^/contact-us/request-a-catalogue/thanks$"
+  },
+  "request-a-sample": {
+    "route": "/contact-us/request-a-sample",
+    "regex": "^/contact-us/request-a-sample(/thanks)?$"
+  },
+  "sample-request": {
+    "route": "/contact-us/sample-request",
+    "regex": "^/contact-us/sample-request$"
+  },
+  "request-a-quote": {
+    "route": "/contact-us/request-a-quote",
+    "regex": "^/contact-us/request-a-quote$"
+  },
+  "lifting-the-lid": {
+    "route": "/lifting-the-lid",
+    "regex": "^/lifting-the-lid$"
+  },
+  "product-question": {
+    "route": "/question/submit/watco-epoxy-gloss-coat",
+    "regex": "^/question/submit/[^/]+$"
+  },
+  "change-email": {
+    "route": "/account/profile/change-email",
+    "regex": "^/account/profile/change-email$"
+  },
+  "checkout-billing": {
+    "route": "/checkout/billing",
+    "regex": "^/checkout/billing$"
+  },
+  "form-validation-product": {
+    "route": "/products/watco-epoxy-gloss-coat",
+    "regex": "^/products/watco-epoxy-gloss-coat$"
   }
 }

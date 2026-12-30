@@ -4,5 +4,9 @@
   "Company": "#user_profile_company",
   "Job function": "#user_profile_job_function",
   "Industry sector": "#user_profile_industry_sector",
-  "Save details": "form[name='user_profile'] button[type='submit']"
+  "Save details": "form[name='user_profile'] button[type='submit']",
+  "profile form": "form[name='user_profile']",
+  "First name": "#user_profile_firstname",
+  "profile error summary": "form[name='user_profile'] [data-form-error-summary]",
+  "profile saved message": ".alert-success:visible"
 }

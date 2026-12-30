@@ -61,6 +61,7 @@ PLP category-slug regex, translated routes and mapping text, brand-filter/sort o
 ## Environments
 - `env/WATCO_STAGING.env` -> https://staging-uk.watco.pub (staging, free rein; slug `watco`).
 - `env/WATCO_PROD.env` -> https://www.watco.co.uk (production, read-only rules; slug `watco_prod`).
+- `env/WATCO_RELEASE.env` -> UK feature/release site, currently https://wat-389.uk.watco.pub (WAT-389, added 2026-12-22; slug `watco_release`). Treated as staging. It has its OWN database: staging-uk accounts don't log in there. Each other market has `env/WATCO_<MARKET>_RELEASE.env` -> https://wat-389.<market>.watco.pub (slug `watco_<market>_release`).
 - Header comments in the `*_PROD.env` files describe the older "UI_AUTOMATION_HOST=production only" exclusion; the gate now also triggers on the `_PROD` suffix (see CLAUDE.md).
 
 ## Test accounts and data
@@ -81,6 +82,16 @@ PLP category-slug regex, translated routes and mapping text, brand-filter/sort o
 - Adyen test-card payments ARE automated (`I fill in the Adyen test card details`, card 4111..., no 3DS on staging): `guest-checkout-card-payment.feature` on all 8 markets, plus PL persistence. Apple/Google Pay sheets are not (Chromium has no ApplePaySession). No email-reading infrastructure.
 - Only UK has the Bestsellers-scoped `#results-container` PLP keys and the quote/search/vat-toggle/pdp-extra mappings.
 - Stale comment: `logged-in-checkout-vat-persistence.feature` still calls profile "Save details" a confirmed bug; superseded by the WAT-305 retraction.
+
+## WAT-389 / WAT-400 front-end form validation (feature sites, 2026-12-22)
+- Shared by all 8 markets: `src/features/WATCO_SHARED_features/form-validation.feature` (@WAT-389), run from `WATCO_RELEASE.env` (UK) and `WATCO_<MARKET>_RELEASE.env` (wat-389.<market>.watco.pub). Every staging/prod env sets `EXCLUDE_TAGS=@WAT-389` until it is released; drop that on release.
+- No locale text in the Gherkin. `{msg:<key>}` reads `config/<PROJECT>_config/form-validation-messages.json`, copied verbatim from the WAT-400 attachments (update from the ticket, not the site). `{data:<key>}` reads `test-data.json` (market address data). Market differences in CMS forms are handled by the form's own `required` attributes (`every required field ... / no optional field ...`, `fill in every required field ... with test data`) and a structural summary check (`<label>: <error>` per invalid field).
+- Market-dependent tags excluded per release env: `@uk-only` (real submissions/orders: the user approved them for UK only, 2026-12-22; and Lifting the Lid), `@catalogue-form` (UK/DE/FR/IE), `@sample-form` (UK/DE/FR/NL/PL/IE), `@sample-request-page` (UK/FR), `@product-question` (UK), `@change-email` (UK/FR/IE/BE-FR; not linked on DE/NL/PL/BE-NL), `@coverage-calculator` (not on FR's product).
+- Products: Epoxy Gloss Coat (UK/IE/NL/BE-NL, FR/BE-FR "Laquesol Epoxy"), Epoxyguard on DE/PL (`form-validation-product` page id; regex must match the route or "I am on" waits forever).
+- Every feature site has its OWN database: accounts `WATCO_RELEASE_*` (UK) and `WATCO_<MARKET>_RELEASE_ACCOUNT_TEST_USER_1_*` (registered 2026-12-22, plus-aliased, log in without email verification), each with profile filled and a "Velstar Test Automation Address" saved. Don't delete them.
+- Generic steps: `assertions/verify-form-validation.ts`, `interactions/form-validation.ts`, `support-functions/form-validation.ts`.
+- Gotchas: invisible reCAPTCHA sends one `api2/reload` by itself ~3s after load, so the "no challenge request" scenarios wait for it before counting. The bframe iframe is always in the DOM (hidden): assert "not visible". OneTrust is blocked per scenario. CMS forms share field ids, so CMS keys are scoped to the form. Checkout toggles and the quote-name pencil bind late: settle, then `retrying until ... appears`. Unticking "billing same as delivery" leads to `<checkout>/billing`. The feature sites are slow under parallel load: release envs use SCRIPT_TIMEOUT=45000 and PARALLEL=1.
+- Known issues 1-7 and 9 labelled in each market's `known-issues.json`. Known issue 8 (login message squeezed) doesn't fail the overlap check; needs a manual look. REG-012 (@unverified over-length Phone): no length validation on the catalogue Phone field.
 
 ## Coverage and gaps
 - Staging 28/28 on 2026-09-07 (before the 2026-09-09 shared additions). No full-run result recorded since.

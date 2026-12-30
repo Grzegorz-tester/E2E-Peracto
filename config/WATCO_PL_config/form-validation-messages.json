@@ -1,0 +1,17 @@
+{
+  "_comment": "form_validation.* messages for locale pl, copied verbatim from the WAT-400 attachment form_validation.pl.yaml (2026-12-22). Read by the {msg:<key>} token (support-functions/test-values.ts). Update from the ticket, not from the site, so the suite catches drift.",
+  "required": "To pole jest wymagane",
+  "required_choice": "Wybierz opcję",
+  "checkbox_required": "Zaznacz to pole, aby kontynuować",
+  "email": "Wpisz prawidłowy adres e-mail, na przykład imie@przyklad.pl",
+  "number": "Wpisz liczbę większą niż 0",
+  "number_min": "Wpisz liczbę równą %min% lub większą",
+  "whole_number": "Wpisz liczbę całkowitą",
+  "too_long": "Wpisz maksymalnie %limit% znaków",
+  "too_short": "Wpisz co najmniej %limit% znaków",
+  "pattern": "Wpisz wartość w prawidłowym formacie",
+  "confirmation": "Hasła nie są takie same",
+  "invalid": "Sprawdź to pole",
+  "summary_heading": "Popraw poniższe błędy",
+  "submit_message": "Popraw powyższe błędy, aby kontynuować"
+}

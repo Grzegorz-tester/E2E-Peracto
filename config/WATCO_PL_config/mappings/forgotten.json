@@ -1,4 +1,7 @@
 {
   "forgotten password email": "#forgotten_username",
-  "forgotten password submit": "form:has(#forgotten_username) button[type='submit']"
+  "forgotten password submit": "form:has(#forgotten_username) button[type='submit']",
+  "forgotten form": "form[name='forgotten']",
+  "Email": "#forgotten_username",
+  "forgotten error summary": "form[name='forgotten'] [data-form-error-summary]"
 }

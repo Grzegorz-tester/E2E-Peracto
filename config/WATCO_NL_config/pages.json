@@ -90,5 +90,33 @@
   "order-detail": {
     "route": "/mijn-account/bestellen/details",
     "regex": "^/mijn\\-account/bestellen/details/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/contacteer-ons",
+    "regex": "^/contacteer-ons$"
+  },
+  "request-a-quote": {
+    "route": "/contacteer-ons/offerte-aanvragen",
+    "regex": "^/contacteer-ons/offerte-aanvragen$"
+  },
+  "request-a-sample": {
+    "route": "/vraag-een-staal-monster-aan",
+    "regex": "^/vraag-een-staal-monster-aan$"
+  },
+  "checkout-billing": {
+    "route": "/de-bestelling-valideren/billing",
+    "regex": "^/de-bestelling-valideren/billing$"
+  },
+  "form-validation-product": {
+    "route": "/producten/epoxy-gloss-coat",
+    "regex": "^/producten/epoxy-gloss-coat$"
+  },
+  "quote-list": {
+    "route": "/account/quote/list",
+    "regex": "^/account/quote/list$"
+  },
+  "quote-detail": {
+    "route": "/account/quote/request/",
+    "regex": "^/account/quote/request/[0-9]+$"
   }
 }

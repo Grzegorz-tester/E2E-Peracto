@@ -7,5 +7,15 @@
   "basket line total price": ".basket-item__detail__final-price",
   "Order total": ".basket-summary__total.basket-summary__price",
   "empty basket message": "p:has-text(\"W Twoim koszyku nie ma obecnie żadnych produktów.\")",
-  "basket quantity increase": ".basket-item .qty-plus"
+  "basket quantity increase": ".basket-item .qty-plus",
+  "quick buy form": ".js-quick-buy-form",
+  "quick buy field": ".js-quick-buy-form #quick_buy_name",
+  "quick buy Add": ".js-quick-buy-form button[type='submit']",
+  "quick buy error summary": ".js-quick-buy-form [data-form-error-summary]",
+  "basket quantity minus": ".basket-item .qty-minus",
+  "basket quantity plus": ".basket-item .qty-plus",
+  "basket quantity error": "form[action='/basket/update'] .invalid-feedback:visible",
+  "promo code form": "form[action='/basket/promo/add']",
+  "promo code input": "form[action='/basket/promo/add'] input[name='code']",
+  "promo code apply": "form[action='/basket/promo/add'] button"
 }

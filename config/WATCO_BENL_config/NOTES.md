@@ -33,3 +33,6 @@ Shared Watco quirks: see config/WATCO_config/NOTES.md
 - VAT persistence baseline is in `logged-in-checkout-vat-persistence.feature`'s docblock.
 
 _Last reviewed: 2026-10-24. Sources: memory notes + feature file comments._
+
+## WAT-389 / WAT-400 form validation (2026-12-22)
+- `env/WATCO_BENL_RELEASE.env` -> https://wat-389.benl.watco.pub (own database; account `WATCO_BENL_RELEASE_ACCOUNT_TEST_USER_1_*`, profile filled and a Velstar Test address saved, do not delete). Runs the shared `form-validation.feature` with this market's WAT-400 messages (`form-validation-messages.json`) and `test-data.json`; `EXCLUDE_TAGS` in the env lists the pages this market lacks. Full details in `config/WATCO_config/NOTES.md`.

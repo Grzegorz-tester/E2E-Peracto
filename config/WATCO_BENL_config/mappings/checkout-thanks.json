@@ -1,5 +1,9 @@
 {
   "VAT summary row": ".checkout-thank-you__summary-row:has(+ .checkout-thank-you__summary-total)",
   "VAT summary amount": ".checkout-thank-you__summary-row:has(+ .checkout-thank-you__summary-total) span:last-child",
-  "order total": ".checkout-thank-you__summary-total span:last-child"
+  "order total": ".checkout-thank-you__summary-total span:last-child",
+  "order number": "main, body",
+  "thank you register form": "form:has(input[type='password'])",
+  "thank you register submit": "form:has(input[type='password']) button[type='submit']",
+  "thank you register first invalid field": "form:has(input[type='password']) .is-invalid"
 }

@@ -329,6 +329,7 @@ When(/^I select the "([^"]*)" option from the "([^"]*)" dropdown$/, async functi
 
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
     await page.waitForSelector(elementIdentifier, { state: "visible", timeout: 15000 });
+    option = resolveTestValue(option, globalConfig);
 
     const ordinalMatch = option.match(/^(\d+)(?:st|nd|rd|th)$/);
     if (ordinalMatch) {

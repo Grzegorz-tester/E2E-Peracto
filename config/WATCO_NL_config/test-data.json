@@ -1,0 +1,8 @@
+{
+  "_comment": "Market test data for shared features, read by the {data:<key>} token (support-functions/test-values.ts). Same values as this market's guest-checkout-card-payment.feature.",
+  "telephone": "0611111100",
+  "address_line_1": "Teststraat 1",
+  "city": "Amsterdam",
+  "postcode": "1011AA",
+  "country": "Nederland"
+}

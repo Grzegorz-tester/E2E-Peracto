@@ -34,5 +34,12 @@
   "Pay now": ".payment__button-proceed",
   "VAT summary amount": ".basket-summary__row.basket-summary__tax .basket-summary__price",
   "VAT summary row": ".basket-summary__row.basket-summary__tax",
-  "order summary total": ".basket-summary__row--total .basket-summary__total"
+  "order summary total": ".basket-summary__row--total .basket-summary__total",
+  "delivery form": "form[name='delivery_address']",
+  "Confirm delivery address": "form[name='delivery_address'] button[type='submit']",
+  "Start typing your address or postcode": "#delivery_address_search_input",
+  "Address line 2": "#delivery_address_address_line_3",
+  "Town / City": "#delivery_address_city",
+  "delivery error summary": "form[name='delivery_address'] [data-form-error-summary]",
+  "billing same as delivery label": "label[for='billing_address_same']"
 }

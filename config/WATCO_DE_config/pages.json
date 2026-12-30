@@ -90,5 +90,37 @@
   "order-detail": {
     "route": "/kundenkonto/bestellung/details",
     "regex": "^/kundenkonto/bestellung/details/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/kontaktieren-sie-uns",
+    "regex": "^/kontaktieren-sie-uns$"
+  },
+  "request-a-quote": {
+    "route": "/kontaktieren-sie-uns/angebot-anfordern",
+    "regex": "^/kontaktieren-sie-uns/angebot-anfordern$"
+  },
+  "request-a-catalogue": {
+    "route": "/kontaktieren-sie-uns/katalog-anfordern",
+    "regex": "^/kontaktieren-sie-uns/katalog-anfordern$"
+  },
+  "request-a-sample": {
+    "route": "/kontaktieren-sie-uns/muster-anfordern",
+    "regex": "^/kontaktieren-sie-uns/muster-anfordern$"
+  },
+  "checkout-billing": {
+    "route": "/kasse/billing",
+    "regex": "^/kasse/billing$"
+  },
+  "form-validation-product": {
+    "route": "/produkte/watco-epoxyguard-beste-formel",
+    "regex": "^/produkte/watco-epoxyguard-beste-formel$"
+  },
+  "quote-list": {
+    "route": "/account/quote/list",
+    "regex": "^/account/quote/list$"
+  },
+  "quote-detail": {
+    "route": "/account/quote/request/",
+    "regex": "^/account/quote/request/[0-9]+$"
   }
 }

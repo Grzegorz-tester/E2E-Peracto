@@ -14,5 +14,17 @@
   "VAT number label": "label[for='user_registration_customer_vat_number']",
   "NIP number": "#user_registration_customer_nip_number",
   "NIP number label": "label[for='user_registration_customer_nip_number']",
-  "NIP validation message": "#user_registration_customer_nip_number ~ .alert-danger"
+  "NIP validation message": "#user_registration_customer_nip_number ~ .alert-danger",
+  "register form": "form[name='user_registration']",
+  "register submit": "form[name='user_registration'] button[type='submit']",
+  "register error summary": "form[name='user_registration'] [data-form-error-summary]",
+  "main form": "form[name='user_registration']",
+  "main form submit": "form[name='user_registration'] button[type='submit']",
+  "Company": "#user_registration_company",
+  "Contact number": "#user_registration_telephone",
+  "Repeat password": "#user_registration_plain_password_second",
+  "Declaration": "#user_registration_marketing_agreement",
+  "Mailing list checkbox": "#user_registration_email_opt_in",
+  "register server error": "form[name='user_registration'] .invalid-feedback:visible",
+  "first required field": "#user_registration_email"
 }

@@ -90,5 +90,33 @@
   "order-detail": {
     "route": "/konto/zamowienie/szczegoly",
     "regex": "^/konto/zamowienie/szczegoly/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/skontaktuj-sie-z-nami",
+    "regex": "^/skontaktuj-sie-z-nami$"
+  },
+  "request-a-quote": {
+    "route": "/skontaktuj-sie-z-nami/zapytanie-o-wycene",
+    "regex": "^/skontaktuj-sie-z-nami/zapytanie-o-wycene$"
+  },
+  "request-a-sample": {
+    "route": "/skontaktuj-sie-z-nami/zamow-probke",
+    "regex": "^/skontaktuj-sie-z-nami/zamow-probke$"
+  },
+  "checkout-billing": {
+    "route": "/realizacja-transakcji/billing",
+    "regex": "^/realizacja-transakcji/billing$"
+  },
+  "form-validation-product": {
+    "route": "/produkt/watco-epoxyguard",
+    "regex": "^/produkt/watco-epoxyguard$"
+  },
+  "quote-list": {
+    "route": "/account/quote/list",
+    "regex": "^/account/quote/list$"
+  },
+  "quote-detail": {
+    "route": "/account/quote/request/",
+    "regex": "^/account/quote/request/[0-9]+$"
   }
 }

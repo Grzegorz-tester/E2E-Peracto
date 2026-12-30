@@ -1,0 +1,10 @@
+{
+  "quote name": "#quote_name_name",
+  "Save quote name": "form[name='quote_name'] button[type='submit']",
+  "quote quick add form": ".js-quick-quote-add-form",
+  "quote quick add field": ".js-quick-quote-add-form #quick_buy_name",
+  "quote quick add button": ".js-quick-quote-add-form button[type='submit']",
+  "quote quick add error summary": ".js-quick-quote-add-form [data-form-error-summary]",
+  "Edit quote name": ".edit-quote-name",
+  "Delete Quote": "a[href*='/account/quote/delete/']"
+}

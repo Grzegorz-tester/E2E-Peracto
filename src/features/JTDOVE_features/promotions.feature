@@ -22,6 +22,10 @@ Feature: Promotions
   # VELSTARLIMITTOTAL (max 1 use) was used on a real order on 2026-10-23,
   # but its use counter stayed at 0 and any customer can still apply it.
   # Raised with QA as a suspected defect.
+  #
+  # Unmet-conditions message: 4-5-1 says "The promo code conditions have not
+  # been met", older builds "This is not a valid promo code". Both accepted
+  # since 2026-12-30. TODO: keep only the new one once 4-5-1 is live.
 
   Background:
     Given I am on the "test-product" page
@@ -95,7 +99,7 @@ Feature: Promotions
     And I click on the "Add a promotional code?" element
     And I fill in the "Promo code input" input field with "VELSTARFIXEDBASKET"
     And I click on the "Apply promo code" button
-    Then the "basket summary" should contain the text "This is not a valid promo code"
+    Then the "basket summary" should contain either the text "The promo code conditions have not been met" or "This is not a valid promo code"
     And the "basket discount" should not be displayed
 
 
@@ -127,7 +131,7 @@ Feature: Promotions
     When I click on the "Add a promotional code?" element
     And I fill in the "Promo code input" input field with "VELSTARCOMBOB"
     And I click on the "Apply promo code" button
-    Then the "basket summary" should contain the text "This is not a valid promo code"
+    Then the "basket summary" should contain either the text "The promo code conditions have not been met" or "This is not a valid promo code"
     And the "applied promotions" should contain the text "combo A"
     And the "applied promotions" should not contain the text "combo B"
 
@@ -176,4 +180,4 @@ Feature: Promotions
     And I click on the "Add a promotional code?" element
     And I fill in the "Promo code input" input field with "VELSTARLIMITEMAIL"
     And I click on the "Apply promo code" button
-    Then the "basket summary" should contain the text "This is not a valid promo code"
+    Then the "basket summary" should contain either the text "The promo code conditions have not been met" or "This is not a valid promo code"

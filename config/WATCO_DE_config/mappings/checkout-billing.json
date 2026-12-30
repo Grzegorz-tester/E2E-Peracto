@@ -1,0 +1,6 @@
+{
+  "billing form": "form[name='billing_address']",
+  "billing same as delivery label": "label[for='address_same']",
+  "billing first name": "#billing_address_firstname",
+  "Confirm billing address": "form[name='billing_address'] button[type='submit']"
+}

@@ -34,5 +34,6 @@
   "Pay now": ".payment__button-proceed",
   "VAT summary amount": ".basket-summary__row.basket-summary__tax .basket-summary__price",
   "VAT summary row": ".basket-summary__row.basket-summary__tax",
-  "order summary total": ".basket-summary__row--total .basket-summary__total"
+  "order summary total": ".basket-summary__row--total .basket-summary__total",
+  "payment form": "form[name='payment']"
 }

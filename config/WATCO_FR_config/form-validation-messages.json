@@ -1,0 +1,17 @@
+{
+  "_comment": "form_validation.* messages for locale fr, copied verbatim from the WAT-400 attachment form_validation.fr.yaml (2026-12-22). Read by the {msg:<key>} token (support-functions/test-values.ts). Update from the ticket, not from the site, so the suite catches drift.",
+  "required": "Ce champ est obligatoire",
+  "required_choice": "Veuillez sélectionner une option",
+  "checkbox_required": "Cochez cette case pour continuer",
+  "email": "Saisissez une adresse email valide, par exemple nom@exemple.com",
+  "number": "Saisissez un nombre supérieur à 0",
+  "number_min": "Saisissez un nombre égal ou supérieur à %min%",
+  "whole_number": "Saisissez un nombre entier",
+  "too_long": "Saisissez %limit% caractères au maximum",
+  "too_short": "Saisissez au moins %limit% caractères",
+  "pattern": "Saisissez une valeur au format correct",
+  "confirmation": "Les mots de passe ne correspondent pas",
+  "invalid": "Veuillez vérifier ce champ",
+  "summary_heading": "Veuillez corriger les erreurs ci-dessous",
+  "submit_message": "Veuillez corriger les erreurs ci-dessus pour continuer"
+}

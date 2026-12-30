@@ -1,5 +1,20 @@
 {
   "PDP title": "h1",
   "PDP price": ":nth-match(.price.js-price, 1)",
-  "PDP breadcrumb": ".breadcrumbs"
+  "PDP breadcrumb": ".breadcrumbs",
+  "product form": "form#js-product-form",
+  "product quantity": "form#js-product-form input[name='quantity']",
+  "product quantity minus": "form#js-product-form .qty-minus",
+  "product quantity plus": "form#js-product-form .qty-plus",
+  "product quantity error": "form#js-product-form .invalid-feedback:visible",
+  "coverage calculator button": "a.js-coverage-calculator:visible",
+  "calculator Yes": "label[for='known_area_1']",
+  "calculator No": "label[for='known_area_2']",
+  "Area": "#area",
+  "Width": "#width",
+  "Length": "#length",
+  "Calculate": "#calcButton",
+  "sticky bar quantity": ".add-to-basket-container input[name='quantity']",
+  "sticky bar Add to basket": ".add-to-basket-container .add-to-basket-trigger",
+  "calculator result": ".coverage-total-text"
 }

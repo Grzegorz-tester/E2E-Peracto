@@ -1,0 +1,13 @@
+{
+  "address form": "form[name='address']",
+  "First name": "#address_firstname",
+  "Last name": "#address_lastname",
+  "Telephone": "#address_telephone",
+  "Company": "#address_address_line_1",
+  "Address line 1": "#address_address_line_2",
+  "Town / City": "#address_city",
+  "Postcode": "#address_postcode",
+  "Country": "#address_country",
+  "address error summary": "form[name='address'] [data-form-error-summary]",
+  "Save address": "form[name='address'] button[type='submit']"
+}

@@ -1,0 +1,4 @@
+{
+  "change email form": "form[name='form']",
+  "New email address": "#form_email"
+}

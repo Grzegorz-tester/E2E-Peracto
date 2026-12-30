@@ -83,6 +83,34 @@ Then(
   }
 );
 
+// For copy that legitimately differs between environments for a while (e.g. a
+// reworded message on a release that staging doesn't have yet). Worded "either
+// the text" so it can't also match the greedy "contain the text" step above.
+Then(
+  /^the "([^"]*)" should contain either the text "([^"]*)" or "([^"]*)"$/,
+  async function (
+    this: ScenarioWorld,
+    elementKey: ElementKey,
+    firstText: string,
+    secondText: string
+  ) {
+    const {
+      screen: { page },
+      globalConfig,
+    } = this;
+    const accepted = [firstText, secondText].map((text) => resolveTestValue(text, globalConfig));
+    const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+
+    await waitFor(async () => {
+      const elementText = await page.textContent(elementIdentifier, { timeout: 1000 }).catch(() => null);
+      return accepted.some((text) => elementText?.includes(text));
+    }, {
+      expected: `"${elementKey}" (${elementIdentifier}) to contain either the text "${accepted[0]}" or "${accepted[1]}"`,
+      describeActual: async () => `text was "${(await page.textContent(elementIdentifier, { timeout: 1000 }).catch(() => null))?.trim() ?? "(could not read text)"}"`,
+    });
+  }
+);
+
 // the ( element ) should equal text ( text content of the element)
 Then(
   /^the "([^"]*)" should( not)? equal text "([^"]*)"$/,
@@ -98,6 +126,7 @@ Then(
     } = this;
 
     const elementIdentifier = getElementLocator(page, elementKey, globalConfig);
+    expectedElementText = resolveTestValue(expectedElementText, globalConfig);
 
     // textContent() includes incidental whitespace from surrounding markup
     // indentation/line breaks (confirmed live on Watco: a validation

@@ -90,5 +90,41 @@
   "order-detail": {
     "route": "/account/order/details",
     "regex": "^/account/order/details/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/contact-us",
+    "regex": "^/contact-us$"
+  },
+  "request-a-quote": {
+    "route": "/contact-us/request-a-quote",
+    "regex": "^/contact-us/request-a-quote$"
+  },
+  "request-a-catalogue": {
+    "route": "/contact-us/request-a-catalogue",
+    "regex": "^/contact-us/request-a-catalogue$"
+  },
+  "request-a-sample": {
+    "route": "/contact-us/request-a-sample",
+    "regex": "^/contact-us/request-a-sample$"
+  },
+  "change-email": {
+    "route": "/account/profile/change-email",
+    "regex": "^/account/profile/change-email$"
+  },
+  "checkout-billing": {
+    "route": "/checkout/billing",
+    "regex": "^/checkout/billing$"
+  },
+  "form-validation-product": {
+    "route": "/products/watco-epoxy-gloss-coat",
+    "regex": "^/products/watco-epoxy-gloss-coat$"
+  },
+  "quote-list": {
+    "route": "/account/quote/list",
+    "regex": "^/account/quote/list$"
+  },
+  "quote-detail": {
+    "route": "/account/quote/request/",
+    "regex": "^/account/quote/request/[0-9]+$"
   }
 }

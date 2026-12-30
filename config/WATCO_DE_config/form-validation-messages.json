@@ -1,0 +1,17 @@
+{
+  "_comment": "form_validation.* messages for locale de, copied verbatim from the WAT-400 attachment form_validation.de.yaml (2026-12-22). Read by the {msg:<key>} token (support-functions/test-values.ts). Update from the ticket, not from the site, so the suite catches drift.",
+  "required": "Dieses Feld ist ein Pflichtfeld",
+  "required_choice": "Bitte wählen Sie eine Option aus",
+  "checkbox_required": "Aktivieren Sie dieses Kästchen, um fortzufahren",
+  "email": "Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de",
+  "number": "Geben Sie eine Zahl größer als 0 ein",
+  "number_min": "Geben Sie eine Zahl von mindestens %min% ein",
+  "whole_number": "Geben Sie eine ganze Zahl ein",
+  "too_long": "Geben Sie höchstens %limit% Zeichen ein",
+  "too_short": "Geben Sie mindestens %limit% Zeichen ein",
+  "pattern": "Geben Sie einen Wert im richtigen Format ein",
+  "confirmation": "Die Passwörter stimmen nicht überein",
+  "invalid": "Bitte überprüfen Sie dieses Feld",
+  "summary_heading": "Bitte korrigieren Sie die folgenden Fehler",
+  "submit_message": "Bitte korrigieren Sie die obigen Fehler, um fortzufahren"
+}

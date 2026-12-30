@@ -1,0 +1,17 @@
+{
+  "_comment": "form_validation.* messages for locale en, copied verbatim from the WAT-400 attachment form_validation.en.yaml (2026-12-22). Read by the {msg:<key>} token (support-functions/test-values.ts). Update from the ticket, not from the site, so the suite catches drift.",
+  "required": "This field is required",
+  "required_choice": "Please select an option",
+  "checkbox_required": "Tick this box to continue",
+  "email": "Enter a valid email address, for example name@example.com",
+  "number": "Enter a number greater than 0",
+  "number_min": "Enter a number of %min% or more",
+  "whole_number": "Enter a whole number",
+  "too_long": "Enter %limit% characters or fewer",
+  "too_short": "Enter at least %limit% characters",
+  "pattern": "Enter a value in the correct format",
+  "confirmation": "The passwords do not match",
+  "invalid": "Please check this field",
+  "summary_heading": "Please correct the errors below",
+  "submit_message": "Please correct the errors above to continue"
+}

@@ -1,0 +1,5 @@
+{
+  "main form": "form[name='submit_question']",
+  "main form submit": "form[name='submit_question'] button[type='submit']",
+  "main form error summary": "form[name='submit_question'] [data-form-error-summary]"
+}

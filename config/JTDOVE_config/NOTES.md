@@ -4,7 +4,7 @@ JT Dove storefront (builders merchant, Peracto on Next.js, Opayo card payments, 
 
 ## Environments
 - `env/JTDOVE_STAGING.env` -> https://staging.jtdove.pub. Free rein: real orders (Opayo sandbox), fixtures, account edits.
-- `env/JTDOVE_RELEASE.env` -> `release_branch` = https://4-4-0.jtdove.pub with API 4-4-0-api.jtdove.pub (added 2026-10-22; on 4-5-1 from 2026-12-09 to 2026-12-16, moved back when the 4-5-1 hosts stopped responding with a TLS handshake failure). Treated as staging (real orders OK). The host changes per release: update `hosts.json` AND the env's `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` literals.
+- `env/JTDOVE_RELEASE.env` -> `release_branch` = https://4-5-1.jtdove.pub with API 4-5-1-api.jtdove.pub (added 2026-10-22; on 4-5-1 from 2026-12-09 to 2026-12-16, then 4-4-0 while the 4-5-1 hosts were down, back on 4-5-1 since 2026-12-29). Treated as staging (real orders OK). The host changes per release: update `hosts.json` AND the env's `LOGIN_URL`/`GUEST_URL`/`LOGIN_SUCCESS_URL` literals.
 - `env/JTDOVE_PROD.env` -> https://www.jtdove.co.uk (production, added 2026-12-17; API https://api.jtdove.co.uk). Never place an order, register or submit a real form: every order/payment/admin-API/Algolia scenario is tagged and also starts with "I require staging". Credentials `JTDOVE_PROD_LOGGED_IN_*` (`PROJECT=jtdove_prod`); the "admin" user reads `JTDOVE_ADMIN_PROD_ADMIN_*`. The account is a real Velstar staff login with ROLE_ADMIN + ROLE_USER (not a dedicated test account), so profile/address/wishlist scenarios edit that person's own account: they restore or delete what they change. No `credit` account on production.
   - `@not-on-production` (2026-12-17): promotions.feature and wishlist-pagination.feature (staging fixtures), 3 basket-shipping and 2 PDP-rules scenarios (fixture products narrow-stock, courier, multibuy are 404 on production; plywood, sand, timber, multiples and min-qty products exist), wishlist added to basket (staging wishlist id 26), wishlist share and reset-link request (send real email), wrong password (protects the real account from lockout). Invoices and Make a Payment are untested: they need the account to have a trading account. Regression dry run: 181 scenarios (staging 215).
   - First full run 2026-12-17: the runner lost its internet connection partway (103 scenarios died on ERR_INTERNET_DISCONNECTED/ENOTFOUND); the 11 affected features were rerun (105/111). Combined, after the fixes below: 174/176 green (town search fixed later the same day) (verified in parts, not yet one clean run). Invoices and Make a Payment pass: the account has a trading account.
@@ -164,3 +164,19 @@ The bugs linked to Benchmarx's Next.js 15 upgrade (BEN-389 to 395, 400 to 402) a
 - 8 known reds: town search, privacy link, home production login link, Opayo cancel 404, price sort x2, related products, wishlist share.
 - 1 new on staging: /branches/velstar-no-such-branch returns 200 (soft 404), confirmed by curl (an unknown top-level path still 404s). Same as 4-4-0 since 2026-11-23, so it arrived with the Next 15 upgrade.
 - The 3 one-offs from 2026-12-16 all passed. Content edit passed.
+
+## Release 4-5-1 full run of 2026-12-30 00:18 (200/216, no retries)
+- 4-5-1 runs Next 14.2.35, while staging runs 15.5.28 (read from the JS bundles 2026-12-30), so this release does not contain the Next 15 upgrade.
+- 11 reds also red on 4-4-0: thank-you 404 after paid orders x4 (orders are created: release API lists successful orders during the run; return URL not re-traced), town search, privacy link, home production login link, Opayo cancel 404, price sort x2, wishlist share.
+- Content edit: still stale after 300s. The known-issues note blames the Next 15 cache, which can't be the cause on Next 14; cause on 4-5-1 not investigated.
+- New vs 4-4-0: /cookie-policy 404 (footer link; staging returns 200). It was also 404 on 4-4-0 before 2026-12-16.
+- New vs 4-4-0: 3 promotions reds are wording only. Codes are still refused with no discount, but the message for unmet conditions is now "The promo code conditions have not been met." (staging: "This is not a valid promo code."). Expired/future codes keep the old text. Confirmed live on both hosts; the new message is accepted (user, 2026-12-30). The 3 scenarios accept both; once 4-5-1 is deployed live, keep only the new one in promotions.feature.
+- Green here, red on 4-4-0: related products, missing-branch 404 (expected on Next 14).
+
+## Release 4-5-1 full run of 2026-12-30 21:28 (201/216, 1 passed on retry)
+- 4-5-1 was redeployed between the two runs and now runs Next 15.5.28, same as staging. This supersedes the Next 14.2.35 finding above.
+- Fixed by the redeploy: /cookie-policy (200). The 3 promotions scenarios pass (both messages accepted).
+- Red again with Next 15, as on 4-4-0: missing-branch soft 404, related products (both were green on the Next 14 build, same Algolia index).
+- Still red: thank-you 404 x4 (one of them, the mixed basket, stopped earlier in the full run because the courier add-to-basket drawer didn't open; 2/2 reruns got past that and hit the 404), town search, privacy link, home production login link, Opayo cancel 404, price sort x2, wishlist share, content edit.
+- New: a deleted product's page still returned 200 after 300s. Sampled again about an hour after the delete, 6 requests gave 200 x3 and 404 x3; all 404 by 21:37. Same alternating stale/fresh pattern as the 4-4-0 content edit, so probably the same per-instance cache, now seen on products too. Intermittent: the scenario passed on an isolated rerun.
+- Profile account menu item passed on retry in the full run, then 2/2 in isolation.

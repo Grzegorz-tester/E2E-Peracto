@@ -90,5 +90,33 @@
   "order-detail": {
     "route": "/mon-compte/ma-commande/details",
     "regex": "^/mon-compte/ma-commande/details/[0-9]+$"
+  },
+  "contact-us": {
+    "route": "/contactez-nous",
+    "regex": "^/contactez-nous$"
+  },
+  "request-a-quote": {
+    "route": "/demande-de-devis",
+    "regex": "^/demande-de-devis$"
+  },
+  "change-email": {
+    "route": "/mon-compte/informations-personnelles/modifier-l-adresse-email",
+    "regex": "^/mon-compte/informations-personnelles/modifier-l-adresse-email$"
+  },
+  "checkout-billing": {
+    "route": "/valider-la-commande/billing",
+    "regex": "^/valider-la-commande/billing$"
+  },
+  "form-validation-product": {
+    "route": "/produits/laquesol-epoxy-peinture-epoxy-sol-beton-brillante",
+    "regex": "^/produits/laquesol-epoxy-peinture-epoxy-sol-beton-brillante$"
+  },
+  "quote-list": {
+    "route": "/account/quote/list",
+    "regex": "^/account/quote/list$"
+  },
+  "quote-detail": {
+    "route": "/account/quote/request/",
+    "regex": "^/account/quote/request/[0-9]+$"
   }
 }

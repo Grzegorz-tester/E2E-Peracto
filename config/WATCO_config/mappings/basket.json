@@ -15,5 +15,13 @@
   "remove promo code": ".basket-promos__remove",
   "basket adjustments": ".basket-summary__row.basket-summary__discount:not(.hide)",
   "basket sub total inc adjustments": ".basket-summary__row.basket-summary__subtotal_minus_discount .basket-summary__price",
-  "basket message": ".alert"
+  "basket message": ".alert",
+  "quick buy form": ".js-quick-buy-form",
+  "quick buy field": ".js-quick-buy-form #quick_buy_name",
+  "quick buy Add": ".js-quick-buy-form button[type='submit']",
+  "quick buy error summary": ".js-quick-buy-form [data-form-error-summary]",
+  "basket quantity minus": ".basket-item .qty-minus",
+  "basket quantity plus": ".basket-item .qty-plus",
+  "basket quantity error": "form[action='/basket/update'] .invalid-feedback:visible",
+  "promo code form": "form[action='/basket/promo/add']"
 }

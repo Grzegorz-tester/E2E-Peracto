@@ -1,0 +1,17 @@
+{
+  "_comment": "form_validation.* messages for locale nl_BE, copied verbatim from the WAT-400 attachment form_validation.nl_BE.yaml (2026-12-22). Read by the {msg:<key>} token (support-functions/test-values.ts). Update from the ticket, not from the site, so the suite catches drift.",
+  "required": "Dit veld is verplicht",
+  "required_choice": "Kies een optie",
+  "checkbox_required": "Vink dit vakje aan om door te gaan",
+  "email": "Voer een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be",
+  "number": "Voer een getal groter dan 0 in",
+  "number_min": "Voer een getal van %min% of hoger in",
+  "whole_number": "Voer een geheel getal in",
+  "too_long": "Voer maximaal %limit% tekens in",
+  "too_short": "Voer minimaal %limit% tekens in",
+  "pattern": "Voer een waarde in met de juiste notatie",
+  "confirmation": "De wachtwoorden komen niet overeen",
+  "invalid": "Controleer dit veld",
+  "summary_heading": "Corrigeer de onderstaande fouten",
+  "submit_message": "Corrigeer de bovenstaande fouten om door te gaan"
+}
